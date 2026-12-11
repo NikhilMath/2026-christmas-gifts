@@ -1,4 +1,4 @@
-# $ 2026 christmas
+# Christmas 2026
 
 The things I'm making for people this Christmas, one tab each on the site
 (<https://nikhilmath.github.io/2026-christmas-gifts/>):

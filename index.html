@@ -3,36 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2026 christmas</title>
+<title>2026 Christmas</title>
 <meta name="description" content="Christmas 2026: the things I'm making for people this year, from 3D-printed git-graph ornaments to haircuts.">
-<meta property="og:title" content="$ 2026 christmas">
+<meta property="og:title" content="2026 Christmas">
 <meta property="og:description" content="The things I'm making for people this Christmas: git-graph ornaments, haircuts and more.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l3 6h-6z' fill='%23f2cc60'/%3E%3Cpath d='M16 6L4 26h24z' fill='%23238636'/%3E%3Crect x='14' y='26' width='4' height='4' fill='%23238636'/%3E%3Cpath d='M16 8v18' stroke='%23f2cc60' stroke-width='2'/%3E%3Ccircle cx='16' cy='14' r='2' fill='%23f2cc60'/%3E%3Ccircle cx='16' cy='21' r='2' fill='%23f2cc60'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='13' y='3' width='6' height='5' rx='1' fill='%23c9a227'/%3E%3Ccircle cx='16' cy='19' r='12' fill='%23b4232c'/%3E%3Cpath d='M6 17c6 3 14 3 20 0' stroke='%23f6e7c1' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
+  /* Site theme: warm and festive. */
   :root {
+    --bg: #fbf6ee; --panel: #ffffff; --panel-2: #f4ede1; --border: #e7dccb;
+    --text: #2a211b; --muted: #75685c; --accent: #b4232c; --pine: #1e5a3a; --gold: #c9a227;
+    --green: #1e5a3a; --green-btn: #1e5a3a; --green-btn-hover: #24704a; --red: #b4232c; --yellow: #a6761d; --blue: #b4232c;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --heading: var(--display);
+  }
+  /* The ornament maker keeps its GitHub-dark git look, scoped to this block only. */
+  .tech {
     --bg: #0d1117; --panel: #161b22; --panel-2: #1c2128; --border: #30363d;
     --text: #e6edf3; --muted: #8b949e; --green: #3fb950; --green-btn: #238636;
     --green-btn-hover: #2ea043; --red: #f85149; --yellow: #d29922; --blue: #58a6ff;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    --heading: var(--mono);
+    background: var(--bg); color: var(--text); border-radius: 18px; padding: 28px;
+    box-shadow: 0 18px 50px -24px rgba(42, 33, 27, 0.45);
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 var(--sans); }
+  body::before { content: ""; display: block; height: 6px; background: repeating-linear-gradient(-45deg, var(--accent) 0 10px, #fff 10px 20px, var(--pine) 20px 30px, #fff 30px 40px); }
   a { color: var(--blue); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  h1, h2, h3, .mono { font-family: var(--mono); }
+  h1, h2, h3 { font-family: var(--heading); }
+  .mono { font-family: var(--mono); }
   code, kbd { font-family: var(--mono); font-size: 12.5px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; }
 
-  header { border-bottom: 1px solid var(--border); padding: 28px 24px 22px; }
+  header { border-bottom: 1px solid var(--border); padding: 34px 24px 22px; }
   .wrap { max-width: 1320px; margin: 0 auto; }
-  h1 { margin: 0; font-size: clamp(26px, 4vw, 40px); font-weight: 800; letter-spacing: -0.02em; }
-  h1 .prompt { color: var(--green); margin-right: 0.35em; }
-  h1 .cursor { display: inline-block; width: 0.55em; height: 1em; margin-left: 0.12em; vertical-align: -0.12em; background: var(--green); animation: blink 1.1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  .tagline { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+  h1 { margin: 0; font-size: clamp(32px, 5vw, 52px); font-weight: 700; letter-spacing: -0.01em; color: var(--accent); }
+  h1 .star { color: var(--gold); font-size: 0.7em; vertical-align: 0.12em; margin-right: 0.25em; }
+  h1 .year { color: var(--pine); }
+  .tagline { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
   .tagline b { color: var(--text); font-weight: 600; }
   .tab-intro { margin: 0 0 20px; }
   .tab-intro h2 { font-size: 22px; margin: 0 0 4px; }
@@ -132,21 +145,26 @@
   header { border-bottom: 0; padding-bottom: 14px; }
   nav.tabs { border-bottom: 1px solid var(--border); padding: 0 24px; position: sticky; top: 0; z-index: 5; background: var(--bg); }
   nav.tabs .wrap { display: flex; gap: 4px; }
-  nav.tabs a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 12px 9px; color: var(--muted); font: 600 14px var(--mono); border-bottom: 2px solid transparent; margin-bottom: -1px; text-decoration: none; }
-  nav.tabs a:hover { color: var(--text); border-bottom-color: #6e7681; }
-  nav.tabs a[aria-selected="true"] { color: var(--text); border-bottom-color: var(--green); }
+  nav.tabs a { display: inline-flex; align-items: center; gap: 8px; padding: 12px 14px 10px; color: var(--muted); font: 600 15px var(--sans); border-bottom: 2px solid transparent; margin-bottom: -1px; text-decoration: none; }
+  nav.tabs a:hover { color: var(--text); border-bottom-color: var(--border); }
+  nav.tabs a[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
   nav.tabs svg { width: 16px; height: 16px; fill: currentColor; }
   [data-panel][hidden] { display: none !important; }
 
-  .haircuts h2 { font-size: 22px; margin: 0 0 6px; }
-  .haircuts h2 .hash { color: var(--green); }
-  .haircuts .intro { color: var(--muted); margin: 0 0 18px; max-width: 760px; }
+  .haircuts .services, .haircuts .booking { max-width: 1000px; }
+  .haircuts h2 { font-size: 30px; margin: 4px 0 6px; color: var(--pine); }
+  .haircuts .intro { color: var(--muted); margin: 0 0 22px; font-size: 16px; max-width: 680px; }
   .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px; }
-  .service .cmd { font: 13px var(--mono); color: var(--green); }
-  .service h3 { margin: 6px 0 4px; font-size: 16px; }
-  .service p { margin: 0; color: var(--muted); }
-  .service .meta { margin-top: 12px; display: flex; justify-content: space-between; font: 12px var(--mono); color: var(--muted); }
+  .service { border-radius: 14px; border-top: 4px solid var(--accent); }
+  .service:nth-child(2) { border-top-color: var(--pine); }
+  .service:nth-child(3) { border-top-color: var(--gold); }
+  .service .bd { padding: 18px 18px 16px; }
+  .service h3 { margin: 0 0 6px; font-size: 20px; }
+  .service p { margin: 0; color: var(--muted); font-size: 15px; }
+  .service .meta { margin-top: 14px; display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
   .service .meta b { color: var(--text); font-weight: 600; }
+  .booking { border-radius: 14px; padding: 18px; background: var(--panel-2); border: 1px solid var(--border); font-size: 15px; }
+  .booking h3 { margin: 0 0 4px; font-size: 18px; }
 
   footer { margin-top: 48px; border-top: 1px solid var(--border); padding: 20px 24px 40px; color: var(--muted); font-size: 12px; }
 </style>
@@ -162,20 +180,20 @@
 <body>
 <header>
   <div class="wrap">
-    <h1><span class="prompt">$</span>2026 christmas<span class="cursor" aria-hidden="true"></span></h1>
-    <p class="tagline">The things I'm making for people this Christmas. <b>Pick a tab.</b></p>
+    <h1><span class="star" aria-hidden="true">✦</span>Christmas <span class="year">2026</span></h1>
+    <p class="tagline">The things I'm making for people this Christmas.</p>
   </div>
 </header>
 
 <nav class="tabs" aria-label="Site sections">
   <div class="wrap" role="tablist">
-    <a href="#ornaments" role="tab" id="tab-ornaments" aria-controls="panel-ornaments" aria-selected="true" data-tab="ornaments"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 3.25a2.25 2.25 0 1 1 3 2.122V6A2.5 2.5 0 0 1 10 8.5H6a1 1 0 0 0-1 1v1.128a2.251 2.251 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.5 0v1.836A2.493 2.493 0 0 1 6 7h4a1 1 0 0 0 1-1v-.628A2.25 2.25 0 0 1 9.5 3.25Zm-6 0a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Zm8.25-.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5ZM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z"/></svg>ornaments</a>
-    <a href="#haircuts" role="tab" id="tab-haircuts" aria-controls="panel-haircuts" aria-selected="false" data-tab="haircuts"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2a2.5 2.5 0 0 1 2.32 3.43L8 6.6l4.47-4.47a.75.75 0 1 1 1.06 1.06L9.06 7.66l4.47 4.47a.75.75 0 1 1-1.06 1.06L8 8.72 6.82 9.9a2.5 2.5 0 1 1-1.06-1.06L6.94 7.66 5.76 6.48A2.5 2.5 0 1 1 4.5 2Zm0 1.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm0 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg>haircuts</a>
+    <a href="#ornaments" role="tab" id="tab-ornaments" aria-controls="panel-ornaments" aria-selected="true" data-tab="ornaments"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 1h3v2.1A6 6 0 1 1 6.5 3.1Zm1.5 3.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"/></svg>Ornaments</a>
+    <a href="#haircuts" role="tab" id="tab-haircuts" aria-controls="panel-haircuts" aria-selected="false" data-tab="haircuts"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2a2.5 2.5 0 0 1 2.32 3.43L8 6.6l4.47-4.47a.75.75 0 1 1 1.06 1.06L9.06 7.66l4.47 4.47a.75.75 0 1 1-1.06 1.06L8 8.72 6.82 9.9a2.5 2.5 0 1 1-1.06-1.06L6.94 7.66 5.76 6.48A2.5 2.5 0 1 1 4.5 2Zm0 1.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm0 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg>Haircuts</a>
   </div>
 </nav>
 
 <main id="panel-ornaments" role="tabpanel" aria-labelledby="tab-ornaments" data-panel="ornaments">
-  <div class="wrap">
+  <div class="wrap tech">
     <div class="tab-intro">
       <h2><span class="hash">#</span> git merge ornaments</h2>
       <p>Personalized, 3D-printable ornaments shaped like a git graph. <b>Every letter is a branch</b>, merged back into <code>main</code>, with <code>HEAD</code> as the star on top.</p>
@@ -296,38 +314,35 @@ Grandma</textarea>
 <main id="panel-haircuts" role="tabpanel" aria-labelledby="tab-haircuts" data-panel="haircuts" hidden>
   <div class="wrap haircuts">
     <!-- Edit the services and booking text below. -->
-    <h2><span class="hash">#</span> Haircuts</h2>
-    <p class="intro"><code>$ git checkout haircuts</code> &nbsp;Fresh cuts for the holidays. Pick a style and get in touch to book a time.</p>
+    <h2>Haircuts</h2>
+    <p class="intro">Fresh cuts for the holidays. Pick a style and get in touch to book a time.</p>
     <div class="services">
       <div class="panel service"><div class="bd">
-        <div class="cmd">$ git cut --trim</div>
         <h3>Trim</h3>
         <p>Tidy up the length and shape, keep the style.</p>
-        <div class="meta"><span>time <b>~20 min</b></span><span>price <b>ask</b></span></div>
+        <div class="meta"><span>About <b>20 min</b></span><span>Price: <b>ask</b></span></div>
       </div></div>
       <div class="panel service"><div class="bd">
-        <div class="cmd">$ git cut --fade</div>
         <h3>Fade</h3>
         <p>Clipper fade on the sides and back, blended into the top.</p>
-        <div class="meta"><span>time <b>~40 min</b></span><span>price <b>ask</b></span></div>
+        <div class="meta"><span>About <b>40 min</b></span><span>Price: <b>ask</b></span></div>
       </div></div>
       <div class="panel service"><div class="bd">
-        <div class="cmd">$ git cut --kids</div>
         <h3>Kids cut</h3>
         <p>Quick, simple cuts for the little ones.</p>
-        <div class="meta"><span>time <b>~20 min</b></span><span>price <b>ask</b></span></div>
+        <div class="meta"><span>About <b>20 min</b></span><span>Price: <b>ask</b></span></div>
       </div></div>
     </div>
-    <div class="panel">
-      <div class="hd"><b>git push --book</b><span>booking</span></div>
-      <div class="bd">Ask in person or send a message to book a time.</div>
+    <div class="booking">
+      <h3>How to book</h3>
+      Ask in person or send a message to book a time.
     </div>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
-    Everything runs in your browser; nothing is uploaded. 3D preview by <a href="https://threejs.org">three.js</a>.
+    Christmas 2026. The ornament maker runs in your browser and uploads nothing; 3D preview by <a href="https://threejs.org">three.js</a>.
     Letters use an embedded subset of <i>Helvetiker Bold</i>, © 2004 MAGENTA Ltd., distributed under its own license (included in the page source).
   </div>
 </footer>
@@ -342,7 +357,7 @@ Grandma</textarea>
     const id = tabs.some(t => t.dataset.tab === want) ? want : 'ornaments';
     tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
     panels.forEach(p => { p.hidden = p.dataset.panel !== id; });
-    document.title = `${id} · 2026 christmas`;
+    document.title = `${id[0].toUpperCase()}${id.slice(1)} · Christmas 2026`;
   }
   window.addEventListener('hashchange', show);
   show();
@@ -743,7 +758,7 @@ async function write3MF(placements, title) {
  <metadata name="Application">BambuStudio-02.00.00.00</metadata>
  <metadata name="BambuStudio:3mfVersion">1</metadata>
  <metadata name="Title">${xmlEsc(title)}</metadata>
- <metadata name="Designer">2026 christmas</metadata>
+ <metadata name="Designer">Christmas 2026</metadata>
  <resources>
 ${res.join('')} </resources>
  <build>
