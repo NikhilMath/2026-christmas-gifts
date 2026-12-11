@@ -174,6 +174,7 @@
   .maker-light .btn.secondary:hover { background: #ebe0cf; }
   .maker-light .viewer { background: radial-gradient(ellipse at 50% 20%, #ffffff 0%, #f1e9dc 75%); }
   .maker-light .viewer .stats { background: rgba(255,255,255,0.85); }
+  .viewer .snip { position: absolute; right: 12px; bottom: 10px; }
   .maker-light .log .dot { border-color: var(--accent); }
   .maker-light .log .cmd .br { color: var(--text); }
   .maker-light .log li.big .br { color: var(--red); }
@@ -187,7 +188,8 @@
 {
   "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+    "polygon-clipping": "https://cdn.jsdelivr.net/npm/polygon-clipping@0.15.7/+esm"
   }
 }
 </script>
@@ -330,7 +332,7 @@ Grandma</textarea>
   <div class="wrap haircuts maker-light">
     <div class="tab-intro">
       <h2>Haircuts</h2>
-      <p>A thank-you for everyone who has cut my hair: a pair of 3D-printed hairdressing scissors with <b>their name on one blade and Christmas 2026 on the other</b>. Type the names, check the preview, download and print.</p>
+      <p>A thank-you for everyone who has cut my hair: a pair of 3D-printed hairdressing scissors with <b>their name on one blade and Christmas 2026 on the other</b>. They <b>really open and close</b>: the two halves print already joined on a pivot pin. Type the names, press <b>Snip</b> to see them move, download and print.</p>
     </div>
     <div class="grid">
       <aside class="stack">
@@ -348,7 +350,7 @@ Jordan</textarea>
             </div>
             <div>
               <label class="lbl" for="hc-size">Size (length and width; thickness stays 3.6 mm)</label>
-              <div class="row"><input class="grow" type="range" id="hc-size" min="70" max="140" step="5" value="100"><output id="hc-sizeOut" for="hc-size">100%</output></div>
+              <div class="row"><input class="grow" type="range" id="hc-size" min="90" max="140" step="5" value="100"><output id="hc-sizeOut" for="hc-size">100%</output></div>
             </div>
             <div>
               <label class="lbl" for="hc-bed">Print bed</label>
@@ -374,7 +376,7 @@ Jordan</textarea>
           <div class="hd"><b>Download</b><span id="hc-plateCount"></span></div>
           <div class="bd">
             <div id="hc-plates" class="plates"></div>
-            <div class="hint"><b>.3mf</b> opens in Bambu Studio with the colors already split: blades on filament 1, grips, star and writing on filament 2. <b>.stl</b> is one plain mesh for any slicer (add a filament change at 2.4 mm). Single pairs are in the list under the preview.</div>
+            <div class="hint"><b>.3mf</b> opens in Bambu Studio with the colors already split: blades and handles on filament 1, pivot cap, grips and writing on filament 2. <b>.stl</b> is one plain mesh for any slicer (add a filament change at 2.4 mm). Single pairs are in the list under the preview.</div>
           </div>
         </div>
       </aside>
@@ -383,6 +385,7 @@ Jordan</textarea>
         <div class="viewer" id="hc-viewer">
           <div class="stats" id="hc-stats"></div>
           <div class="overlay">Drag to turn · right-drag to move · scroll to zoom</div>
+          <button type="button" class="btn snip" id="hc-snip" title="Open and close the scissors">✂ Snip</button>
           <div class="err-box" id="hc-glError">WebGL is not available, so the 3D preview is off.<br>The downloads still work.</div>
         </div>
 
@@ -395,7 +398,7 @@ Jordan</textarea>
 
     <section class="print">
       <h2>Print it in two colors</h2>
-      <p class="intro">Each pair is two stacked layers: the <b>blades</b> (the whole scissors shape and hanging loop) from 0 to 2.4&nbsp;mm, and the raised <b>grips, screw, star and writing</b> from 2.4 to 3.6&nbsp;mm. Silver or grey for the blades and red, green or gold on top looks best. It prints flat, no supports.</p>
+      <p class="intro">Each pair prints flat in one go, already assembled, with no supports. The <b>blades and handles</b> are 0 to 2.4&nbsp;mm in color 1, and everything raised (the <b>pivot cap, grips and writing</b>) is 2.4 to 3.6&nbsp;mm in color 2, so there is one color change. Silver or grey with red, green or gold on top looks best.</p>
       <div class="cards">
         <div class="panel">
           <div class="hd"><b>Bambu Studio · .3mf</b><span>with AMS</span></div>
@@ -416,6 +419,17 @@ Jordan</textarea>
               <li>Add a pause or color change at <b>layer 13</b> (Z = 2.6&nbsp;mm). In Bambu Studio: right-click the layer slider there and pick <b>Add pause</b>.</li>
               <li>When it pauses, swap to the top color and resume.</li>
             </ol>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="hd"><b>Freeing the pivot</b><span>after printing</span></div>
+          <div class="bd">
+            <ol class="steps">
+              <li>Let the plate cool, then take each pair off the bed in one piece.</li>
+              <li>Hold one finger ring in each hand and twist gently: the first turn may need a firm push while the pivot breaks free.</li>
+              <li>Open and close it a few times. It turns smoothly once free; the pin stops the halves from coming apart.</li>
+            </ol>
+            <p class="hint">The pivot has 0.4–0.55&nbsp;mm gaps, sized for a 0.4&nbsp;mm nozzle at 0.2&nbsp;mm layers. Don't scale it below 90% or the gaps get too tight.</p>
           </div>
         </div>
       </div>
@@ -452,6 +466,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import { Font } from 'three/addons/loaders/FontLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import PC from 'polygon-clipping';
 
 // ---------------------------------------------------------------------------
 // Print geometry, in millimetres. Z is up; the ornament lies flat in XY.
@@ -754,24 +769,7 @@ function finishParts(baseParts, rawParts, scale) {
   };
 }
 
-// ---------------------------------------------------------------------------
-// Haircut gift: a pair of closed hairdressing scissors, lying flat.
-// The name runs along the upper blade, "Christmas 2026" along the lower one.
-//   base   0 → 2.4 mm  silhouette: blades, shank, finger rings, finger rest, hanging loop
-//   raised 2.4 → 3.6 mm grips on the rings, pivot screw, blade line, star, text
-// Pivot screw at the origin, blades to +x, finger rings to -x.
-// ---------------------------------------------------------------------------
-const SC = {
-  ringX: -31, ringY: 11.5, ringRx: 10.5, ringRy: 9, holeRx: 6, holeRy: 4.5,
-  gripInset: 0.9,                 // raised grip band, inset from the base ring's edges
-  pivotR: 3, slotW: 1, slotL: 4.4,
-  textX0: 6.5,                    // text starts right of the pivot screw
-  nameCap: 6.8, nameBand: [1.6, 9.6], maxTextW: 86,
-  dateText: 'Christmas 2026', dateCap: 4.4, dateBand: [-9.6, -1.6],
-  shoulderH: 14, bladeH: 10.6, taper: 30, lineW: 1.2,
-  starX: -9.5, starR: 3.2, starRi: 1.4,
-  loopOverlap: 2,
-};
+// Small helpers shared by the scissors designs.
 function cubicPoints(P, n = 32) {
   return Array.from({ length: n + 1 }, (_, i) => {
     const t = i / n, u = 1 - t;
@@ -782,87 +780,381 @@ function capAt10() {
   if (!CAP_AT_10) { const t = new TextGeometry('H', { font, size: 10, depth: 1, bevelEnabled: false }); t.computeBoundingBox(); CAP_AT_10 = t.boundingBox.max.y - t.boundingBox.min.y; t.dispose(); }
   return CAP_AT_10;
 }
-// Text with cap height `cap`, shrunk if needed to fit between band[0] and band[1] and maxW wide.
-// Returns the geometry with its left edge at x = 0, vertically centered on the band.
-function fittedText(text, cap, band, maxW) {
-  const g = new TextGeometry(text, { font, size: 10, depth: textDepth(), curveSegments: 8, bevelEnabled: false });
-  g.computeBoundingBox();
-  const bb = g.boundingBox, w = bb.max.x - bb.min.x, h = bb.max.y - bb.min.y;
-  const s = Math.min(cap / capAt10(), (band[1] - band[0]) / h, maxW / w);
-  g.translate(-bb.min.x, -(bb.min.y + bb.max.y) / 2, 0);
-  g.scale(s, s, 1);
-  g.translate(0, (band[0] + band[1]) / 2, G.rawZ0);
-  return { g, w: w * s };
-}
 function ellipseRing(x, y, rx, ry, hx, hy) {
   const s = new THREE.Shape(); s.absellipse(x, y, rx, ry, 0, Math.PI * 2, false);
   const h = new THREE.Path(); h.absellipse(x, y, hx, hy, 0, Math.PI * 2, true);
   s.holes.push(h); return s;
 }
-// Highest point of a closed outline at a given x (for seating the hanging loop on the top edge).
-function topEdgeAt(points, x) {
-  let best = -Infinity;
-  for (let i = 0; i < points.length; i++) {
-    const a = points[i], b = points[(i + 1) % points.length];
-    if ((a.x - x) * (b.x - x) > 0 || a.x === b.x) continue;
-    best = Math.max(best, a.y + (b.y - a.y) * (x - a.x) / (b.x - a.x));
-  }
-  return best;
+
+// ---------------------------------------------------------------------------
+// Haircut scissors: a working, print-in-place pair.
+// Two halves cross at a pivot hub at the origin (blades to +x, finger rings to -x):
+//   A = upper blade (+y) and the LOWER finger ring
+//   B = lower blade (-y) and the UPPER finger ring
+// Opening turns A counter-clockwise and B clockwise about the pivot.
+// Layer stack (0.2 mm layers, one color change at 2.4 mm):
+//   bodies of both halves (outside the hub)   0   → 2.4   color 1
+//   A's hub disc + neck (inside r < Rp + c)     0   → 1.6   color 1
+//   air gap                                     1.6 → 2.0
+//   B's hub disc + neck, with a cone hole       2.0 → 3.6   (color 1 below 2.4, color 2 above)
+//   A's pin: straight, then a 45° cone that traps B's hub (B can lift at most 0.55 mm)
+//   raised decoration and writing               2.4 → 3.6   color 2
+// Everything prints flat without supports; only B's hub prints over the 0.4 mm gap.
+// ---------------------------------------------------------------------------
+const PIVOT = {
+  hubLowZ1: 1.6, hubHighZ0: 2.0,
+  c: 0.5,            // radial clearance between a half's body and the other half's hub
+  neck: 0.8,         // how far each hub reaches out into its own half's body (overlap)
+  pinR: 2.2, pinFlareZ: 2.0, pinTop: 3.4, holeC: 0.55,
+  minGap: 0.45,      // design rule: halves at least this far apart (closed), and while opening
+};
+const pinR = z => PIVOT.pinR + Math.max(0, z - PIVOT.pinFlareZ);
+const holeR = z => pinR(z) + PIVOT.holeC;
+
+// --- polygons (polygon-clipping MultiPolygons, mm) ---
+const closeRing = r => (r.length && (r[0][0] !== r[r.length - 1][0] || r[0][1] !== r[r.length - 1][1]) ? [...r, r[0]] : r);
+const circleRing = (r, n = 128, x = 0, y = 0) => closeRing(Array.from({ length: n }, (_, i) => [x + r * Math.cos(2 * Math.PI * i / n), y + r * Math.sin(2 * Math.PI * i / n)]));
+const circleMP = (r, x = 0, y = 0) => [[circleRing(r, 128, x, y)]];
+// THREE.Shape (curves allowed, holes allowed) → MultiPolygon
+function shapeMP(shape, div = 24) {
+  const e = shape.extractPoints(div);
+  const ring = pts => closeRing(pts.map(p => [p.x, p.y]));
+  return [[ring(e.shape), ...e.holes.map(ring)]];
 }
+const unionAll = mps => (mps.length ? PC.union(...mps) : []);
+const shapesMP = shapes => unionAll(shapes.filter(Boolean).map(s => (Array.isArray(s) ? s : shapeMP(s))));
+// MultiPolygon → THREE.Shape[]
+function mpShapes(mp) {
+  return mp.map(poly => {
+    const outer = poly[0].slice(0, -1).map(([x, y]) => V(x, y));
+    if (THREE.ShapeUtils.isClockWise(outer)) outer.reverse();
+    const s = new THREE.Shape(outer);
+    for (const h of poly.slice(1)) {
+      const hp = h.slice(0, -1).map(([x, y]) => V(x, y));
+      if (!THREE.ShapeUtils.isClockWise(hp)) hp.reverse();
+      s.holes.push(new THREE.Path(hp));
+    }
+    return s;
+  });
+}
+const extrudeMP = (mp, z0, z1) => (mp.length ? extrude(mpShapes(mp), z0, z1, 1) : null);
+// Solid of revolution about the z axis from a closed (r, z) profile, counter-clockwise in (r, z).
+function lathe(profile, seg = 96) {
+  const g = new THREE.LatheGeometry([...profile, profile[0]].map(([r, z]) => V(r, z)), seg);
+  g.rotateX(Math.PI / 2);
+  return g;
+}
+
+// --- text you can place anywhere, with its outline for the clearance checks ---
+function placeText(text, { x, y, cap, maxW = Infinity, maxH = Infinity, align = 'center', angle = 0 }) {
+  const shapes = font.generateShapes(text, 10);
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  const ex = shapes.map(s => s.extractPoints(8));
+  for (const e of ex) for (const p of e.shape) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
+  const w = x1 - x0, h = y1 - y0;
+  const s = Math.min(cap / capAt10(), maxW / w, maxH / h);
+  const ox = align === 'left' ? 0 : align === 'right' ? -w : -w / 2;
+  const cs = Math.cos(angle), sn = Math.sin(angle);
+  const tf = (px, py) => { const lx = (px - x0 + ox) * s, ly = (py - (y0 + y1) / 2) * s; return [x + lx * cs - ly * sn, y + lx * sn + ly * cs]; };
+  const geo = new THREE.ExtrudeGeometry(shapes, { depth: textDepth(), bevelEnabled: false, curveSegments: 8 });
+  geo.translate(-x0 + ox, -(y0 + y1) / 2, 0); geo.scale(s, s, 1); geo.rotateZ(angle); geo.translate(x, y, G.rawZ0);
+  const mp = unionAll(ex.map(e => [[closeRing(e.shape.map(p => tf(p.x, p.y))), ...e.holes.map(hh => closeRing(hh.map(p => tf(p.x, p.y))))]]));
+  return { geo, mp, w: w * s, h: h * s };
+}
+
+// Shift placed text (geometry and outline) by dx, dy.
+function moveText(t, dx, dy) {
+  t.geo.translate(dx, dy, 0);
+  t.mp = t.mp.map(poly => poly.map(ring => ring.map(([x, y]) => [x + dx, y + dy])));
+  return t;
+}
+
+// --- clearance checks between the two halves, closed and while opening ---
+function rotMP(mp, a) {
+  const c = Math.cos(a), s = Math.sin(a);
+  return mp.map(poly => poly.map(ring => ring.map(([x, y]) => [x * c - y * s, x * s + y * c])));
+}
+function mpGap(a, b) {
+  if (!a.length || !b.length) return Infinity;
+  if (PC.intersection(a, b).length) return 0;
+  // closest distance between the two outlines (vertex to segment, both ways)
+  const segs = mp => mp.flatMap(p => p.flatMap(r => r.slice(1).map((q, i) => [r[i], q])));
+  const verts = mp => mp.flatMap(p => p.flatMap(r => r));
+  const box = mp => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [x, y] of verts(mp)) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); } return [x0, y0, x1, y1]; };
+  const ba = box(a), bb = box(b);
+  const pad = 3;
+  const near = (v, bx) => v[0] > bx[0] - pad && v[0] < bx[2] + pad && v[1] > bx[1] - pad && v[1] < bx[3] + pad;
+  let best = Infinity;
+  const one = (vs, ss) => {
+    for (const p of vs) for (const [s0, s1] of ss) {
+      const dx = s1[0] - s0[0], dy = s1[1] - s0[1], L = dx * dx + dy * dy || 1;
+      const t = Math.max(0, Math.min(1, ((p[0] - s0[0]) * dx + (p[1] - s0[1]) * dy) / L));
+      const ex = s0[0] + t * dx - p[0], ey = s0[1] + t * dy - p[1];
+      const d = ex * ex + ey * ey; if (d < best) best = d;
+    }
+  };
+  one(verts(a).filter(v => near(v, bb)), segs(b).filter(([p, q]) => near(p, ba) || near(q, ba)));
+  one(verts(b).filter(v => near(v, ba)), segs(a).filter(([p, q]) => near(p, bb) || near(q, bb)));
+  return Math.sqrt(best);
+}
+// pairs of A / B footprints that share height, so must stay apart in plan view
+function checkScissors(fp, maxDeg = 60) {
+  const pairs = [['A.body', 'B.body'], ['A.body', 'B.hub'], ['A.hub', 'B.body'], ['A.top', 'B.body'], ['A.top', 'B.hub'], ['B.top', 'A.body'], ['A.top', 'B.top']];
+  const gapAt = deg => {
+    const a = deg * Math.PI / 180, out = {};
+    for (const [p, q] of pairs) {
+      const P = rotMP(fp[p], p[0] === 'A' ? a : -a), Q = rotMP(fp[q], q[0] === 'A' ? a : -a);
+      out[`${p}~${q}`] = mpGap(P, Q);
+    }
+    return out;
+  };
+  const closed = gapAt(0);
+  let openDeg = 0;
+  for (let d = 1; d <= maxDeg; d++) {
+    const g = gapAt(d);
+    if (Math.min(...Object.values(g)) < PIVOT.minGap - 0.05) break;
+    openDeg = d;
+  }
+  // raised writing / decoration must sit on its own half's body (not over the gap or the hub)
+  const spill = {
+    A: PC.difference(fp['A.top'], fp['A.body']).reduce((s, p) => s + Math.abs(ringArea(p[0])), 0),
+    B: PC.difference(fp['B.top'], fp['B.body']).reduce((s, p) => s + Math.abs(ringArea(p[0])), 0),
+  };
+  return { closedGap: Math.min(...Object.values(closed)), closed, openDegEachSide: openDeg, totalOpenDeg: 2 * openDeg, topSpillMm2: spill };
+}
+const ringArea = r => r.slice(1).reduce((s, q, i) => s + (r[i][0] * q[1] - q[0] * r[i][1]) / 2, 0);
+
+// --- design → printable parts ---
+// design = { Rp, A: {body, decor, texts}, B: {body, decor, texts}, loop?: {x, y} }
+//   body / decor: THREE.Shape (or MultiPolygon) lists in mm; texts: placeText() results
 function buildScissors(letters, scale) {
-  const name = fittedText(letters.join(''), SC.nameCap, SC.nameBand, SC.maxTextW);
-  const date = fittedText(SC.dateText, SC.dateCap, SC.dateBand, SC.maxTextW);
-  const span = Math.max(name.w, date.w);
-  const x0 = SC.textX0, xe = x0 + span + 3, xt = xe + SC.taper;
-  name.g.translate(x0 + (span - name.w) / 2, 0, 0);
-  date.g.translate(x0 + (span - date.w) / 2, 0, 0);
+  const d = scissorsDesign(letters);
+  const Rp = d.Rp, P = PIVOT;
+  const hubOut = circleMP(Rp + P.c), hubNeck = circleMP(Rp + P.c + P.neck), hubDisc = circleMP(Rp);
+  let bodyA = shapesMP(d.A.body), bodyB = shapesMP(d.B.body);
+  if (d.loop) bodyA = PC.union(bodyA, PC.difference(circleMP(G.loopRo, d.loop.x, d.loop.y), circleMP(G.loopRi, d.loop.x, d.loop.y)));
+  const fp = {};
+  fp['A.body'] = PC.difference(bodyA, hubOut);
+  fp['B.body'] = PC.difference(bodyB, hubOut);
+  fp['A.hub'] = PC.union(PC.intersection(bodyA, hubNeck), hubDisc);
+  fp['B.hub'] = PC.union(PC.intersection(bodyB, hubNeck), hubDisc);
+  // raised decoration is clipped to its own half's body; writing is checked, not clipped
+  const decA = d.A.decor?.length ? PC.intersection(shapesMP(d.A.decor), fp['A.body']) : [];
+  const decB = d.B.decor?.length ? PC.intersection(shapesMP(d.B.decor), fp['B.body']) : [];
+  fp['A.top'] = unionAll([decA, ...(d.A.texts || []).map(t => t.mp)].filter(m => m.length));
+  fp['B.top'] = unionAll([decB, ...(d.B.texts || []).map(t => t.mp)].filter(m => m.length));
 
-  // Base silhouette: shank and both blades as one outline, closed scissors seen from above.
-  const body = new THREE.Shape();
-  body.moveTo(-15, 0);                                           // notch between the finger rings
-  body.lineTo(-22, -14.5);
-  body.quadraticCurveTo(-9, -9.5, 2, -SC.shoulderH);             // shank waist
-  body.lineTo(xe, -SC.bladeH);
-  body.bezierCurveTo(xe + SC.taper * 0.45, -SC.bladeH, xt - SC.taper * 0.3, -3.2, xt - 0.9, -0.8);
-  body.quadraticCurveTo(xt + 0.3, 0, xt - 0.9, 0.8);             // slightly rounded tip
-  body.bezierCurveTo(xt - SC.taper * 0.3, 3.2, xe + SC.taper * 0.45, SC.bladeH, xe, SC.bladeH);
-  body.lineTo(2, SC.shoulderH);
-  body.quadraticCurveTo(-9, 9.5, -22, 14.5);
-  body.lineTo(-15, 0);
-  const rings = [1, -1].map(s => ellipseRing(SC.ringX, s * SC.ringY, SC.ringRx, SC.ringRy, SC.holeRx, SC.holeRy));
-  // Finger rest (tang) curling off the lower ring, like on hairdressing scissors.
-  const tangPts = cubicPoints([[SC.ringX - 2, -SC.ringY - 8.2], [SC.ringX - 8, -SC.ringY - 13], [SC.ringX - 14, -SC.ringY - 13.5], [SC.ringX - 17, -SC.ringY - 11]]);
-  const tang = [strokePolyline(tangPts, 3.2), circleShape(...tangPts[tangPts.length - 1], 1.9)];
-
-  // Hang it from the top edge, right above its balance point, so it hangs level.
-  const outline = body.getPoints(24);
-  const flat = new THREE.ShapeGeometry([body, ...rings, ...tang], 24);
-  let A = 0, cx = 0;
-  const p = flat.attributes.position, idx = flat.index;
-  for (let i = 0; i < idx.count; i += 3) {
-    const [a, b, c] = [0, 1, 2].map(k => idx.getX(i + k));
-    const ax = p.getX(a), ay = p.getY(a), bx = p.getX(b), by = p.getY(b), qx = p.getX(c), qy = p.getY(c);
-    const area = Math.abs((bx - ax) * (qy - ay) - (qx - ax) * (by - ay)) / 2;
-    A += area; cx += area * (ax + bx + qx) / 3;
-  }
-  flat.dispose();
-  cx /= A;
-  const loop = { x: cx, y: topEdgeAt(outline, cx) + G.loopRo - SC.loopOverlap };
-
-  const base = [body, ...rings, ...tang, ringShape(loop.x, loop.y, G.loopRo, G.loopRi)];
-  const gi = SC.gripInset;
-  const raised = [
-    ...[1, -1].map(s => ellipseRing(SC.ringX, s * SC.ringY, SC.ringRx - gi, SC.ringRy - gi, SC.holeRx + gi, SC.holeRy + gi)),
-    strokePolyline([[SC.pivotR - 0.4, 0], [xt - 6, 0]], SC.lineW),
-    new THREE.Shape(starPoints(SC.starX, 0, SC.starR, SC.starRi)),
-  ];
-  const screw = circleShape(0, 0, SC.pivotR);
-  const c45 = Math.SQRT1_2, sl = SC.slotL / 2, sw = SC.slotW / 2;
-  screw.holes.push(new THREE.Path([[-sl, -sw], [-sl, sw], [sl, sw], [sl, -sw]].map(([x, y]) => V(x * c45 - y * c45, x * c45 + y * c45))));
-  raised.push(screw);
-
-  return finishParts([extrude(base, G.baseZ0, G.baseZ1, 48)], [extrude(raised, G.rawZ0, G.rawZ1, 48), name.g, date.g], scale);
+  const zc = G.baseZ1, zr = G.rawZ0;   // 2.4 color change; raised parts start 0.2 lower in the STL
+  // Each half's slabs overlap by 0.2 mm and never share an edge at the same height, so every
+  // shell stays cleanly closed (no edge used by four faces) in the merged meshes.
+  const A = {
+    base: [extrudeMP(PC.union(fp['A.body'], fp['A.hub']), 0, P.hubLowZ1), extrudeMP(fp['A.body'], P.hubLowZ1 - 0.2, zc),
+      lathe([[0, P.hubLowZ1 - 0.2], [P.pinR, P.hubLowZ1 - 0.2], [P.pinR, P.pinFlareZ], [pinR(zc), zc], [0, zc]])],
+    raw: [extrudeMP(decA, zr, G.rawZ1), ...(d.A.texts || []).map(t => t.geo),
+      lathe([[0, zr], [pinR(zc), zr], [pinR(P.pinTop), P.pinTop], [0, P.pinTop]])],
+  };
+  // B's hub: a slab with a cylinder hole, plus a collar ring that turns the hole into a 45° cone
+  const hubB = fp['B.hub'];
+  const collar = (z0, z1, rIn0) => lathe([[rIn0, z0], [holeR(z1) + 0.3, z0], [holeR(z1) + 0.3, z1], [holeR(z1), z1]]);
+  const B = {
+    base: [extrudeMP(fp['B.body'], 0, P.hubHighZ0 + 0.2),
+      extrudeMP(PC.difference(PC.union(fp['B.body'], hubB), circleMP(holeR(zc))), P.hubHighZ0, zc), collar(P.hubHighZ0, zc, holeR(P.hubHighZ0))],
+    raw: [extrudeMP(decB, zr, G.rawZ1), ...(d.B.texts || []).map(t => t.geo),
+      extrudeMP(PC.difference(hubB, circleMP(holeR(G.rawZ1))), zr, G.rawZ1), collar(zr, G.rawZ1, holeR(zc))],
+  };
+  const out = finishHalves([A, B], scale);
+  out.design = { Rp, fp, loop: d.loop || null };
+  return out;
 }
+
+// Merge each half, scale XY (thickness never changes), move everything to the origin.
+// Export uses the merged meshes; the preview turns each half about the pivot.
+function finishHalves(halves, scale) {
+  const soup = g => (g.index ? g.toNonIndexed() : g);
+  const merged = halves.map(h => {
+    const base = mergeGeometries(h.base.filter(Boolean).map(soup), false);
+    const raw = mergeGeometries(h.raw.filter(Boolean).map(soup), false);
+    h.base.concat(h.raw).filter(Boolean).forEach(g => g.dispose());
+    base.scale(scale, scale, 1); raw.scale(scale, scale, 1);
+    return { base, raw };
+  });
+  const bb = new THREE.Box3();
+  for (const m of merged) for (const g of [m.base, m.raw]) { g.computeBoundingBox(); bb.union(g.boundingBox); }
+  for (const m of merged) for (const g of [m.base, m.raw]) { g.translate(-bb.min.x, -bb.min.y, 0); g.computeBoundingBox(); }
+  const baseGeo = mergeGeometries(merged.map(m => m.base), false);
+  const rawGeo = mergeGeometries(merged.map(m => m.raw), false);
+  baseGeo.computeBoundingBox(); rawGeo.computeBoundingBox();
+  return {
+    baseGeo, rawGeo,
+    halves: merged.map((m, i) => ({ baseGeo: m.base, rawGeo: m.raw, dir: i === 0 ? 1 : -1 })),
+    pivot: [-bb.min.x, -bb.min.y],
+    w: bb.max.x - bb.min.x, h: bb.max.y - bb.min.y,
+    tris: (baseGeo.attributes.position.count + rawGeo.attributes.position.count) / 3,
+  };
+}
+
+// SCISSORS_BEGIN
+// ---------------------------------------------------------------------------
+// The look of the haircut scissors: "modern design object".
+// Long slim blades whose back edge rises from the hub in a soft heel, runs almost level under
+// the writing and sweeps down to a rounded point; one straight slit line runs through the whole
+// pair; slender shanks meet perfect-circle rings through round fillets; the rings are offset
+// like real hair shears (finger ring further back, with a tapered finger rest) and carry a red
+// inlay band; the thumb ring (B) is a little smaller, like salon shears. Name and date are
+// centred on the same point of the blade, the date between two rounded stars.
+// Each half's arms leave the hub inside fixed angular sectors (blade 2..70 deg, shank
+// 133..178 deg), which leaves room for about 29 deg of opening per side.
+// No hanging loop: hung from one half, a working pair would swing open.
+// Pivot at the origin, blades to +x, drawn closed.
+// Must return { Rp, A: {body, decor, texts}, B: {body, decor, texts}, loop }.
+//   A = upper blade + LOWER finger ring (name goes here), B = lower blade + UPPER ring.
+// ---------------------------------------------------------------------------
+function scissorsDesign(letters) {
+  const S = {
+    Rp: 7.5,            // hub radius
+    g: 0.35,            // half the slit between the closed halves
+    bladeA: 70,         // polar angle (deg) of the blade heel where it leaves the hub
+    shankA: 133,        // polar angle (deg) of the shank's outer edge where it leaves the hub
+    heelR: 7.5,         // radius where the heel / shank edges start (inside the hub cut)
+    xs: 22, H: 11.4,    // end of the heel: the blade back is horizontal here, at height H
+    xk: 67, hk: 10.55, slopeK: -0.06,  // the back edge declines gently to K, then curves down to the nose
+    ka: 13, kb: 9,      // bezier handles of the final curve
+    xt: 100, tipR: 0.95, tipDeg: 25,   // blade tip x, nose radius, back-edge angle at the nose
+    heelA: 2.6, heelB: 10,             // heel bezier handles
+    shankY0: 6.4, shankY1: 8.4,   // shank outer edge height near the hub / at the ring
+    ringR: 10.5, holeR: 6.5, ringY: 13,
+    thumbR: 9.6, thumbHoleR: 5.9,      // B's thumb ring, a little smaller
+    ringXA: -33.5, ringXB: -30,        // offset handles: finger ring (A, with rest) further back
+    fillet: 2.5,        // round fillet where a shank meets its ring
+    inlay: 0.75,        // red band inset from the ring edges
+    x0: 13, nameW: 57,  // writing zone starts at x0 and is nameW wide; both lines centre on it
+    nameCap: 7.0, nameY: 5.55, nameLo: 1.6, nameHi: 9.3,
+    dateCap: 5.0, dateY: 5.55, starR: 2.9, starGap: 4.0,
+  };
+  const { Rp, g } = S, d2r = Math.PI / 180;
+  const P = (r, deg) => [r * Math.cos(deg * d2r), r * Math.sin(deg * d2r)];
+  const cubic = (a, b, c, d, n = 40) => cubicPoints([a, b, c, d], n);
+  const arc = (cx, cy, r, a0, a1, n) => Array.from({ length: n + 1 }, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * d2r; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+  const mirror = pts => pts.map(([x, y]) => [x, -y]);
+  const poly = pts => [[closeRing(pts.map(p => [p[0], p[1]]))]];
+  const circ = (x, y, r) => circleMP(r, x, y);
+
+  // --- blade (upper, A); B's is its mirror image ---
+  const heel0 = P(S.heelR, S.bladeA), dirA = [Math.cos(S.bladeA * d2r), Math.sin(S.bladeA * d2r)];
+  const heel = cubic(heel0, [heel0[0] + dirA[0] * S.heelA, heel0[1] + dirA[1] * S.heelA], [S.xs - S.heelB, S.H], [S.xs, S.H], 24);
+  const td = S.tipDeg * d2r, C = [S.xt - S.tipR, g + S.tipR];
+  const E = [C[0] + S.tipR * Math.sin(td), C[1] + S.tipR * Math.cos(td)];
+  const nK = Math.hypot(1, S.slopeK), uK = [1 / nK, S.slopeK / nK], L3 = (S.xk - S.xs) / 3;
+  const back = [...cubic([S.xs, S.H], [S.xs + L3, S.H], [S.xk - L3, S.hk - L3 * S.slopeK], [S.xk, S.hk], 40),
+    ...cubic([S.xk, S.hk], [S.xk + S.ka * uK[0], S.hk + S.ka * uK[1]], [E[0] - S.kb * Math.cos(td), E[1] + S.kb * Math.sin(td)], E, 40).slice(1)];
+  const nose = arc(C[0], C[1], S.tipR, 90 - S.tipDeg, -90, 16);
+  // (outline: slit edge → nose → back edge → heel → radial line back to the pivot)
+  const bladeOutline = [[0, g], [C[0], g], ...nose.slice().reverse().slice(1), ...back.slice().reverse().slice(1), ...heel.slice().reverse().slice(1), [0, 0]];
+
+  // --- shank (upper, B); A's is its mirror image (with its own ring x) ---
+  // Outer edge: leaves the hub radially, bends into a straight run toward the ring and meets
+  // the ring through a round fillet. Inner edge: the slit line, then a straight line tangent
+  // to the bottom of the ring.
+  const shank = (ringX, R = S.ringR) => {
+    const c = [ringX, S.ringY];
+    const h0 = P(S.heelR, S.shankA), dir = [Math.cos(S.shankA * d2r), Math.sin(S.shankA * d2r)];
+    const M = [ringX + 15, S.shankY0 + 0.9], Z = [ringX + 1, S.shankY1];
+    const dl = Math.hypot(Z[0] - M[0], Z[1] - M[1]), d = [(Z[0] - M[0]) / dl, (Z[1] - M[1]) / dl];
+    const outer = cubic(h0, [h0[0] + dir[0] * 3, h0[1] + dir[1] * 3], [M[0] - d[0] * 5, M[1] - d[1] * 5], M, 24);
+    const yb = S.ringY - R;
+    const main = poly([[0, 0], [0, g], [-S.heelR - 1, g], [ringX + 1.5, yb], [ringX, yb], Z, ...outer.slice().reverse()]);
+    // fillet (radius f) between the straight run M→Z and the ring
+    const f = S.fillet, n = [d[1], -d[0]];                    // n: away from the shank
+    const Q = [M[0] + n[0] * f, M[1] + n[1] * f];              // fillet centre moves along Q + t d
+    const ox = Q[0] - c[0], oy = Q[1] - c[1], bq = ox * d[0] + oy * d[1], cq = ox * ox + oy * oy - (R + f) ** 2;
+    const t = -bq - Math.sqrt(bq * bq - cq);
+    const F = [Q[0] + d[0] * t, Q[1] + d[1] * t];
+    const T1 = [F[0] - n[0] * f, F[1] - n[1] * f];
+    const T2 = [c[0] + (F[0] - c[0]) * R / (R + f), c[1] + (F[1] - c[1]) * R / (R + f)];
+    const a1 = Math.atan2(T1[1] - F[1], T1[0] - F[0]) / d2r;
+    let a2 = Math.atan2(T2[1] - F[1], T2[0] - F[0]) / d2r;
+    while (a2 < a1) a2 += 360;
+    if (a2 - a1 > 180) a2 -= 360;
+    const inside = [T1[0] - n[0] * 1.2 + d[0] * 2, T1[1] - n[1] * 1.2 + d[1] * 2];
+    const patch = poly([...arc(F[0], F[1], f, a1, a2, 16), c, inside]);
+    return PC.union(main, patch);
+  };
+  const mirrorMP = mp => mp.map(pl => pl.map(r => r.map(([x, y]) => [x, -y])));
+
+  // a small five-point star with its points rounded to 0.8 mm (printable as raised detail)
+  const roundStar = (cx, cy, Ro, Ri, rho) => {
+    const pts = [];
+    for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? Ri : Ro; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+    const out = [];
+    for (let i = 0; i < 10; i++) {
+      const V0 = pts[i];
+      if (i % 2) { out.push(V0); continue; }
+      const Pp = pts[(i + 9) % 10], Nn = pts[(i + 1) % 10];
+      const u1 = [Pp[0] - V0[0], Pp[1] - V0[1]], u2 = [Nn[0] - V0[0], Nn[1] - V0[1]];
+      const l1 = Math.hypot(...u1), l2 = Math.hypot(...u2); u1[0] /= l1; u1[1] /= l1; u2[0] /= l2; u2[1] /= l2;
+      const th = Math.acos(u1[0] * u2[0] + u1[1] * u2[1]) / 2;
+      const bis = [u1[0] + u2[0], u1[1] + u2[1]], bl = Math.hypot(...bis);
+      const Cc = [V0[0] + bis[0] / bl * rho / Math.sin(th), V0[1] + bis[1] / bl * rho / Math.sin(th)];
+      const tdist = rho / Math.tan(th);
+      const p1 = [V0[0] + u1[0] * tdist, V0[1] + u1[1] * tdist], p2 = [V0[0] + u2[0] * tdist, V0[1] + u2[1] * tdist];
+      let b1 = Math.atan2(p1[1] - Cc[1], p1[0] - Cc[0]) / d2r, b2 = Math.atan2(p2[1] - Cc[1], p2[0] - Cc[0]) / d2r;
+      while (b2 > b1) b2 -= 360;
+      if (b1 - b2 > 180) b2 += 360;
+      out.push(...arc(Cc[0], Cc[1], rho, b1, b2, 8));
+    }
+    return poly(out);
+  };
+
+  // --- assemble the halves ---
+  const ringDisc = (x, y, r = S.ringR) => circ(x, y, r), hole = (x, y, r = S.holeR) => circ(x, y, r);
+  const yA = -S.ringY, yB = S.ringY;
+
+  // finger rest on A's ring: a tapered spur with a round end
+  const rest = (() => {
+    const cl = cubic([S.ringXA - 4.6, yA - 6.5], [S.ringXA - 8.5, yA - 11.8], [S.ringXA - 13.5, yA - 13], [S.ringXA - 16, yA - 9.8], 30);
+    const L = [], R = [];
+    for (let i = 0; i < cl.length; i++) {
+      const a = cl[Math.max(0, i - 1)], b = cl[Math.min(cl.length - 1, i + 1)];
+      const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy);
+      const w = (4.4 + (2.8 - 4.4) * i / (cl.length - 1)) / 2;
+      L.push([cl[i][0] - dy / l * w, cl[i][1] + dx / l * w]); R.push([cl[i][0] + dy / l * w, cl[i][1] - dx / l * w]);
+    }
+    const end = cl[cl.length - 1];
+    return PC.union(poly([...L, ...R.reverse()]), circ(end[0], end[1], 1.45));
+  })();
+
+  const bodyA = PC.difference(PC.union(poly(bladeOutline), mirrorMP(shank(S.ringXA)), ringDisc(S.ringXA, yA), rest), hole(S.ringXA, yA));
+  const bodyB = PC.difference(PC.union(poly(mirror(bladeOutline)), shank(S.ringXB, S.thumbR), ringDisc(S.ringXB, yB, S.thumbR)), hole(S.ringXB, yB, S.thumbHoleR));
+
+  const inlay = (x, y, R = S.ringR, h = S.holeR) => PC.difference(circ(x, y, R - S.inlay), circ(x, y, h + S.inlay));
+
+  // --- writing: both lines centred on the writing zone, mirrored about the slit ---
+  // The name's capitals are centred on nameY; descenders or accents (capitals off) may move it,
+  // and shrink it if needed, so the whole line stays inside the band [nameLo, nameHi].
+  const fitLine = (text, { x, yMid, cap, maxW, lo, hi }) => {
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (const sh of font.generateShapes(text, 10)) for (const p of sh.extractPoints(8).shape) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
+    const capU = capAt10(), k = Math.min(cap / capU, maxW / (x1 - x0), (hi - lo) / (y1 - y0));
+    let base = yMid - capU * k / 2;
+    base += Math.max(0, lo - (base + y0 * k));
+    base -= Math.max(0, base + y1 * k - hi);
+    return placeText(text, { x, y: base + (y0 + y1) / 2 * k, cap: capU * k, align: 'center' });
+  };
+  const cx = S.x0 + S.nameW / 2;
+  const name = letters.length && fitLine(letters.join(''), { x: cx, yMid: S.nameY, cap: S.nameCap, maxW: S.nameW, lo: S.nameLo, hi: S.nameHi });
+  // the date and its two stars share the writing zone
+  const date = placeText('Christmas 2026', { x: cx, y: -S.dateY, cap: S.dateCap, maxW: S.nameW - 2 * (S.starGap + S.starR), maxH: S.dateCap * 1.3, align: 'center' });
+  const sx = date.w / 2 + S.starGap;
+  const stars = [roundStar(cx - sx, -S.dateY, S.starR, 1.2, 0.4), roundStar(cx + sx, -S.dateY, S.starR, 1.2, 0.4)];
+
+  return {
+    Rp,
+    A: { body: [bodyA], decor: [inlay(S.ringXA, yA)], texts: name ? [name] : [] },
+    B: { body: [bodyB], decor: [inlay(S.ringXB, yB, S.thumbR, S.thumbHoleR), ...stars], texts: [date] },
+    loop: null,
+  };
+}
+// SCISSORS_END
 
 // ---------------------------------------------------------------------------
 // Names → letters
@@ -1198,6 +1490,7 @@ function createMaker(cfg) {
   function tick() {
     requestAnimationFrame(tick);
     if (!renderer || viewerHidden) return;
+    animateSnip(performance.now());
     controls.update();
     renderer.render(scene, camera);
   }
@@ -1252,7 +1545,7 @@ function createMaker(cfg) {
     const tris = items.reduce((s, it) => s + it.geo.tris, 0);
     $('stats').innerHTML = `<b>${items.length}</b> ${nouns(items.length)} · <b>${plates.length}</b> plate${plates.length === 1 ? '' : 's'} · ${bed} mm bed · ${(tris / 1000).toFixed(0)}k tris`;
 
-    disposeGroup(world); scene.remove(world); world = new THREE.Group(); scene.add(world);
+    disposeGroup(world); scene.remove(world); world = new THREE.Group(); scene.add(world); hinges = [];
     const stride = bed + PLATE_SPACING;
     plates.forEach((p, i) => {
       const g = plateMesh(bed, `PLATE ${i + 1}`); g.position.x = i * stride; world.add(g);
@@ -1268,10 +1561,42 @@ function createMaker(cfg) {
     const fitKey = `${plates.length}|${tooBig.length}|${bed}`;
     if (fitKey !== lastFitKey) { lastFitKey = fitKey; fitCamera(extentW, bed); }
   }
+  // Pieces with moving halves (the scissors) get one group per half, turning about the pivot.
+  let hinges = [];
   function addItem(it, x, y, bad) {
+    if (it.geo.halves) {
+      const [px, py] = it.geo.pivot;
+      for (const h of it.geo.halves) {
+        const grp = new THREE.Group(); grp.position.set(x + px, y + py, 0);
+        for (const [geo, mat] of [[h.baseGeo, bad ? matBaseBad : matBase], [h.rawGeo, matGraph]]) {
+          const m = new THREE.Mesh(geo, mat); m.userData.shared = true; m.position.set(-px, -py, 0); grp.add(m);
+        }
+        grp.userData.dir = h.dir; world.add(grp); hinges.push(grp);
+      }
+      return;
+    }
     const b = new THREE.Mesh(it.geo.baseGeo, bad ? matBaseBad : matBase);
     const r = new THREE.Mesh(it.geo.rawGeo, matGraph);
     for (const m of [b, r]) { m.userData.shared = true; m.position.set(x, y, 0); world.add(m); }
+  }
+  const setOpen = deg => { for (const g of hinges) g.rotation.z = g.userData.dir * deg * Math.PI / 180; };
+  // Snip: open and close every pair twice.
+  let snipT0 = -1;
+  function snip() { snipT0 = performance.now(); }
+  function animateSnip(now) {
+    if (snipT0 < 0) return;
+    const t = (now - snipT0) / 1400;
+    if (t >= 2) { snipT0 = -1; setOpen(0); return; }
+    setOpen(cfg.openDeg * Math.sin(Math.PI * (t % 1)) ** 2);
+  }
+  // Test hook: hold every pair open at `deg` and frame the first one (top or angled view).
+  function pose({ deg = 0, view = 'top' } = {}) {
+    snipT0 = -1; setOpen(deg);
+    const p = state.plates[0]; if (!p) return;
+    const { it, x, y } = p.items[0];
+    const cx = x + it.w / 2, cy = y + it.h / 2 + (deg ? 8 : 0), d = Math.max(it.w * 0.95, it.h * 2.1) * 1.25;
+    if (view === 'top') camera.position.set(cx, cy - 0.02, d); else camera.position.set(cx - d * 0.25, cy - d * 0.75, d * 0.55);
+    controls.target.set(cx, cy, 0); controls.update();
   }
 
   const naming = { obj: it => cfg.objName(it.slug), raised: cfg.raisedPart };
@@ -1319,7 +1644,8 @@ function createMaker(cfg) {
   resize();
   rebuild();
   tick();
-  return { state, plateSTL, itemSTL, plate3MF, item3MF, rebuild, G, camera, controls };
+  if ($('snip')) $('snip').addEventListener('click', snip);
+  return { state, plateSTL, itemSTL, plate3MF, item3MF, rebuild, G, camera, controls, pose, snip };
 }
 
 const DARK = { sky: 0xdfe8ff, ground: 0x1a2230, rim: 0x9ecbff, plate: '#1c2128', grid: [0x30363d, 0x262c33], label: '#8b949e', bad: '#f85149', labelFont: '600 34px "JetBrains Mono", ui-monospace, Menlo, monospace' };
@@ -1336,14 +1662,15 @@ window.gitMergeChristmas = createMaker({
   plateFile: (i, n) => `git-merge-christmas-plate-${i + 1}-of-${n}`,
 });
 window.haircutGifts = createMaker({
-  prefix: 'hc-', build: buildScissors, theme: LIGHT, title: 'haircut scissors',
+  prefix: 'hc-', build: buildScissors, theme: LIGHT, title: 'haircut scissors', openDeg: 20,
   noun: 'pair of scissors', nouns: 'pairs of scissors', raisedPart: 'grips and name',
   countLabel: n => `${n} name${n === 1 ? '' : 's'}`,
-  itemLabel: (it, esc) => `<span class="br">${esc(it.name)}</span><span class="letters">${esc(it.letters.join(''))} · ${esc(SC.dateText)}</span>`,
+  itemLabel: (it, esc) => `<span class="br">${esc(it.name)}</span><span class="letters">${esc(it.letters.join(''))} · Christmas 2026</span>`,
   objName: slug => `scissors ${slug}`,
   itemFile: slug => `haircut-scissors-${slug}`,
   plateFile: (i, n) => `haircut-scissors-plate-${i + 1}-of-${n}`,
 });
+window.haircutGifts.checkScissors = checkScissors;
 </script>
 
 <!-- Helvetiker Bold, subset to printable ASCII. © 2004 MAGENTA Ltd.; license text is inside the JSON (original_font_information.license_description). -->

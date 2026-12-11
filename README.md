@@ -6,7 +6,7 @@ The things I'm making for people this Christmas, one tab each on the site
 | Tab | What |
 |---|---|
 | [ornaments](https://nikhilmath.github.io/2026-christmas-gifts/#ornaments) | **git merge ornaments**: personalized 3D-printable git-graph ornaments (below) |
-| [haircuts](https://nikhilmath.github.io/2026-christmas-gifts/#haircuts) | 3D-printed scissors for the people who cut my hair, with their name and Christmas 2026 |
+| [haircuts](https://nikhilmath.github.io/2026-christmas-gifts/#haircuts) | working 3D-printed scissors for the people who cut my hair, with their name and Christmas 2026 |
 
 To add another gift type, add a tab link in the `nav.tabs` bar of `index.html` and a matching
 `<main data-panel="…" hidden>` section.
@@ -95,18 +95,41 @@ dependency is three.js, loaded from jsDelivr for the preview and geometry.
 
 ## Haircut scissors
 
-A thank-you for everyone who has cut my hair: a pair of closed hairdressing scissors,
-lying flat, with **the person's name on the upper blade and "Christmas 2026" on the lower
-blade**. Colored finger grips, a pivot screw, a small star, a finger rest and a hanging loop
-set right above the balance point so it hangs level.
+A thank-you for everyone who has cut my hair: a **working pair of hairdressing scissors**,
+printed flat in one go and already assembled, with **the person's name on the upper blade
+and "Christmas 2026" on the lower blade** between two stars. They open and close on a
+printed pivot (about 30° each way); press **Snip** in the preview to see them move.
 
-![Haircut scissors](docs/scissors.png)
+![Haircut scissors, open](docs/scissors.png)
+![Haircut scissors, closed](docs/scissors-closed.png)
 
-It uses the same controls, plates and two-color files as the ornaments (one name per line,
-size slider, bed size, `.3mf` and `.stl` per plate or per person). Same layer stack too:
-blades 0 to 2.4 mm on filament 1, grips, screw, star and writing 2.4 to 3.6 mm on filament 2,
-so the Bambu `.3mf` needs no height editing and the `.stl` needs a pause at layer 13 (Z 2.6 mm).
-A pair is about 134 × 47 mm (longer for long names), so four fit on a 256 mm plate.
+Every pair is 151 × 49 mm (long names shrink to fit the blade), so four fit on a 256 mm plate
+and any name fits a 180 mm bed. Same two-color files as the ornaments: blades and handles
+0 to 2.4 mm on filament 1, the pivot cap, ring inlays, stars and writing 2.4 to 3.6 mm on
+filament 2. The Bambu `.3mf` needs no height editing; the `.stl` needs a pause at layer 13
+(Z 2.6 mm).
+
+### How the pivot works
+
+The two halves cross at a hub around the pivot, like real scissors:
+
+| height | what prints |
+|---|---|
+| 0 – 1.6 mm | half A's hub disc (upper blade + lower ring) |
+| 1.6 – 2.0 mm | air gap |
+| 2.0 – 3.6 mm | half B's hub disc, with a cone-shaped hole |
+| 1.4 – 3.4 mm | A's pin: straight, then a 45° cone that traps B's hub |
+
+Outside the hub both halves are full height and 0.5 mm apart, so they never touch while
+turning. B can lift at most 0.55 mm before the cone stops it, so the halves can't come apart.
+Every overhang is 45° or less, so it prints without supports; only B's hub prints over the
+0.4 mm gap. After printing, twist the rings firmly once to free the pivot. Keep the size at
+90% or more so the gaps stay printable with a 0.4 mm nozzle.
+
+The look came from three competing designs (classic shears, festive, modern), scored by
+three judges on looks, legibility and print quality, and mechanism strength. The modern
+design won, with centered writing, larger text, stars and a smaller thumb ring added from
+the others.
 
 ## Run locally
 
