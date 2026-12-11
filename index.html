@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2026 Christmas</title>
-<meta name="description" content="Christmas 2026: the things I'm making for people this year, from 3D-printed git-graph ornaments to haircuts.">
-<meta property="og:title" content="2026 Christmas">
-<meta property="og:description" content="The things I'm making for people this Christmas: git-graph ornaments, haircuts and more.">
+<title>Christmas 2026</title>
+<meta name="description" content="Christmas 2026: the things I'm making for people this year, from 3D-printed git-graph ornaments to scissors for the people who cut my hair.">
+<meta property="og:title" content="Christmas 2026">
+<meta property="og:description" content="The things I'm making for people this Christmas: git-graph ornaments, haircut scissors and more.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='13' y='3' width='6' height='5' rx='1' fill='%23c9a227'/%3E%3Ccircle cx='16' cy='19' r='12' fill='%23b4232c'/%3E%3Cpath d='M6 17c6 3 14 3 20 0' stroke='%23f6e7c1' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -151,20 +151,35 @@
   nav.tabs svg { width: 16px; height: 16px; fill: currentColor; }
   [data-panel][hidden] { display: none !important; }
 
-  .haircuts .services, .haircuts .booking { max-width: 1000px; }
-  .haircuts h2 { font-size: 30px; margin: 4px 0 6px; color: var(--pine); }
-  .haircuts .intro { color: var(--muted); margin: 0 0 22px; font-size: 16px; max-width: 680px; }
-  .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px; }
-  .service { border-radius: 14px; border-top: 4px solid var(--accent); }
-  .service:nth-child(2) { border-top-color: var(--pine); }
-  .service:nth-child(3) { border-top-color: var(--gold); }
-  .service .bd { padding: 18px 18px 16px; }
-  .service h3 { margin: 0 0 6px; font-size: 20px; }
-  .service p { margin: 0; color: var(--muted); font-size: 15px; }
-  .service .meta { margin-top: 14px; display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
-  .service .meta b { color: var(--text); font-weight: 600; }
-  .booking { border-radius: 14px; padding: 18px; background: var(--panel-2); border: 1px solid var(--border); font-size: 15px; }
-  .booking h3 { margin: 0 0 4px; font-size: 18px; }
+  .haircuts h2 { color: var(--pine); }
+  .haircuts .tab-intro h2 { font-size: 30px; }
+  .haircuts .tab-intro p { font-size: 16px; max-width: 760px; }
+  section.print h2 .hash { color: var(--green); }
+  /* The haircut maker reuses the ornament maker's layout in the festive light theme. */
+  .maker-light .panel { border-radius: 14px; }
+  .maker-light .panel > .hd, .maker-light label.lbl, .maker-light .switch, .maker-light select, .maker-light textarea,
+  .maker-light output, .maker-light .color, .maker-light .log li, .maker-light .log .empty, .maker-light .plates .btn span.meta,
+  .maker-light .viewer .stats, .maker-light .viewer .overlay, .maker-light .viewer .err-box { font-family: var(--sans); }
+  .maker-light .panel > .hd { font-size: 14px; }
+  .maker-light label.lbl { text-transform: none; font-size: 13px; }
+  .maker-light textarea { background: #fff; font-size: 15px; }
+  .maker-light select { background: #fff; }
+  .maker-light input[type=range] { accent-color: var(--accent); }
+  .maker-light output, .maker-light .viewer .stats b { color: var(--accent); }
+  .maker-light .switch input:checked { background: var(--accent); }
+  .maker-light .switch input::after { background: #fff; }
+  .maker-light .btn { background: var(--accent); border-color: transparent; }
+  .maker-light .btn:hover { background: #981c24; }
+  .maker-light .btn.secondary { background: var(--panel-2); border-color: var(--border); color: var(--text); }
+  .maker-light .btn.secondary:hover { background: #ebe0cf; }
+  .maker-light .viewer { background: radial-gradient(ellipse at 50% 20%, #ffffff 0%, #f1e9dc 75%); }
+  .maker-light .viewer .stats { background: rgba(255,255,255,0.85); }
+  .maker-light .log .dot { border-color: var(--accent); }
+  .maker-light .log .cmd .br { color: var(--text); }
+  .maker-light .log li.big .br { color: var(--red); }
+  .maker-light .msg.warn { color: #7a5200; }
+  .maker-light .msg.err { color: var(--red); }
+  .maker-light ol.steps li::marker { color: var(--accent); font-family: var(--sans); }
 
   footer { margin-top: 48px; border-top: 1px solid var(--border); padding: 20px 24px 40px; color: var(--muted); font-size: 12px; }
 </style>
@@ -312,37 +327,105 @@ Grandma</textarea>
 </main>
 
 <main id="panel-haircuts" role="tabpanel" aria-labelledby="tab-haircuts" data-panel="haircuts" hidden>
-  <div class="wrap haircuts">
-    <!-- Edit the services and booking text below. -->
-    <h2>Haircuts</h2>
-    <p class="intro">Fresh cuts for the holidays. Pick a style and get in touch to book a time.</p>
-    <div class="services">
-      <div class="panel service"><div class="bd">
-        <h3>Trim</h3>
-        <p>Tidy up the length and shape, keep the style.</p>
-        <div class="meta"><span>About <b>20 min</b></span><span>Price: <b>ask</b></span></div>
-      </div></div>
-      <div class="panel service"><div class="bd">
-        <h3>Fade</h3>
-        <p>Clipper fade on the sides and back, blended into the top.</p>
-        <div class="meta"><span>About <b>40 min</b></span><span>Price: <b>ask</b></span></div>
-      </div></div>
-      <div class="panel service"><div class="bd">
-        <h3>Kids cut</h3>
-        <p>Quick, simple cuts for the little ones.</p>
-        <div class="meta"><span>About <b>20 min</b></span><span>Price: <b>ask</b></span></div>
-      </div></div>
+  <div class="wrap haircuts maker-light">
+    <div class="tab-intro">
+      <h2>Haircuts</h2>
+      <p>A thank-you for everyone who has cut my hair: a pair of 3D-printed hairdressing scissors with <b>their name on one blade and Christmas 2026 on the other</b>. Type the names, check the preview, download and print.</p>
     </div>
-    <div class="booking">
-      <h3>How to book</h3>
-      Ask in person or send a message to book a time.
+    <div class="grid">
+      <aside class="stack">
+        <div class="panel">
+          <div class="hd"><b>Names</b><span>one pair each</span></div>
+          <div class="bd stack">
+            <div>
+              <label class="lbl" for="hc-names">One name per line</label>
+              <textarea id="hc-names" spellcheck="false" autocomplete="off">Alex
+Jordan</textarea>
+              <div class="hint">Replace these with the people who cut your hair. Up to 12 letters each; spaces are skipped.</div>
+            </div>
+            <div class="row">
+              <label class="switch"><input type="checkbox" id="hc-caps" checked> Capitals</label>
+            </div>
+            <div>
+              <label class="lbl" for="hc-size">Size (length and width; thickness stays 3.6 mm)</label>
+              <div class="row"><input class="grow" type="range" id="hc-size" min="70" max="140" step="5" value="100"><output id="hc-sizeOut" for="hc-size">100%</output></div>
+            </div>
+            <div>
+              <label class="lbl" for="hc-bed">Print bed</label>
+              <select id="hc-bed">
+                <option value="180">180 × 180 mm (e.g. Bambu A1 mini)</option>
+                <option value="220">220 × 220 mm (e.g. Ender-3 class)</option>
+                <option value="256" selected>256 × 256 mm (e.g. Bambu X1 / P1 / A1)</option>
+                <option value="300">300 × 300 mm</option>
+              </select>
+            </div>
+            <div>
+              <label class="lbl">Preview colors</label>
+              <div class="colors">
+                <label class="color"><input type="color" id="hc-colBase" value="#b9c1c9"> Blades</label>
+                <label class="color"><input type="color" id="hc-colGraph" value="#b4232c"> Grips and name</label>
+              </div>
+            </div>
+            <div id="hc-msgs" class="msgs" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="hd"><b>Download</b><span id="hc-plateCount"></span></div>
+          <div class="bd">
+            <div id="hc-plates" class="plates"></div>
+            <div class="hint"><b>.3mf</b> opens in Bambu Studio with the colors already split: blades on filament 1, grips, star and writing on filament 2. <b>.stl</b> is one plain mesh for any slicer (add a filament change at 2.4 mm). Single pairs are in the list under the preview.</div>
+          </div>
+        </div>
+      </aside>
+
+      <div>
+        <div class="viewer" id="hc-viewer">
+          <div class="stats" id="hc-stats"></div>
+          <div class="overlay">Drag to turn · right-drag to move · scroll to zoom</div>
+          <div class="err-box" id="hc-glError">WebGL is not available, so the 3D preview is off.<br>The downloads still work.</div>
+        </div>
+
+        <div class="panel log">
+          <div class="hd"><b>Who gets one</b><span id="hc-logCount"></span></div>
+          <ul id="hc-log"></ul>
+        </div>
+      </div>
     </div>
+
+    <section class="print">
+      <h2>Print it in two colors</h2>
+      <p class="intro">Each pair is two stacked layers: the <b>blades</b> (the whole scissors shape and hanging loop) from 0 to 2.4&nbsp;mm, and the raised <b>grips, screw, star and writing</b> from 2.4 to 3.6&nbsp;mm. Silver or grey for the blades and red, green or gold on top looks best. It prints flat, no supports.</p>
+      <div class="cards">
+        <div class="panel">
+          <div class="hd"><b>Bambu Studio · .3mf</b><span>with AMS</span></div>
+          <div class="bd">
+            <ol class="steps">
+              <li>Download the plate <code>.3mf</code> and open it in Bambu Studio. A note that it loads "geometry data only" is expected.</li>
+              <li>Each pair already has its colors: <b>blades → filament 1</b>, <b>grips and name → filament 2</b>. Nothing to set on the layer slider.</li>
+              <li>Set filament 1 to your blade color and filament 2 to your top color, use a <code>0.20mm</code> process, supports off.</li>
+              <li><b>Slice plate</b>, check the writing shows in color 2, and print.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="hd"><b>No AMS · .stl + pause</b><span>any slicer</span></div>
+          <div class="bd">
+            <ol class="steps">
+              <li>Download the plate <code>.stl</code>, slice at <code>0.2</code>&nbsp;mm layers with supports off and the blade color loaded.</li>
+              <li>Add a pause or color change at <b>layer 13</b> (Z = 2.6&nbsp;mm). In Bambu Studio: right-click the layer slider there and pick <b>Add pause</b>.</li>
+              <li>When it pauses, swap to the top color and resume.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
-    Christmas 2026. The ornament maker runs in your browser and uploads nothing; 3D preview by <a href="https://threejs.org">three.js</a>.
+    Christmas 2026. The ornament and scissors makers run in your browser and upload nothing; 3D preview by <a href="https://threejs.org">three.js</a>.
     Letters use an embedded subset of <i>Helvetiker Bold</i>, © 2004 MAGENTA Ltd., distributed under its own license (included in the page source).
   </div>
 </footer>
@@ -611,7 +694,7 @@ function letterGeometry(ch, cx, cy, box, r = Infinity) {
 // A text label with cap height h, centered horizontally on x, caps vertically centered on y.
 let CAP_AT_10 = 0;
 function labelGeometry(text, x, y, h) {
-  if (!CAP_AT_10) { const t = new TextGeometry('H', { font, size: 10, depth: 1, bevelEnabled: false }); t.computeBoundingBox(); CAP_AT_10 = t.boundingBox.max.y - t.boundingBox.min.y; t.dispose(); }
+  capAt10();
   const g = new TextGeometry(text, { font, size: 10, depth: textDepth(), curveSegments: 8, bevelEnabled: false });
   g.computeBoundingBox();
   const s = h / CAP_AT_10, bb = g.boundingBox;
@@ -650,14 +733,15 @@ function buildOrnament(letters, scale) {
   // Base: rounded convex hull of everything, plus the hanging loop
   const base = [roundedHullShape(hullPts, spec.base.hullR ?? 4)];
   if (spec.loop) base.push(ringShape(spec.loop.x, spec.loop.y, G.loopRo, G.loopRi));
-  const baseParts = [extrude(base, G.baseZ0, G.baseZ1)];
+  return finishParts([extrude(base, G.baseZ0, G.baseZ1)], rawParts, scale);
+}
 
+// Merge the base and raised parts, scale XY (thickness never changes) and move to the origin.
+function finishParts(baseParts, rawParts, scale) {
   const soup = g => (g.index ? g.toNonIndexed() : g);
   const baseGeo = mergeGeometries(baseParts.map(soup), false);
   const rawGeo = mergeGeometries(rawParts.map(soup), false);
   baseParts.concat(rawParts).forEach(g => g.dispose());
-
-  // Size slider scales XY only; thickness never changes.
   baseGeo.scale(scale, scale, 1); rawGeo.scale(scale, scale, 1);
   baseGeo.computeBoundingBox(); rawGeo.computeBoundingBox();
   const bb = baseGeo.boundingBox.clone().union(rawGeo.boundingBox);
@@ -668,6 +752,116 @@ function buildOrnament(letters, scale) {
     w: bb.max.x - bb.min.x, h: bb.max.y - bb.min.y,
     tris: (baseGeo.attributes.position.count + rawGeo.attributes.position.count) / 3,
   };
+}
+
+// ---------------------------------------------------------------------------
+// Haircut gift: a pair of closed hairdressing scissors, lying flat.
+// The name runs along the upper blade, "Christmas 2026" along the lower one.
+//   base   0 → 2.4 mm  silhouette: blades, shank, finger rings, finger rest, hanging loop
+//   raised 2.4 → 3.6 mm grips on the rings, pivot screw, blade line, star, text
+// Pivot screw at the origin, blades to +x, finger rings to -x.
+// ---------------------------------------------------------------------------
+const SC = {
+  ringX: -31, ringY: 11.5, ringRx: 10.5, ringRy: 9, holeRx: 6, holeRy: 4.5,
+  gripInset: 0.9,                 // raised grip band, inset from the base ring's edges
+  pivotR: 3, slotW: 1, slotL: 4.4,
+  textX0: 6.5,                    // text starts right of the pivot screw
+  nameCap: 6.8, nameBand: [1.6, 9.6], maxTextW: 86,
+  dateText: 'Christmas 2026', dateCap: 4.4, dateBand: [-9.6, -1.6],
+  shoulderH: 14, bladeH: 10.6, taper: 30, lineW: 1.2,
+  starX: -9.5, starR: 3.2, starRi: 1.4,
+  loopOverlap: 2,
+};
+function cubicPoints(P, n = 32) {
+  return Array.from({ length: n + 1 }, (_, i) => {
+    const t = i / n, u = 1 - t;
+    return [0, 1].map(k => u*u*u*P[0][k] + 3*u*u*t*P[1][k] + 3*u*t*t*P[2][k] + t*t*t*P[3][k]);
+  });
+}
+function capAt10() {
+  if (!CAP_AT_10) { const t = new TextGeometry('H', { font, size: 10, depth: 1, bevelEnabled: false }); t.computeBoundingBox(); CAP_AT_10 = t.boundingBox.max.y - t.boundingBox.min.y; t.dispose(); }
+  return CAP_AT_10;
+}
+// Text with cap height `cap`, shrunk if needed to fit between band[0] and band[1] and maxW wide.
+// Returns the geometry with its left edge at x = 0, vertically centered on the band.
+function fittedText(text, cap, band, maxW) {
+  const g = new TextGeometry(text, { font, size: 10, depth: textDepth(), curveSegments: 8, bevelEnabled: false });
+  g.computeBoundingBox();
+  const bb = g.boundingBox, w = bb.max.x - bb.min.x, h = bb.max.y - bb.min.y;
+  const s = Math.min(cap / capAt10(), (band[1] - band[0]) / h, maxW / w);
+  g.translate(-bb.min.x, -(bb.min.y + bb.max.y) / 2, 0);
+  g.scale(s, s, 1);
+  g.translate(0, (band[0] + band[1]) / 2, G.rawZ0);
+  return { g, w: w * s };
+}
+function ellipseRing(x, y, rx, ry, hx, hy) {
+  const s = new THREE.Shape(); s.absellipse(x, y, rx, ry, 0, Math.PI * 2, false);
+  const h = new THREE.Path(); h.absellipse(x, y, hx, hy, 0, Math.PI * 2, true);
+  s.holes.push(h); return s;
+}
+// Highest point of a closed outline at a given x (for seating the hanging loop on the top edge).
+function topEdgeAt(points, x) {
+  let best = -Infinity;
+  for (let i = 0; i < points.length; i++) {
+    const a = points[i], b = points[(i + 1) % points.length];
+    if ((a.x - x) * (b.x - x) > 0 || a.x === b.x) continue;
+    best = Math.max(best, a.y + (b.y - a.y) * (x - a.x) / (b.x - a.x));
+  }
+  return best;
+}
+function buildScissors(letters, scale) {
+  const name = fittedText(letters.join(''), SC.nameCap, SC.nameBand, SC.maxTextW);
+  const date = fittedText(SC.dateText, SC.dateCap, SC.dateBand, SC.maxTextW);
+  const span = Math.max(name.w, date.w);
+  const x0 = SC.textX0, xe = x0 + span + 3, xt = xe + SC.taper;
+  name.g.translate(x0 + (span - name.w) / 2, 0, 0);
+  date.g.translate(x0 + (span - date.w) / 2, 0, 0);
+
+  // Base silhouette: shank and both blades as one outline, closed scissors seen from above.
+  const body = new THREE.Shape();
+  body.moveTo(-15, 0);                                           // notch between the finger rings
+  body.lineTo(-22, -14.5);
+  body.quadraticCurveTo(-9, -9.5, 2, -SC.shoulderH);             // shank waist
+  body.lineTo(xe, -SC.bladeH);
+  body.bezierCurveTo(xe + SC.taper * 0.45, -SC.bladeH, xt - SC.taper * 0.3, -3.2, xt - 0.9, -0.8);
+  body.quadraticCurveTo(xt + 0.3, 0, xt - 0.9, 0.8);             // slightly rounded tip
+  body.bezierCurveTo(xt - SC.taper * 0.3, 3.2, xe + SC.taper * 0.45, SC.bladeH, xe, SC.bladeH);
+  body.lineTo(2, SC.shoulderH);
+  body.quadraticCurveTo(-9, 9.5, -22, 14.5);
+  body.lineTo(-15, 0);
+  const rings = [1, -1].map(s => ellipseRing(SC.ringX, s * SC.ringY, SC.ringRx, SC.ringRy, SC.holeRx, SC.holeRy));
+  // Finger rest (tang) curling off the lower ring, like on hairdressing scissors.
+  const tangPts = cubicPoints([[SC.ringX - 2, -SC.ringY - 8.2], [SC.ringX - 8, -SC.ringY - 13], [SC.ringX - 14, -SC.ringY - 13.5], [SC.ringX - 17, -SC.ringY - 11]]);
+  const tang = [strokePolyline(tangPts, 3.2), circleShape(...tangPts[tangPts.length - 1], 1.9)];
+
+  // Hang it from the top edge, right above its balance point, so it hangs level.
+  const outline = body.getPoints(24);
+  const flat = new THREE.ShapeGeometry([body, ...rings, ...tang], 24);
+  let A = 0, cx = 0;
+  const p = flat.attributes.position, idx = flat.index;
+  for (let i = 0; i < idx.count; i += 3) {
+    const [a, b, c] = [0, 1, 2].map(k => idx.getX(i + k));
+    const ax = p.getX(a), ay = p.getY(a), bx = p.getX(b), by = p.getY(b), qx = p.getX(c), qy = p.getY(c);
+    const area = Math.abs((bx - ax) * (qy - ay) - (qx - ax) * (by - ay)) / 2;
+    A += area; cx += area * (ax + bx + qx) / 3;
+  }
+  flat.dispose();
+  cx /= A;
+  const loop = { x: cx, y: topEdgeAt(outline, cx) + G.loopRo - SC.loopOverlap };
+
+  const base = [body, ...rings, ...tang, ringShape(loop.x, loop.y, G.loopRo, G.loopRi)];
+  const gi = SC.gripInset;
+  const raised = [
+    ...[1, -1].map(s => ellipseRing(SC.ringX, s * SC.ringY, SC.ringRx - gi, SC.ringRy - gi, SC.holeRx + gi, SC.holeRy + gi)),
+    strokePolyline([[SC.pivotR - 0.4, 0], [xt - 6, 0]], SC.lineW),
+    new THREE.Shape(starPoints(SC.starX, 0, SC.starR, SC.starRi)),
+  ];
+  const screw = circleShape(0, 0, SC.pivotR);
+  const c45 = Math.SQRT1_2, sl = SC.slotL / 2, sw = SC.slotW / 2;
+  screw.holes.push(new THREE.Path([[-sl, -sw], [-sl, sw], [sl, sw], [sl, -sw]].map(([x, y]) => V(x * c45 - y * c45, x * c45 + y * c45))));
+  raised.push(screw);
+
+  return finishParts([extrude(base, G.baseZ0, G.baseZ1, 48)], [extrude(raised, G.rawZ0, G.rawZ1, 48), name.g, date.g], scale);
 }
 
 // ---------------------------------------------------------------------------
@@ -733,7 +927,7 @@ function writeSTL(parts, title) {
   let n = 0;
   for (const { geo } of parts) n += (geo.index ? geo.index.count : geo.attributes.position.count) / 3;
   const buf = new ArrayBuffer(84 + 50 * n), dv = new DataView(buf);
-  const header = `binary STL - git merge christmas - ${title}`.slice(0, 80);
+  const header = `binary STL - Christmas 2026 - ${title}`.slice(0, 80);
   for (let i = 0; i < 80; i++) dv.setUint8(i, i < header.length ? header.charCodeAt(i) & 0x7f : 0x20);
   dv.setUint32(80, n, true);
   let o = 84;
@@ -840,7 +1034,7 @@ function meshXML(id, { verts, tris }) {
   return out.join('');
 }
 const IDENTITY = '1 0 0 0 1 0 0 0 1 0 0 0';
-async function write3MF(placements, title) {
+async function write3MF(placements, title, naming = { obj: it => `git merge ${it.slug}`, raised: 'git graph' }) {
   // placements: [{ it, x, y }] in bed coordinates (mm, bed corner = origin)
   const res = [], build = [], objCfg = [], plateCfg = [];
   let nextId = 1;
@@ -850,7 +1044,7 @@ async function write3MF(placements, title) {
     res.push(meshXML(graphId, weld(it.geo.rawGeo, G.baseZ1)));
     res.push(`  <object id="${objId}" type="model">\n   <components>\n    <component objectid="${baseId}" transform="${IDENTITY}"/>\n    <component objectid="${graphId}" transform="${IDENTITY}"/>\n   </components>\n  </object>\n`);
     build.push(`  <item objectid="${objId}" transform="1 0 0 0 1 0 0 0 1 ${num(x)} ${num(y)} 0" printable="1"/>\n`);
-    const name = xmlEsc(`git merge ${it.slug}`);
+    const name = xmlEsc(naming.obj(it));
     objCfg.push(`  <object id="${objId}">
     <metadata key="name" value="${name}"/>
     <metadata key="extruder" value="1"/>
@@ -860,7 +1054,7 @@ async function write3MF(placements, title) {
       <metadata key="extruder" value="1"/>
     </part>
     <part id="${graphId}" subtype="normal_part">
-      <metadata key="name" value="${name} · git graph"/>
+      <metadata key="name" value="${name} · ${xmlEsc(naming.raised)}"/>
       <metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/>
       <metadata key="extruder" value="2"/>
     </part>
@@ -915,228 +1109,244 @@ function download(buf, filename) {
 }
 
 // ---------------------------------------------------------------------------
-// Preview
+// A maker: one tab's controls, 3D preview, plates and downloads.
+// Ornaments and haircut gifts each get one; element ids carry cfg.prefix.
 // ---------------------------------------------------------------------------
-const viewer = document.getElementById('viewer');
-let renderer = null;
-try {
-  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-} catch (e) {
-  console.warn('WebGL unavailable:', e.message);
-  document.getElementById('glError').style.display = 'flex';
-}
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(35, 1, 1, 20000);
-camera.up.set(0, 0, 1);
-let controls = null;
-if (renderer) {
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  viewer.prepend(renderer.domElement);
-  controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.08;
-}
-scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x1a2230, 1.6));
-const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(-0.6, -1, 1.6); scene.add(sun);
-const rim = new THREE.DirectionalLight(0x9ecbff, 0.6); rim.position.set(1, 1, 0.6); scene.add(rim);
-
-const matBase = new THREE.MeshStandardMaterial({ color: '#238636', roughness: 0.55, metalness: 0.05 });
-const matGraph = new THREE.MeshStandardMaterial({ color: '#f2cc60', roughness: 0.35, metalness: 0.25 });
-const matBaseBad = new THREE.MeshStandardMaterial({ color: '#6e2b2b', roughness: 0.6 });
-const matPlate = new THREE.MeshStandardMaterial({ color: '#1c2128', roughness: 0.9 });
-let world = new THREE.Group(); scene.add(world);
-const PLATE_SPACING = 40;
-
-function labelSprite(text, color = '#8b949e') {
-  const c = document.createElement('canvas'); c.width = 512; c.height = 64;
-  const ctx = c.getContext('2d');
-  ctx.font = '600 34px "JetBrains Mono", ui-monospace, Menlo, monospace';
-  ctx.fillStyle = color; ctx.textBaseline = 'middle'; ctx.fillText(text, 4, 32);
-  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(128, 16), new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
-  return m;
-}
-function plateMesh(bed, label, color) {
-  const g = new THREE.Group();
-  const top = new THREE.Mesh(new THREE.BoxGeometry(bed, bed, 2), matPlate);
-  top.position.set(bed / 2, bed / 2, -1.01); g.add(top);
-  const grid = new THREE.GridHelper(bed, Math.round(bed / 10), 0x30363d, 0x262c33);
-  grid.rotation.x = Math.PI / 2; grid.position.set(bed / 2, bed / 2, 0.01); g.add(grid);
-  const lab = labelSprite(label, color); lab.position.set(64, -14, 0.02); g.add(lab);
-  return g;
-}
-
-function disposeGroup(group) {
-  group.traverse(o => {
-    if (o.isMesh || o.isLineSegments) {
-      if (!o.userData.shared) o.geometry.dispose();
-      if (o.material && o.material.map) { o.material.map.dispose(); o.material.dispose(); }
-    }
-  });
-}
-
-let lastFitKey = '';
-function fitCamera(w, h) {
-  const cx = w / 2, cy = h / 2 - 8, span = Math.max(h + 30, (w + 30) / Math.max(0.6, camera.aspect));
-  const dist = (span / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.05;
-  camera.position.set(cx, cy - dist * 0.5, dist * 0.87);
-  camera.near = 1; camera.far = dist * 10; camera.updateProjectionMatrix();
-  if (controls) { controls.target.set(cx, cy, 0); controls.update(); }
-}
-let viewerHidden = false;
-function resize() {
-  if (!renderer) return;
-  const r = viewer.getBoundingClientRect();
-  // The preview lives in the ornaments tab; while another tab is open it has no size.
-  if (r.width === 0 || r.height === 0) { viewerHidden = true; return; }
-  renderer.setSize(r.width, r.height, false);
-  camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix();
-  if (viewerHidden) { viewerHidden = false; lastFitKey = ''; rebuild(); }   // re-frame after the tab is shown
-}
-new ResizeObserver(resize).observe(viewer);
-function tick() {
-  requestAnimationFrame(tick);
-  if (!renderer) return;
-  controls.update();
-  renderer.render(scene, camera);
-}
-
-// ---------------------------------------------------------------------------
-// App state
-// ---------------------------------------------------------------------------
-const $ = id => document.getElementById(id);
-const ui = { names: $('names'), caps: $('caps'), size: $('size'), sizeOut: $('sizeOut'), bed: $('bed'), colBase: $('colBase'), colGraph: $('colGraph') };
-const cache = new Map();   // `${letters}|${scale}` → ornament geometry
-const state = { items: [], plates: [], tooBig: [], bed: 256, scale: 1 };
 const ICON_DL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg>';
 const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const mm = v => v.toFixed(0);
+const PLATE_SPACING = 40;
 
-function rebuild() {
-  const caps = ui.caps.checked, scale = +ui.size.value / 100, bed = +ui.bed.value;
-  ui.sizeOut.value = `${ui.size.value}%`;
-  const parsed = parseNames(ui.names.value, caps);
-  const msgs = [];
-  const used = new Set();
-  const items = [];
-  parsed.forEach((p, order) => {
-    if (p.dropped.length) msgs.push(['warn', `"${p.name}": skipped ${p.dropped.map(c => `"${c}"`).join(', ')} (not in the ornament font)`]);
-    if (p.truncated) msgs.push(['warn', `"${p.name}": only the first ${G.maxLetters} letters fit on one ornament`]);
-    if (!p.letters.length) { msgs.push(['err', `"${p.name}": no printable letters`]); return; }
-    const key = `${p.letters.join('')}|${scale}`;
-    used.add(key);
-    if (!cache.has(key)) cache.set(key, buildOrnament(p.letters, scale));
-    const o = cache.get(key);
-    items.push({ ...p, order, key, geo: o, w: o.w, h: o.h });
-  });
-  for (const [k, o] of cache) if (!used.has(k)) { o.baseGeo.dispose(); o.rawGeo.dispose(); cache.delete(k); }
-
-  const { plates, tooBig } = pack(items, bed);
-  for (const it of tooBig) {
-    const fit = Math.floor(((bed - 2 * MARGIN) / Math.max(it.w, it.h)) * scale * 100 / 5) * 5;
-    const hint = fit >= +ui.size.min ? `Set the size to ${fit}% or less, or pick a bigger bed.` : 'Pick a bigger bed.';
-    msgs.push(['err', `"${it.name}" is ${mm(it.w)} × ${mm(it.h)} mm, too big for a ${bed} mm bed. ${hint}`]);
+function createMaker(cfg) {
+  const $ = id => document.getElementById(cfg.prefix + id);
+  const T = cfg.theme;
+  const viewer = $('viewer');
+  let renderer = null;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  } catch (e) {
+    console.warn('WebGL unavailable:', e.message);
+    $('glError').style.display = 'flex';
   }
-  Object.assign(state, { items, plates, tooBig, bed, scale });
-
-  // Messages
-  $('msgs').innerHTML = msgs.map(([k, t]) => `<div class="msg ${k}">${esc(t)}</div>`).join('');
-
-  // Plate buttons
-  $('plateCount').textContent = plates.length ? `${plates.length} plate${plates.length > 1 ? 's' : ''}` : '';
-  $('plates').innerHTML = plates.length
-    ? plates.map((p, i) => `<div class="plate-row"><button class="btn" data-plate="${i}" data-fmt="3mf" title="Bambu Studio project: base on filament 1, graph on filament 2">${ICON_DL} plate-${i + 1}.3mf <span class="meta">${p.items.length} ornament${p.items.length > 1 ? 's' : ''} · 2 colors</span></button><button class="btn secondary" data-plate="${i}" data-fmt="stl" title="Single-color STL, use a filament change at 2.4 mm">.stl</button></div>`).join('')
-    : '<div class="hint">Nothing to print yet.</div>';
-
-  // Log
-  const placed = new Set(plates.flatMap(p => p.items.map(x => x.it)));
-  $('logCount').textContent = `${items.length} commit${items.length === 1 ? '' : 's'}`;
-  $('log').innerHTML = items.length ? items.map((it, i) => {
-    const big = !placed.has(it);
-    const plateNo = plates.findIndex(p => p.items.some(x => x.it === it)) + 1;
-    return `<li class="${big ? 'big' : ''}"><span class="dot"></span>
-      <span class="cmd"><span class="git">git merge</span> <span class="br">${esc(it.slug)}</span><span class="letters">${esc(it.letters.join(''))}</span></span>
-      <span class="${big ? 'flag' : 'size'}">${mm(it.w)} × ${mm(it.h)} mm${big ? ' · too big for bed' : ` · plate ${plateNo}`}</span>
-      <span class="dl"><button class="btn secondary small" data-item="${i}" data-fmt="3mf" title="Bambu Studio 3MF with colors per part">${ICON_DL} .3mf</button><button class="btn secondary small" data-item="${i}" data-fmt="stl" title="Binary STL">.stl</button></span></li>`;
-  }).join('') : '<li class="empty">Type some names to start.</li>';
-
-  // Stats
-  const tris = items.reduce((s, it) => s + it.geo.tris, 0);
-  $('stats').innerHTML = `<b>${items.length}</b> ornament${items.length === 1 ? '' : 's'} · <b>${plates.length}</b> plate${plates.length === 1 ? '' : 's'} · ${bed} mm bed · ${(tris / 1000).toFixed(0)}k tris`;
-
-  // Scene
-  disposeGroup(world); scene.remove(world); world = new THREE.Group(); scene.add(world);
-  const stride = bed + PLATE_SPACING;
-  plates.forEach((p, i) => {
-    const g = plateMesh(bed, `PLATE ${i + 1}`, '#8b949e'); g.position.x = i * stride; world.add(g);
-    for (const { it, x, y } of p.items) addOrnament(it, i * stride + x, y, false);
-  });
-  let extentW = Math.max(1, plates.length) * stride - PLATE_SPACING;
-  if (tooBig.length) {
-    let x = plates.length * stride, maxH = 0;
-    const lab = labelSprite('TOO BIG FOR BED', '#f85149'); lab.position.set(x + 64, -14, 0.02); world.add(lab);
-    for (const it of tooBig) { addOrnament(it, x, 0, true); x += it.w + GAP * 2; maxH = Math.max(maxH, it.h); }
-    extentW = x;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 1, 20000);
+  camera.up.set(0, 0, 1);
+  let controls = null;
+  if (renderer) {
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    viewer.prepend(renderer.domElement);
+    controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
   }
-  const fitKey = `${plates.length}|${tooBig.length}|${bed}`;
-  if (fitKey !== lastFitKey) { lastFitKey = fitKey; fitCamera(extentW, bed); }
-}
-function addOrnament(it, x, y, bad) {
-  const b = new THREE.Mesh(it.geo.baseGeo, bad ? matBaseBad : matBase);
-  const r = new THREE.Mesh(it.geo.rawGeo, matGraph);
-  for (const m of [b, r]) { m.userData.shared = true; m.position.set(x, y, 0); world.add(m); }
+  scene.add(new THREE.HemisphereLight(T.sky, T.ground, 1.6));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(-0.6, -1, 1.6); scene.add(sun);
+  const rim = new THREE.DirectionalLight(T.rim, 0.6); rim.position.set(1, 1, 0.6); scene.add(rim);
+
+  const ui = { names: $('names'), caps: $('caps'), size: $('size'), sizeOut: $('sizeOut'), bed: $('bed'), colBase: $('colBase'), colGraph: $('colGraph') };
+  const matBase = new THREE.MeshStandardMaterial({ color: ui.colBase.value, roughness: 0.55, metalness: 0.05 });
+  const matGraph = new THREE.MeshStandardMaterial({ color: ui.colGraph.value, roughness: 0.35, metalness: 0.25 });
+  const matBaseBad = new THREE.MeshStandardMaterial({ color: '#6e2b2b', roughness: 0.6 });
+  const matPlate = new THREE.MeshStandardMaterial({ color: T.plate, roughness: 0.9 });
+  let world = new THREE.Group(); scene.add(world);
+
+  function labelSprite(text, color = T.label) {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 64;
+    const ctx = c.getContext('2d');
+    ctx.font = T.labelFont;
+    ctx.fillStyle = color; ctx.textBaseline = 'middle'; ctx.fillText(text, 4, 32);
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+    return new THREE.Mesh(new THREE.PlaneGeometry(128, 16), new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
+  }
+  function plateMesh(bed, label) {
+    const g = new THREE.Group();
+    const top = new THREE.Mesh(new THREE.BoxGeometry(bed, bed, 2), matPlate);
+    top.position.set(bed / 2, bed / 2, -1.01); g.add(top);
+    const grid = new THREE.GridHelper(bed, Math.round(bed / 10), T.grid[0], T.grid[1]);
+    grid.rotation.x = Math.PI / 2; grid.position.set(bed / 2, bed / 2, 0.01); g.add(grid);
+    const lab = labelSprite(label); lab.position.set(64, -14, 0.02); g.add(lab);
+    return g;
+  }
+  function disposeGroup(group) {
+    group.traverse(o => {
+      if (o.isMesh || o.isLineSegments) {
+        if (!o.userData.shared) o.geometry.dispose();
+        if (o.material && o.material.map) { o.material.map.dispose(); o.material.dispose(); }
+      }
+    });
+  }
+
+  let lastFitKey = '';
+  function fitCamera(w, h) {
+    const cx = w / 2, cy = h / 2 - 8, span = Math.max(h + 30, (w + 30) / Math.max(0.6, camera.aspect));
+    const dist = (span / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.05;
+    camera.position.set(cx, cy - dist * 0.5, dist * 0.87);
+    camera.near = 1; camera.far = dist * 10; camera.updateProjectionMatrix();
+    if (controls) { controls.target.set(cx, cy, 0); controls.update(); }
+  }
+  let viewerHidden = false;
+  function resize() {
+    if (!renderer) return;
+    const r = viewer.getBoundingClientRect();
+    // While another tab is open this preview has no size: skip it until it is shown again.
+    if (r.width === 0 || r.height === 0) { viewerHidden = true; return; }
+    renderer.setSize(r.width, r.height, false);
+    camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix();
+    if (viewerHidden) { viewerHidden = false; lastFitKey = ''; rebuild(); }   // re-frame after the tab is shown
+  }
+  new ResizeObserver(resize).observe(viewer);
+  function tick() {
+    requestAnimationFrame(tick);
+    if (!renderer || viewerHidden) return;
+    controls.update();
+    renderer.render(scene, camera);
+  }
+
+  const cache = new Map();   // `${letters}|${scale}` → geometry
+  const state = { items: [], plates: [], tooBig: [], bed: 256, scale: 1 };
+  const nouns = n => (n === 1 ? cfg.noun : cfg.nouns);
+
+  function rebuild() {
+    const caps = ui.caps.checked, scale = +ui.size.value / 100, bed = +ui.bed.value;
+    ui.sizeOut.value = `${ui.size.value}%`;
+    const parsed = parseNames(ui.names.value, caps);
+    const msgs = [], used = new Set(), items = [];
+    parsed.forEach((p, order) => {
+      if (p.dropped.length) msgs.push(['warn', `"${p.name}": skipped ${p.dropped.map(c => `"${c}"`).join(', ')} (not in the font)`]);
+      if (p.truncated) msgs.push(['warn', `"${p.name}": only the first ${G.maxLetters} letters fit`]);
+      if (!p.letters.length) { msgs.push(['err', `"${p.name}": no printable letters`]); return; }
+      const key = `${p.letters.join('')}|${scale}`;
+      used.add(key);
+      if (!cache.has(key)) cache.set(key, cfg.build(p.letters, scale));
+      const o = cache.get(key);
+      items.push({ ...p, order, key, geo: o, w: o.w, h: o.h });
+    });
+    for (const [k, o] of cache) if (!used.has(k)) { o.baseGeo.dispose(); o.rawGeo.dispose(); cache.delete(k); }
+
+    const { plates, tooBig } = pack(items, bed);
+    for (const it of tooBig) {
+      const fit = Math.floor(((bed - 2 * MARGIN) / Math.max(it.w, it.h)) * scale * 100 / 5) * 5;
+      const hint = fit >= +ui.size.min ? `Set the size to ${fit}% or less, or pick a bigger bed.` : 'Pick a bigger bed.';
+      msgs.push(['err', `"${it.name}" is ${mm(it.w)} × ${mm(it.h)} mm, too big for a ${bed} mm bed. ${hint}`]);
+    }
+    Object.assign(state, { items, plates, tooBig, bed, scale });
+
+    $('msgs').innerHTML = msgs.map(([k, t]) => `<div class="msg ${k}">${esc(t)}</div>`).join('');
+
+    $('plateCount').textContent = plates.length ? `${plates.length} plate${plates.length > 1 ? 's' : ''}` : '';
+    $('plates').innerHTML = plates.length
+      ? plates.map((p, i) => `<div class="plate-row"><button class="btn" data-plate="${i}" data-fmt="3mf" title="Bambu Studio project: base on filament 1, ${esc(cfg.raisedPart)} on filament 2">${ICON_DL} plate-${i + 1}.3mf <span class="meta">${p.items.length} ${nouns(p.items.length)} · 2 colors</span></button><button class="btn secondary" data-plate="${i}" data-fmt="stl" title="Single-color STL, use a filament change at 2.4 mm">.stl</button></div>`).join('')
+      : '<div class="hint">Nothing to print yet.</div>';
+
+    const placed = new Set(plates.flatMap(p => p.items.map(x => x.it)));
+    $('logCount').textContent = cfg.countLabel(items.length);
+    $('log').innerHTML = items.length ? items.map((it, i) => {
+      const big = !placed.has(it);
+      const plateNo = plates.findIndex(p => p.items.some(x => x.it === it)) + 1;
+      return `<li class="${big ? 'big' : ''}"><span class="dot"></span>
+        <span class="cmd">${cfg.itemLabel(it, esc)}</span>
+        <span class="${big ? 'flag' : 'size'}">${mm(it.w)} × ${mm(it.h)} mm${big ? ' · too big for bed' : ` · plate ${plateNo}`}</span>
+        <span class="dl"><button class="btn secondary small" data-item="${i}" data-fmt="3mf" title="Bambu Studio 3MF with colors per part">${ICON_DL} .3mf</button><button class="btn secondary small" data-item="${i}" data-fmt="stl" title="Binary STL">.stl</button></span></li>`;
+    }).join('') : '<li class="empty">Type some names to start.</li>';
+
+    const tris = items.reduce((s, it) => s + it.geo.tris, 0);
+    $('stats').innerHTML = `<b>${items.length}</b> ${nouns(items.length)} · <b>${plates.length}</b> plate${plates.length === 1 ? '' : 's'} · ${bed} mm bed · ${(tris / 1000).toFixed(0)}k tris`;
+
+    disposeGroup(world); scene.remove(world); world = new THREE.Group(); scene.add(world);
+    const stride = bed + PLATE_SPACING;
+    plates.forEach((p, i) => {
+      const g = plateMesh(bed, `PLATE ${i + 1}`); g.position.x = i * stride; world.add(g);
+      for (const { it, x, y } of p.items) addItem(it, i * stride + x, y, false);
+    });
+    let extentW = Math.max(1, plates.length) * stride - PLATE_SPACING;
+    if (tooBig.length) {
+      let x = plates.length * stride;
+      const lab = labelSprite('TOO BIG FOR BED', T.bad); lab.position.set(x + 64, -14, 0.02); world.add(lab);
+      for (const it of tooBig) { addItem(it, x, 0, true); x += it.w + GAP * 2; }
+      extentW = x;
+    }
+    const fitKey = `${plates.length}|${tooBig.length}|${bed}`;
+    if (fitKey !== lastFitKey) { lastFitKey = fitKey; fitCamera(extentW, bed); }
+  }
+  function addItem(it, x, y, bad) {
+    const b = new THREE.Mesh(it.geo.baseGeo, bad ? matBaseBad : matBase);
+    const r = new THREE.Mesh(it.geo.rawGeo, matGraph);
+    for (const m of [b, r]) { m.userData.shared = true; m.position.set(x, y, 0); world.add(m); }
+  }
+
+  const naming = { obj: it => cfg.objName(it.slug), raised: cfg.raisedPart };
+  function plateSTL(i) {
+    const p = state.plates[i];
+    const parts = p.items.flatMap(({ it, x, y }) => [{ geo: it.geo.baseGeo, dx: x, dy: y }, { geo: it.geo.rawGeo, dx: x, dy: y }]);
+    return writeSTL(parts, `${cfg.title} plate ${i + 1} of ${state.plates.length}, ${state.bed} mm bed`);
+  }
+  function itemSTL(i) {
+    const it = state.items[i];
+    return writeSTL([{ geo: it.geo.baseGeo }, { geo: it.geo.rawGeo }], cfg.objName(it.slug));
+  }
+  function plate3MF(i) {
+    return write3MF(state.plates[i].items, `${cfg.title} · plate ${i + 1} of ${state.plates.length}`, naming);
+  }
+  function item3MF(i) {
+    const it = state.items[i], bed = state.bed;
+    // Center a single piece on the bed (it may be larger than the bed if flagged).
+    return write3MF([{ it, x: (bed - it.w) / 2, y: (bed - it.h) / 2 }], cfg.objName(it.slug), naming);
+  }
+  async function busy(btn, fn) {
+    btn.disabled = true; const old = btn.style.opacity; btn.style.opacity = 0.6;
+    try { await fn(); } catch (err) { console.error(err); alert(`Export failed: ${err.message}`); }
+    finally { btn.disabled = false; btn.style.opacity = old; }
+  }
+  $('plates').addEventListener('click', e => {
+    const b = e.target.closest('[data-plate]'); if (!b) return;
+    const i = +b.dataset.plate, base = cfg.plateFile(i, state.plates.length);
+    busy(b, async () => b.dataset.fmt === '3mf' ? download(await plate3MF(i), `${base}.3mf`) : download(plateSTL(i), `${base}.stl`));
+  });
+  $('log').addEventListener('click', e => {
+    const b = e.target.closest('[data-item]'); if (!b) return;
+    const i = +b.dataset.item, base = cfg.itemFile(state.items[i].slug);
+    busy(b, async () => b.dataset.fmt === '3mf' ? download(await item3MF(i), `${base}.3mf`) : download(itemSTL(i), `${base}.stl`));
+  });
+
+  let timer = 0;
+  const schedule = () => { clearTimeout(timer); timer = setTimeout(rebuild, 150); };
+  ui.names.addEventListener('input', schedule);
+  ui.size.addEventListener('input', () => { ui.sizeOut.value = `${ui.size.value}%`; schedule(); });
+  for (const el of [ui.caps, ui.bed]) el.addEventListener('change', rebuild);
+  ui.colBase.addEventListener('input', () => matBase.color.set(ui.colBase.value));
+  ui.colGraph.addEventListener('input', () => matGraph.color.set(ui.colGraph.value));
+
+  resize();
+  rebuild();
+  tick();
+  return { state, plateSTL, itemSTL, plate3MF, item3MF, rebuild, G, camera, controls };
 }
 
-function plateSTL(i) {
-  const p = state.plates[i];
-  const parts = p.items.flatMap(({ it, x, y }) => [{ geo: it.geo.baseGeo, dx: x, dy: y }, { geo: it.geo.rawGeo, dx: x, dy: y }]);
-  return writeSTL(parts, `plate ${i + 1} of ${state.plates.length}, ${state.bed} mm bed`);
-}
-function itemSTL(i) {
-  const it = state.items[i];
-  return writeSTL([{ geo: it.geo.baseGeo }, { geo: it.geo.rawGeo }], `git merge ${it.slug}`);
-}
+const DARK = { sky: 0xdfe8ff, ground: 0x1a2230, rim: 0x9ecbff, plate: '#1c2128', grid: [0x30363d, 0x262c33], label: '#8b949e', bad: '#f85149', labelFont: '600 34px "JetBrains Mono", ui-monospace, Menlo, monospace' };
+const LIGHT = { sky: 0xfffaf0, ground: 0x8a7a66, rim: 0xffe2b8, plate: '#e9e0d2', grid: [0xcdbfa9, 0xdcd1c0], label: '#75685c', bad: '#b4232c', labelFont: '600 32px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' };
 
-function plate3MF(i) {
-  return write3MF(state.plates[i].items, `git merge christmas · plate ${i + 1} of ${state.plates.length}`);
-}
-function item3MF(i) {
-  const it = state.items[i], bed = state.bed;
-  // Center a single ornament on the bed (it may be larger than the bed if flagged).
-  return write3MF([{ it, x: (bed - it.w) / 2, y: (bed - it.h) / 2 }], `git merge ${it.slug}`);
-}
-async function busy(btn, fn) {
-  btn.disabled = true; const old = btn.style.opacity; btn.style.opacity = 0.6;
-  try { await fn(); } catch (err) { console.error(err); alert(`Export failed: ${err.message}`); }
-  finally { btn.disabled = false; btn.style.opacity = old; }
-}
-$('plates').addEventListener('click', e => {
-  const b = e.target.closest('[data-plate]'); if (!b) return;
-  const i = +b.dataset.plate, base = `git-merge-christmas-plate-${i + 1}-of-${state.plates.length}`;
-  busy(b, async () => b.dataset.fmt === '3mf' ? download(await plate3MF(i), `${base}.3mf`) : download(plateSTL(i), `${base}.stl`));
+// Small hooks for automated tests.
+window.gitMergeChristmas = createMaker({
+  prefix: '', build: buildOrnament, theme: DARK, title: 'git merge christmas',
+  noun: 'ornament', nouns: 'ornaments', raisedPart: 'git graph',
+  countLabel: n => `${n} commit${n === 1 ? '' : 's'}`,
+  itemLabel: (it, esc) => `<span class="git">git merge</span> <span class="br">${esc(it.slug)}</span><span class="letters">${esc(it.letters.join(''))}</span>`,
+  objName: slug => `git merge ${slug}`,
+  itemFile: slug => `git-merge-${slug}`,
+  plateFile: (i, n) => `git-merge-christmas-plate-${i + 1}-of-${n}`,
 });
-$('log').addEventListener('click', e => {
-  const b = e.target.closest('[data-item]'); if (!b) return;
-  const i = +b.dataset.item, base = `git-merge-${state.items[i].slug}`;
-  busy(b, async () => b.dataset.fmt === '3mf' ? download(await item3MF(i), `${base}.3mf`) : download(itemSTL(i), `${base}.stl`));
+window.haircutGifts = createMaker({
+  prefix: 'hc-', build: buildScissors, theme: LIGHT, title: 'haircut scissors',
+  noun: 'pair of scissors', nouns: 'pairs of scissors', raisedPart: 'grips and name',
+  countLabel: n => `${n} name${n === 1 ? '' : 's'}`,
+  itemLabel: (it, esc) => `<span class="br">${esc(it.name)}</span><span class="letters">${esc(it.letters.join(''))} · ${esc(SC.dateText)}</span>`,
+  objName: slug => `scissors ${slug}`,
+  itemFile: slug => `haircut-scissors-${slug}`,
+  plateFile: (i, n) => `haircut-scissors-plate-${i + 1}-of-${n}`,
 });
-
-let timer = 0;
-const schedule = () => { clearTimeout(timer); timer = setTimeout(rebuild, 150); };
-ui.names.addEventListener('input', schedule);
-ui.size.addEventListener('input', () => { ui.sizeOut.value = `${ui.size.value}%`; schedule(); });
-for (const el of [ui.caps, ui.bed]) el.addEventListener('change', rebuild);
-ui.colBase.addEventListener('input', () => matBase.color.set(ui.colBase.value));
-ui.colGraph.addEventListener('input', () => matGraph.color.set(ui.colGraph.value));
-
-resize();
-rebuild();
-tick();
-// Small hook for automated tests.
-window.gitMergeChristmas = { state, plateSTL, itemSTL, plate3MF, item3MF, rebuild, G, camera, controls };
 </script>
 
 <!-- Helvetiker Bold, subset to printable ASCII. © 2004 MAGENTA Ltd.; license text is inside the JSON (original_font_information.license_description). -->
-<script type="application/json" id="font-helvetiker-bold">{"glyphs":{"S":{"x_min":0,"x_max":826,"ha":915,"o":"m 826 306 q 701 55 826 148 q 423 -29 587 -29 q 138 60 255 -29 q 0 318 13 154 l 208 318 q 288 192 216 238 q 437 152 352 152 q 559 181 506 152 q 623 282 623 217 q 466 411 623 372 q 176 487 197 478 q 18 719 18 557 q 136 958 18 869 q 399 1040 244 1040 q 670 956 561 1040 q 791 713 791 864 l 591 713 q 526 826 583 786 q 393 866 469 866 q 277 838 326 866 q 218 742 218 804 q 374 617 218 655 q 667 542 646 552 q 826 306 826 471 "},"/":{"x_min":196.109375,"x_max":632.5625,"ha":828,"o":"m 632 1040 l 289 -128 l 196 -128 l 538 1040 l 632 1040 "},"y":{"x_min":0,"x_max":738.890625,"ha":828,"o":"m 738 749 l 444 -107 q 361 -238 413 -199 q 213 -277 308 -277 q 156 -275 176 -277 q 120 -271 131 -271 l 120 -110 q 147 -113 134 -111 q 179 -116 161 -116 q 247 -91 226 -116 q 269 -17 269 -67 q 206 173 269 -4 q 84 515 162 301 q 0 749 41 632 l 218 749 l 376 207 l 529 749 l 738 749 "},"g":{"x_min":0,"x_max":724,"ha":839,"o":"m 724 48 q 637 -223 724 -142 q 357 -304 551 -304 q 140 -253 226 -304 q 23 -72 36 -192 l 243 -72 q 290 -127 255 -110 q 368 -144 324 -144 q 504 -82 470 -144 q 530 71 530 -38 l 530 105 q 441 25 496 51 q 319 0 386 0 q 79 115 166 0 q 0 377 0 219 q 77 647 0 534 q 317 775 166 775 q 534 656 456 775 l 534 748 l 724 748 l 724 48 m 368 167 q 492 237 447 167 q 530 382 530 297 q 490 529 530 466 q 364 603 444 603 q 240 532 284 603 q 201 386 201 471 q 240 239 201 300 q 368 167 286 167 "},"e":{"x_min":0,"x_max":708,"ha":808,"o":"m 708 321 l 207 321 q 254 186 207 236 q 362 141 298 141 q 501 227 453 141 l 700 227 q 566 36 662 104 q 362 -26 477 -26 q 112 72 213 -26 q 0 369 0 182 q 95 683 0 573 q 358 793 191 793 q 619 677 531 793 q 708 321 708 561 m 501 453 q 460 571 501 531 q 353 612 420 612 q 247 570 287 612 q 207 453 207 529 l 501 453 "},"J":{"x_min":0,"x_max":649,"ha":760,"o":"m 649 294 q 573 48 649 125 q 327 -29 497 -29 q 61 82 136 -29 q 0 375 0 173 l 200 375 l 199 309 q 219 194 199 230 q 321 145 249 145 q 418 193 390 145 q 441 307 441 232 l 441 1013 l 649 1013 l 649 294 "},"^":{"x_min":197.21875,"x_max":630.5625,"ha":828,"o":"m 630 836 l 536 836 l 413 987 l 294 836 l 197 836 l 331 1090 l 493 1090 l 630 836 "},"D":{"x_min":0,"x_max":864,"ha":968,"o":"m 400 1013 q 736 874 608 1013 q 864 523 864 735 q 717 146 864 293 q 340 0 570 0 l 0 0 l 0 1013 l 400 1013 m 398 837 l 206 837 l 206 182 l 372 182 q 584 276 507 182 q 657 504 657 365 q 594 727 657 632 q 398 837 522 837 "},"w":{"x_min":0,"x_max":1056.953125,"ha":1150,"o":"m 1056 749 l 848 0 l 647 0 l 527 536 l 412 0 l 211 0 l 0 749 l 202 749 l 325 226 l 429 748 l 633 748 l 740 229 l 864 749 l 1056 749 "},"$":{"x_min":0,"x_max":704,"ha":800,"o":"m 682 693 l 495 693 q 468 782 491 749 q 391 831 441 824 l 391 579 q 633 462 562 534 q 704 259 704 389 q 616 57 704 136 q 391 -22 528 -22 l 391 -156 l 308 -156 l 308 -22 q 76 69 152 -7 q 0 300 0 147 l 183 300 q 215 191 190 230 q 308 128 245 143 l 308 414 q 84 505 157 432 q 12 700 12 578 q 89 902 12 824 q 308 981 166 981 l 308 1069 l 391 1069 l 391 981 q 595 905 521 981 q 682 693 670 829 m 308 599 l 308 831 q 228 796 256 831 q 200 712 200 762 q 225 642 200 668 q 308 599 251 617 m 391 128 q 476 174 449 140 q 504 258 504 207 q 391 388 504 354 l 391 128 "},"\\":{"x_min":-0.03125,"x_max":434.765625,"ha":532,"o":"m 434 -128 l 341 -128 l 0 1039 l 91 1040 l 434 -128 "},"-":{"x_min":27.78125,"x_max":413.890625,"ha":525,"o":"m 413 279 l 27 279 l 27 468 l 413 468 l 413 279 "},"Q":{"x_min":0,"x_max":995.59375,"ha":1096,"o":"m 995 49 l 885 -70 l 762 42 q 641 -12 709 4 q 497 -29 572 -29 q 135 123 271 -29 q 0 504 0 276 q 131 881 0 731 q 497 1040 270 1040 q 859 883 719 1040 q 994 506 994 731 q 966 321 994 413 q 884 152 938 229 l 995 49 m 730 299 q 767 395 755 344 q 779 504 779 446 q 713 743 779 644 q 505 857 638 857 q 284 745 366 857 q 210 501 210 644 q 279 265 210 361 q 492 157 357 157 q 615 181 557 157 l 508 287 l 620 405 l 730 299 "},"M":{"x_min":0,"x_max":1019,"ha":1135,"o":"m 1019 0 l 823 0 l 823 819 l 618 0 l 402 0 l 194 818 l 194 0 l 0 0 l 0 1013 l 309 1012 l 510 241 l 707 1013 l 1019 1013 l 1019 0 "},"C":{"x_min":0,"x_max":970.828125,"ha":1043,"o":"m 970 345 q 802 70 933 169 q 490 -29 672 -29 q 130 130 268 -29 q 0 506 0 281 q 134 885 0 737 q 502 1040 275 1040 q 802 939 668 1040 q 965 679 936 838 l 745 679 q 649 809 716 761 q 495 857 582 857 q 283 747 361 857 q 214 508 214 648 q 282 267 214 367 q 493 154 359 154 q 651 204 584 154 q 752 345 718 255 l 970 345 "},"!":{"x_min":0,"x_max":204,"ha":307,"o":"m 204 739 q 182 515 204 686 q 152 282 167 398 l 52 282 q 13 589 27 473 q 0 739 0 704 l 0 1013 l 204 1013 l 204 739 m 204 0 l 0 0 l 0 203 l 204 203 l 204 0 "},"{":{"x_min":0,"x_max":501.390625,"ha":599,"o":"m 501 -285 q 229 -209 301 -285 q 176 -35 176 -155 q 182 47 176 -8 q 189 126 189 103 q 156 245 189 209 q 0 294 112 294 l 0 438 q 154 485 111 438 q 189 603 189 522 q 186 666 189 636 q 176 783 176 772 q 231 945 176 894 q 501 1015 306 1015 l 501 872 q 370 833 408 872 q 340 737 340 801 q 342 677 340 705 q 353 569 353 579 q 326 451 353 496 q 207 366 291 393 q 327 289 294 346 q 353 164 353 246 q 348 79 353 132 q 344 17 344 26 q 372 -95 344 -58 q 501 -141 408 -141 l 501 -285 "},"X":{"x_min":0,"x_max":894.453125,"ha":999,"o":"m 894 0 l 654 0 l 445 351 l 238 0 l 0 0 l 316 516 l 0 1013 l 238 1013 l 445 659 l 652 1013 l 894 1013 l 577 519 l 894 0 "},"#":{"x_min":0,"x_max":1019.453125,"ha":1117,"o":"m 1019 722 l 969 582 l 776 581 l 717 417 l 919 417 l 868 279 l 668 278 l 566 -6 l 413 -5 l 516 279 l 348 279 l 247 -6 l 94 -6 l 196 278 l 0 279 l 49 417 l 245 417 l 304 581 l 98 582 l 150 722 l 354 721 l 455 1006 l 606 1006 l 507 721 l 673 722 l 776 1006 l 927 1006 l 826 721 l 1019 722 m 627 581 l 454 581 l 394 417 l 567 417 l 627 581 "},")":{"x_min":0,"x_max":389,"ha":486,"o":"m 389 357 q 319 14 389 187 q 145 -293 259 -134 l 0 -293 q 139 22 90 -142 q 189 358 189 187 q 139 689 189 525 q 0 1013 90 853 l 145 1013 q 319 703 258 857 q 389 357 389 528 "},"}":{"x_min":0,"x_max":500,"ha":597,"o":"m 500 294 q 348 246 390 294 q 315 128 315 209 q 320 42 315 101 q 326 -48 326 -17 q 270 -214 326 -161 q 0 -285 196 -285 l 0 -141 q 126 -97 90 -141 q 154 8 154 -64 q 150 91 154 37 q 146 157 146 145 q 172 281 146 235 q 294 366 206 339 q 173 451 208 390 q 146 576 146 500 q 150 655 146 603 q 154 731 154 708 q 126 831 154 799 q 0 872 90 872 l 0 1015 q 270 944 196 1015 q 326 777 326 891 q 322 707 326 747 q 313 593 313 612 q 347 482 313 518 q 500 438 390 438 l 500 294 "},"a":{"x_min":0,"x_max":700,"ha":786,"o":"m 700 0 l 488 0 q 465 93 469 45 q 365 5 427 37 q 233 -26 303 -26 q 65 37 130 -26 q 0 205 0 101 q 120 409 0 355 q 343 452 168 431 q 465 522 465 468 q 424 588 465 565 q 337 611 384 611 q 250 581 285 611 q 215 503 215 552 l 26 503 q 113 707 26 633 q 328 775 194 775 q 538 723 444 775 q 657 554 657 659 l 657 137 q 666 73 657 101 q 700 33 675 45 l 700 0 m 465 297 l 465 367 q 299 322 358 340 q 193 217 193 287 q 223 150 193 174 q 298 127 254 127 q 417 175 370 127 q 465 297 465 224 "},"=":{"x_min":29.171875,"x_max":798.609375,"ha":828,"o":"m 798 502 l 29 502 l 29 635 l 798 635 l 798 502 m 798 204 l 29 204 l 29 339 l 798 339 l 798 204 "},"N":{"x_min":0,"x_max":833,"ha":949,"o":"m 833 0 l 617 0 l 206 695 l 206 0 l 0 0 l 0 1013 l 216 1013 l 629 315 l 629 1013 l 833 1013 l 833 0 "},"2":{"x_min":64,"x_max":764,"ha":828,"o":"m 764 685 q 675 452 764 541 q 484 325 637 415 q 307 168 357 250 l 754 168 l 754 0 l 64 0 q 193 301 64 175 q 433 480 202 311 q 564 673 564 576 q 519 780 564 737 q 416 824 475 824 q 318 780 358 824 q 262 633 270 730 l 80 633 q 184 903 80 807 q 415 988 276 988 q 654 907 552 988 q 764 685 764 819 "},"Z":{"x_min":0,"x_max":804.171875,"ha":906,"o":"m 804 836 l 251 182 l 793 182 l 793 0 l 0 0 l 0 176 l 551 830 l 11 830 l 11 1013 l 804 1013 l 804 836 "},"u":{"x_min":0,"x_max":668,"ha":782,"o":"m 668 0 l 474 0 l 474 89 q 363 9 425 37 q 233 -19 301 -19 q 61 53 123 -19 q 0 239 0 126 l 0 749 l 199 749 l 199 296 q 225 193 199 233 q 316 146 257 146 q 424 193 380 146 q 469 304 469 240 l 469 749 l 668 749 l 668 0 "},"k":{"x_min":0,"x_max":688.890625,"ha":771,"o":"m 688 0 l 450 0 l 270 316 l 196 237 l 196 0 l 0 0 l 0 1013 l 196 1013 l 196 483 l 433 748 l 675 748 l 413 469 l 688 0 "},"s":{"x_min":0,"x_max":681,"ha":775,"o":"m 681 229 q 568 33 681 105 q 340 -29 471 -29 q 107 39 202 -29 q 0 245 0 114 l 201 245 q 252 155 201 189 q 358 128 295 128 q 436 144 401 128 q 482 205 482 166 q 363 284 482 255 q 143 348 181 329 q 25 533 25 408 q 129 716 25 647 q 340 778 220 778 q 554 710 465 778 q 658 522 643 643 l 463 522 q 419 596 458 570 q 327 622 380 622 q 255 606 290 622 q 221 556 221 590 q 339 473 221 506 q 561 404 528 420 q 681 229 681 344 "},"B":{"x_min":0,"x_max":835,"ha":938,"o":"m 674 547 q 791 450 747 518 q 835 304 835 383 q 718 75 835 158 q 461 0 612 0 l 0 0 l 0 1013 l 477 1013 q 697 951 609 1013 q 797 754 797 880 q 765 630 797 686 q 674 547 734 575 m 438 621 q 538 646 495 621 q 590 730 590 676 q 537 814 590 785 q 436 838 494 838 l 199 838 l 199 621 l 438 621 m 445 182 q 561 211 513 182 q 618 311 618 247 q 565 410 618 375 q 444 446 512 446 l 199 446 l 199 182 l 445 182 "},"?":{"x_min":1,"x_max":687,"ha":785,"o":"m 687 734 q 621 563 687 634 q 501 454 560 508 q 436 293 436 386 l 251 293 l 251 391 q 363 557 251 462 q 476 724 476 653 q 432 827 476 788 q 332 866 389 866 q 238 827 275 866 q 195 699 195 781 l 1 699 q 110 955 1 861 q 352 1040 210 1040 q 582 963 489 1040 q 687 734 687 878 m 446 0 l 243 0 l 243 203 l 446 203 l 446 0 "},"H":{"x_min":0,"x_max":838,"ha":953,"o":"m 838 0 l 628 0 l 628 450 l 210 450 l 210 0 l 0 0 l 0 1013 l 210 1013 l 210 635 l 628 635 l 628 1013 l 838 1013 l 838 0 "},"c":{"x_min":0,"x_max":751.390625,"ha":828,"o":"m 751 282 q 625 58 725 142 q 384 -26 526 -26 q 107 84 215 -26 q 0 366 0 195 q 98 651 0 536 q 370 774 204 774 q 616 700 518 774 q 751 486 715 626 l 536 486 q 477 570 516 538 q 380 607 434 607 q 248 533 298 607 q 204 378 204 466 q 242 219 204 285 q 377 139 290 139 q 483 179 438 139 q 543 282 527 220 l 751 282 "},"(":{"x_min":0,"x_max":388.890625,"ha":486,"o":"m 388 -293 l 243 -293 q 70 14 130 -134 q 0 357 0 189 q 69 703 0 526 q 243 1013 129 856 l 388 1013 q 248 695 297 860 q 200 358 200 530 q 248 24 200 187 q 388 -293 297 -138 "},"U":{"x_min":0,"x_max":813,"ha":926,"o":"m 813 362 q 697 79 813 187 q 405 -29 582 -29 q 114 78 229 -29 q 0 362 0 186 l 0 1013 l 210 1013 l 210 387 q 260 226 210 291 q 408 154 315 154 q 554 226 500 154 q 603 387 603 291 l 603 1013 l 813 1013 l 813 362 "},"F":{"x_min":0,"x_max":706.953125,"ha":778,"o":"m 706 837 l 206 837 l 206 606 l 645 606 l 645 431 l 206 431 l 206 0 l 0 0 l 0 1013 l 706 1013 l 706 837 "},":":{"x_min":0,"x_max":207,"ha":304,"o":"m 207 528 l 0 528 l 0 735 l 207 735 l 207 528 m 207 0 l 0 0 l 0 207 l 207 207 l 207 0 "},"*":{"x_min":115,"x_max":713,"ha":828,"o":"m 713 740 l 518 688 l 651 525 l 531 438 l 412 612 l 290 439 l 173 523 l 308 688 l 115 741 l 159 880 l 342 816 l 343 1013 l 482 1013 l 481 816 l 664 880 l 713 740 "},"V":{"x_min":0,"x_max":895.828125,"ha":997,"o":"m 895 1013 l 550 0 l 347 0 l 0 1013 l 231 1013 l 447 256 l 666 1013 l 895 1013 "},"0":{"x_min":51,"x_max":779,"ha":828,"o":"m 415 -26 q 142 129 242 -26 q 51 476 51 271 q 141 825 51 683 q 415 984 242 984 q 687 825 585 984 q 779 476 779 682 q 688 131 779 271 q 415 -26 587 -26 m 415 137 q 529 242 485 137 q 568 477 568 338 q 530 713 568 619 q 415 821 488 821 q 303 718 344 821 q 262 477 262 616 q 301 237 262 337 q 415 137 341 137 "},"@":{"x_min":0,"x_max":1276,"ha":1374,"o":"m 1115 -52 q 895 -170 1015 -130 q 647 -211 776 -211 q 158 -34 334 -211 q 0 360 0 123 q 179 810 0 621 q 698 1019 377 1019 q 1138 859 981 1019 q 1276 514 1276 720 q 1173 210 1276 335 q 884 75 1062 75 q 784 90 810 75 q 737 186 749 112 q 647 104 698 133 q 532 75 596 75 q 360 144 420 75 q 308 308 308 205 q 398 568 308 451 q 638 696 497 696 q 731 671 690 696 q 805 604 772 647 l 840 673 l 964 673 q 886 373 915 490 q 856 239 856 257 q 876 201 856 214 q 920 188 895 188 q 1084 284 1019 188 q 1150 511 1150 380 q 1051 779 1150 672 q 715 905 934 905 q 272 734 439 905 q 121 363 121 580 q 250 41 121 170 q 647 -103 394 -103 q 863 -67 751 -103 q 1061 26 975 -32 l 1115 -52 m 769 483 q 770 500 770 489 q 733 567 770 539 q 651 596 695 596 q 508 504 566 596 q 457 322 457 422 q 483 215 457 256 q 561 175 509 175 q 671 221 625 175 q 733 333 718 268 l 769 483 "},"i":{"x_min":14,"x_max":214,"ha":326,"o":"m 214 830 l 14 830 l 14 1013 l 214 1013 l 214 830 m 214 0 l 14 0 l 14 748 l 214 748 l 214 0 "},"]":{"x_min":0,"x_max":349,"ha":446,"o":"m 349 -300 l 0 -300 l 0 -154 l 163 -154 l 163 866 l 0 866 l 0 1013 l 349 1013 l 349 -300 "},"m":{"x_min":0,"x_max":1065,"ha":1174,"o":"m 1065 0 l 866 0 l 866 483 q 836 564 866 532 q 759 596 807 596 q 663 555 700 596 q 627 454 627 514 l 627 0 l 433 0 l 433 481 q 403 563 433 531 q 323 596 374 596 q 231 554 265 596 q 197 453 197 513 l 197 0 l 0 0 l 0 748 l 189 748 l 189 665 q 279 745 226 715 q 392 775 333 775 q 509 744 455 775 q 606 659 563 713 q 695 744 640 713 q 814 775 749 775 q 992 702 920 775 q 1065 523 1065 630 l 1065 0 "},"8":{"x_min":57,"x_max":770,"ha":828,"o":"m 625 516 q 733 416 697 477 q 770 284 770 355 q 675 69 770 161 q 415 -29 574 -29 q 145 65 244 -29 q 57 273 57 150 q 93 413 57 350 q 204 516 130 477 q 112 609 142 556 q 83 718 83 662 q 177 905 83 824 q 414 986 272 986 q 650 904 555 986 q 745 715 745 822 q 716 608 745 658 q 625 516 688 558 m 414 590 q 516 624 479 590 q 553 706 553 659 q 516 791 553 755 q 414 828 480 828 q 311 792 348 828 q 275 706 275 757 q 310 624 275 658 q 414 590 345 590 m 413 135 q 527 179 487 135 q 564 279 564 218 q 525 386 564 341 q 411 436 482 436 q 298 387 341 436 q 261 282 261 344 q 300 178 261 222 q 413 135 340 135 "},"R":{"x_min":0,"x_max":836.109375,"ha":947,"o":"m 836 0 l 608 0 q 588 53 596 20 q 581 144 581 86 q 581 179 581 162 q 581 215 581 197 q 553 345 581 306 q 428 393 518 393 l 208 393 l 208 0 l 0 0 l 0 1013 l 491 1013 q 720 944 630 1013 q 819 734 819 869 q 778 584 819 654 q 664 485 738 513 q 757 415 727 463 q 794 231 794 358 l 794 170 q 800 84 794 116 q 836 31 806 51 l 836 0 m 462 838 l 208 838 l 208 572 l 452 572 q 562 604 517 572 q 612 704 612 640 q 568 801 612 765 q 462 838 525 838 "},"o":{"x_min":0,"x_max":764,"ha":871,"o":"m 380 -26 q 105 86 211 -26 q 0 371 0 199 q 104 660 0 545 q 380 775 209 775 q 658 659 552 775 q 764 371 764 544 q 658 86 764 199 q 380 -26 552 -26 m 379 141 q 515 216 466 141 q 557 373 557 280 q 515 530 557 465 q 379 607 466 607 q 245 530 294 607 q 204 373 204 465 q 245 217 204 282 q 379 141 294 141 "},"5":{"x_min":59,"x_max":767,"ha":828,"o":"m 767 319 q 644 59 767 158 q 382 -29 533 -29 q 158 43 247 -29 q 59 264 59 123 l 252 264 q 295 165 252 201 q 400 129 339 129 q 512 172 466 129 q 564 308 564 220 q 514 437 564 387 q 398 488 464 488 q 329 472 361 488 q 271 420 297 456 l 93 428 l 157 958 l 722 958 l 722 790 l 295 790 l 271 593 q 348 635 306 621 q 431 649 389 649 q 663 551 560 649 q 767 319 767 453 "},"7":{"x_min":65.28125,"x_max":762.5,"ha":828,"o":"m 762 808 q 521 435 604 626 q 409 0 438 244 l 205 0 q 313 422 227 234 q 548 789 387 583 l 65 789 l 65 958 l 762 958 l 762 808 "},"K":{"x_min":0,"x_max":900,"ha":996,"o":"m 900 0 l 647 0 l 316 462 l 208 355 l 208 0 l 0 0 l 0 1013 l 208 1013 l 208 595 l 604 1013 l 863 1013 l 461 603 l 900 0 "},",":{"x_min":0,"x_max":206,"ha":303,"o":"m 206 5 q 150 -151 206 -88 q 0 -238 94 -213 l 0 -159 q 84 -100 56 -137 q 111 -2 111 -62 l 0 -2 l 0 205 l 206 205 l 206 5 "},"d":{"x_min":0,"x_max":722,"ha":836,"o":"m 722 0 l 530 0 l 530 101 q 303 -26 449 -26 q 72 103 155 -26 q 0 373 0 214 q 72 642 0 528 q 305 775 156 775 q 433 743 373 775 q 530 656 492 712 l 530 1013 l 722 1013 l 722 0 m 361 600 q 234 523 280 600 q 196 372 196 458 q 233 220 196 286 q 358 143 278 143 q 489 216 442 143 q 530 369 530 280 q 491 522 530 456 q 361 600 443 600 "},"E":{"x_min":0,"x_max":761.109375,"ha":824,"o":"m 761 0 l 0 0 l 0 1013 l 734 1013 l 734 837 l 206 837 l 206 621 l 690 621 l 690 446 l 206 446 l 206 186 l 761 186 l 761 0 "},"Y":{"x_min":0,"x_max":836,"ha":931,"o":"m 836 1013 l 532 376 l 532 0 l 322 0 l 322 376 l 0 1013 l 208 1013 l 427 576 l 626 1013 l 836 1013 "},"\"":{"x_min":0,"x_max":357,"ha":454,"o":"m 357 604 l 225 604 l 225 988 l 357 988 l 357 604 m 132 604 l 0 604 l 0 988 l 132 988 l 132 604 "},"|":{"x_min":0,"x_max":143,"ha":240,"o":"m 143 462 l 0 462 l 0 984 l 143 984 l 143 462 m 143 -242 l 0 -242 l 0 280 l 143 280 l 143 -242 "},"b":{"x_min":0,"x_max":722,"ha":822,"o":"m 416 -26 q 289 6 346 -26 q 192 101 232 39 l 192 0 l 0 0 l 0 1013 l 192 1013 l 192 656 q 286 743 226 712 q 415 775 346 775 q 649 644 564 775 q 722 374 722 533 q 649 106 722 218 q 416 -26 565 -26 m 361 600 q 232 524 279 600 q 192 371 192 459 q 229 221 192 284 q 357 145 275 145 q 487 221 441 145 q 526 374 526 285 q 488 523 526 460 q 361 600 442 600 "},"q":{"x_min":0,"x_max":722,"ha":833,"o":"m 722 -298 l 530 -298 l 530 97 q 306 -25 449 -25 q 73 104 159 -25 q 0 372 0 216 q 72 643 0 529 q 305 775 156 775 q 430 742 371 775 q 530 654 488 709 l 530 750 l 722 750 l 722 -298 m 360 601 q 234 527 278 601 q 197 378 197 466 q 233 225 197 291 q 357 144 277 144 q 488 217 441 144 q 530 370 530 282 q 491 523 530 459 q 360 601 443 601 "},"z":{"x_min":0,"x_max":663.890625,"ha":753,"o":"m 663 0 l 0 0 l 0 154 l 411 591 l 25 591 l 25 749 l 650 749 l 650 584 l 245 165 l 663 165 l 663 0 "},"~":{"x_min":0,"x_max":851,"ha":949,"o":"m 851 968 q 795 750 851 831 q 599 656 730 656 q 406 744 506 656 q 259 832 305 832 q 162 775 193 832 q 139 656 139 730 l 0 656 q 58 871 0 787 q 251 968 124 968 q 442 879 341 968 q 596 791 544 791 q 691 849 663 791 q 712 968 712 892 l 851 968 "},"[":{"x_min":0,"x_max":347.21875,"ha":444,"o":"m 347 -300 l 0 -300 l 0 1013 l 347 1013 l 347 866 l 188 866 l 188 -154 l 347 -154 l 347 -300 "},"L":{"x_min":0,"x_max":704.171875,"ha":763,"o":"m 704 0 l 0 0 l 0 1013 l 208 1013 l 208 186 l 704 186 l 704 0 "},"%":{"x_min":0,"x_max":1111,"ha":1213,"o":"m 861 484 q 1048 404 979 484 q 1111 228 1111 332 q 1048 51 1111 123 q 859 -29 979 -29 q 672 50 740 -29 q 610 227 610 122 q 672 403 610 331 q 861 484 741 484 m 861 120 q 939 151 911 120 q 967 226 967 183 q 942 299 967 270 q 861 333 912 333 q 783 301 811 333 q 756 226 756 269 q 783 151 756 182 q 861 120 810 120 m 904 984 l 316 -28 l 205 -29 l 793 983 l 904 984 m 250 984 q 436 904 366 984 q 499 730 499 832 q 436 552 499 626 q 248 472 366 472 q 62 552 132 472 q 0 728 0 624 q 62 903 0 831 q 250 984 132 984 m 249 835 q 169 801 198 835 q 140 725 140 768 q 167 652 140 683 q 247 621 195 621 q 327 654 298 621 q 357 730 357 687 q 329 803 357 772 q 249 835 301 835 "},"P":{"x_min":0,"x_max":771,"ha":838,"o":"m 208 361 l 208 0 l 0 0 l 0 1013 l 450 1013 q 682 919 593 1013 q 771 682 771 826 q 687 452 771 544 q 466 361 604 361 l 208 361 m 421 837 l 208 837 l 208 544 l 410 544 q 525 579 480 544 q 571 683 571 615 q 527 792 571 747 q 421 837 484 837 "},"_":{"x_min":61.109375,"x_max":766.671875,"ha":828,"o":"m 766 -333 l 61 -333 l 61 -190 l 766 -190 l 766 -333 "},"+":{"x_min":43,"x_max":784,"ha":828,"o":"m 784 353 l 483 353 l 483 0 l 343 0 l 343 353 l 43 353 l 43 489 l 343 489 l 343 840 l 483 840 l 483 489 l 784 489 l 784 353 "},"'":{"x_min":0,"x_max":192,"ha":289,"o":"m 192 834 q 137 692 192 751 q 0 626 82 632 l 0 697 q 101 830 101 726 l 0 830 l 0 1013 l 192 1013 l 192 834 "},"T":{"x_min":0,"x_max":809,"ha":894,"o":"m 809 831 l 509 831 l 509 0 l 299 0 l 299 831 l 0 831 l 0 1013 l 809 1013 l 809 831 "},"j":{"x_min":-45.828125,"x_max":242,"ha":361,"o":"m 242 830 l 42 830 l 42 1013 l 242 1013 l 242 830 m 242 -119 q 180 -267 242 -221 q 20 -308 127 -308 l -45 -308 l -45 -140 l -24 -140 q 25 -130 8 -140 q 42 -88 42 -120 l 42 748 l 242 748 l 242 -119 "},"1":{"x_min":197.609375,"x_max":628,"ha":828,"o":"m 628 0 l 434 0 l 434 674 l 197 674 l 197 810 q 373 837 318 810 q 468 984 450 876 l 628 984 l 628 0 "},"<":{"x_min":35.984375,"x_max":791.671875,"ha":828,"o":"m 791 17 l 36 352 l 35 487 l 791 823 l 791 672 l 229 421 l 791 168 l 791 17 "},"t":{"x_min":0,"x_max":412,"ha":511,"o":"m 412 -6 q 349 -8 391 -6 q 287 -11 307 -11 q 137 38 177 -11 q 97 203 97 87 l 97 609 l 0 609 l 0 749 l 97 749 l 97 951 l 297 951 l 297 749 l 412 749 l 412 609 l 297 609 l 297 191 q 315 152 297 162 q 366 143 334 143 q 389 143 378 143 q 412 143 400 143 l 412 -6 "},"W":{"x_min":0,"x_max":1291.671875,"ha":1399,"o":"m 1291 1013 l 1002 0 l 802 0 l 645 777 l 490 0 l 288 0 l 0 1013 l 215 1013 l 388 298 l 534 1012 l 757 1013 l 904 299 l 1076 1013 l 1291 1013 "},">":{"x_min":36.109375,"x_max":792,"ha":828,"o":"m 792 352 l 36 17 l 36 168 l 594 420 l 36 672 l 36 823 l 792 487 l 792 352 "},"v":{"x_min":0,"x_max":740.28125,"ha":828,"o":"m 740 749 l 473 0 l 266 0 l 0 749 l 222 749 l 373 211 l 529 749 l 740 749 "},"&":{"x_min":-1,"x_max":910.109375,"ha":1007,"o":"m 910 -1 l 676 -1 l 607 83 q 291 -47 439 -47 q 50 100 135 -47 q -1 273 -1 190 q 51 431 -1 357 q 218 568 104 505 q 151 661 169 629 q 120 769 120 717 q 201 951 120 885 q 382 1013 276 1013 q 555 957 485 1013 q 635 789 635 894 q 584 644 635 709 q 468 539 548 597 l 615 359 q 664 527 654 440 l 844 527 q 725 223 824 359 l 910 -1 m 461 787 q 436 848 461 826 q 381 870 412 870 q 325 849 349 870 q 301 792 301 829 q 324 719 301 757 q 372 660 335 703 q 430 714 405 680 q 461 787 461 753 m 500 214 l 318 441 q 198 286 198 363 q 225 204 198 248 q 347 135 268 135 q 425 153 388 135 q 500 214 462 172 "},"I":{"x_min":41,"x_max":249,"ha":365,"o":"m 249 0 l 41 0 l 41 1013 l 249 1013 l 249 0 "},"G":{"x_min":0,"x_max":971,"ha":1057,"o":"m 971 -1 l 829 -1 l 805 118 q 479 -29 670 -29 q 126 133 261 -29 q 0 509 0 286 q 130 884 0 737 q 493 1040 268 1040 q 790 948 659 1040 q 961 698 920 857 l 736 698 q 643 813 709 769 q 500 857 578 857 q 285 746 364 857 q 213 504 213 644 q 285 263 213 361 q 505 154 365 154 q 667 217 598 154 q 761 374 736 280 l 548 374 l 548 548 l 971 548 l 971 -1 "},"`":{"x_min":0,"x_max":190,"ha":288,"o":"m 190 654 l 0 654 l 0 830 q 55 970 0 909 q 190 1040 110 1031 l 190 969 q 111 922 134 952 q 88 836 88 892 l 190 836 l 190 654 "},"r":{"x_min":0,"x_max":431.9375,"ha":513,"o":"m 431 564 q 269 536 320 564 q 200 395 200 498 l 200 0 l 0 0 l 0 748 l 183 748 l 183 618 q 285 731 224 694 q 431 768 345 768 l 431 564 "},"x":{"x_min":0,"x_max":738.890625,"ha":826,"o":"m 738 0 l 504 0 l 366 238 l 230 0 l 0 0 l 252 382 l 11 749 l 238 749 l 372 522 l 502 749 l 725 749 l 488 384 l 738 0 "},"h":{"x_min":0,"x_max":669,"ha":782,"o":"m 669 0 l 469 0 l 469 390 q 449 526 469 472 q 353 607 420 607 q 248 554 295 607 q 201 441 201 501 l 201 0 l 0 0 l 0 1013 l 201 1013 l 201 665 q 303 743 245 715 q 425 772 362 772 q 609 684 542 772 q 669 484 669 605 l 669 0 "},".":{"x_min":0,"x_max":206,"ha":303,"o":"m 206 0 l 0 0 l 0 207 l 206 207 l 206 0 "},";":{"x_min":0,"x_max":208,"ha":306,"o":"m 208 528 l 0 528 l 0 735 l 208 735 l 208 528 m 208 6 q 152 -151 208 -89 q 0 -238 96 -212 l 0 -158 q 87 -100 61 -136 q 113 0 113 -65 l 0 0 l 0 207 l 208 207 l 208 6 "},"f":{"x_min":0,"x_max":424,"ha":525,"o":"m 424 609 l 300 609 l 300 0 l 107 0 l 107 609 l 0 609 l 0 749 l 107 749 q 145 949 107 894 q 328 1019 193 1019 l 424 1015 l 424 855 l 362 855 q 312 841 324 855 q 300 797 300 827 q 300 773 300 786 q 300 749 300 761 l 424 749 l 424 609 "},"A":{"x_min":0,"x_max":966.671875,"ha":1069,"o":"m 966 0 l 747 0 l 679 208 l 286 208 l 218 0 l 0 0 l 361 1013 l 600 1013 l 966 0 m 623 376 l 480 810 l 340 376 l 623 376 "},"6":{"x_min":57,"x_max":771,"ha":828,"o":"m 744 734 l 544 734 q 500 802 533 776 q 425 828 466 828 q 315 769 359 828 q 264 571 264 701 q 451 638 343 638 q 691 537 602 638 q 771 315 771 449 q 683 79 771 176 q 420 -29 586 -29 q 134 123 227 -29 q 57 455 57 250 q 184 865 57 721 q 452 988 293 988 q 657 916 570 988 q 744 734 744 845 m 426 128 q 538 178 498 128 q 578 300 578 229 q 538 422 578 372 q 415 479 493 479 q 303 430 342 479 q 264 313 264 381 q 308 184 264 240 q 426 128 352 128 "},"O":{"x_min":0,"x_max":994,"ha":1094,"o":"m 497 -29 q 133 127 272 -29 q 0 505 0 277 q 131 883 0 733 q 497 1040 270 1040 q 860 883 721 1040 q 994 505 994 733 q 862 127 994 277 q 497 -29 723 -29 m 497 154 q 710 266 631 154 q 780 506 780 365 q 710 745 780 647 q 497 857 631 857 q 283 747 361 857 q 213 506 213 647 q 282 266 213 365 q 497 154 361 154 "},"n":{"x_min":0,"x_max":669,"ha":782,"o":"m 669 0 l 469 0 l 469 452 q 442 553 469 513 q 352 601 412 601 q 245 553 290 601 q 200 441 200 505 l 200 0 l 0 0 l 0 748 l 194 748 l 194 659 q 289 744 230 713 q 416 775 349 775 q 600 700 531 775 q 669 509 669 626 l 669 0 "},"3":{"x_min":61,"x_max":767,"ha":828,"o":"m 767 290 q 653 51 767 143 q 402 -32 548 -32 q 168 48 262 -32 q 61 300 61 140 l 250 300 q 298 173 250 219 q 405 132 343 132 q 514 169 471 132 q 563 282 563 211 q 491 405 563 369 q 343 432 439 432 l 343 568 q 472 592 425 568 q 534 701 534 626 q 493 793 534 758 q 398 829 453 829 q 306 789 344 829 q 268 669 268 749 l 80 669 q 182 909 80 823 q 410 986 274 986 q 633 916 540 986 q 735 719 735 840 q 703 608 735 656 q 615 522 672 561 q 727 427 687 486 q 767 290 767 369 "},"9":{"x_min":58,"x_max":769,"ha":828,"o":"m 769 492 q 646 90 769 232 q 384 -33 539 -33 q 187 35 271 -33 q 83 224 98 107 l 282 224 q 323 154 286 182 q 404 127 359 127 q 513 182 471 127 q 563 384 563 248 q 475 335 532 355 q 372 315 418 315 q 137 416 224 315 q 58 642 58 507 q 144 877 58 781 q 407 984 239 984 q 694 827 602 984 q 769 492 769 699 m 416 476 q 525 521 488 476 q 563 632 563 566 q 521 764 563 709 q 403 826 474 826 q 297 773 337 826 q 258 649 258 720 q 295 530 258 577 q 416 476 339 476 "},"l":{"x_min":41,"x_max":240,"ha":363,"o":"m 240 0 l 41 0 l 41 1013 l 240 1013 l 240 0 "},"4":{"x_min":53,"x_max":775.21875,"ha":828,"o":"m 775 213 l 660 213 l 660 0 l 470 0 l 470 213 l 53 213 l 53 384 l 416 958 l 660 958 l 660 370 l 775 370 l 775 213 m 474 364 l 474 786 l 204 363 l 474 364 "},"p":{"x_min":0,"x_max":722,"ha":824,"o":"m 415 -26 q 287 4 346 -26 q 192 92 228 34 l 192 -298 l 0 -298 l 0 750 l 192 750 l 192 647 q 289 740 230 706 q 416 775 347 775 q 649 645 566 775 q 722 375 722 534 q 649 106 722 218 q 415 -26 564 -26 m 363 603 q 232 529 278 603 q 192 375 192 465 q 230 222 192 286 q 360 146 276 146 q 487 221 441 146 q 526 371 526 285 q 488 523 526 458 q 363 603 443 603 "}},"cssFontWeight":"bold","ascender":1216,"underlinePosition":-100,"cssFontStyle":"normal","boundingBox":{"yMin":-333,"xMin":-162,"yMax":1216,"xMax":1681},"resolution":1000,"original_font_information":{"postscript_name":"Helvetiker-Bold","version_string":"Version 1.00 2004 initial release","vendor_url":"http://www.magenta.gr","full_font_name":"Helvetiker Bold","font_family_name":"Helvetiker","copyright":"Copyright (c) Magenta ltd, 2004.","description":"","trademark":"","designer":"","designer_url":"","unique_font_identifier":"Magenta ltd:Helvetiker Bold:22-10-104","license_url":"http://www.ellak.gr/fonts/MgOpen/license.html","license_description":"Copyright (c) 2004 by MAGENTA Ltd. All Rights Reserved.\r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of the fonts accompanying this license (\"Fonts\") and associated documentation files (the \"Font Software\"), to reproduce and distribute the Font Software, including without limitation the rights to use, copy, merge, publish, distribute, and/or sell copies of the Font Software, and to permit persons to whom the Font Software is furnished to do so, subject to the following conditions: \r\n\r\nThe above copyright and this permission notice shall be included in all copies of one or more of the Font Software typefaces.\r\n\r\nThe Font Software may be modified, altered, or added to, and in particular the designs of glyphs or characters in the Fonts may be modified and additional glyphs or characters may be added to the Fonts, only if the fonts are renamed to names not containing the word \"MgOpen\", or if the modifications are accepted for inclusion in the Font Software itself by the each appointed Administrator.\r\n\r\nThis License becomes null and void to the extent applicable to Fonts or Font Software that has been modified and is distributed under the \"MgOpen\" name.\r\n\r\nThe Font Software may be sold as part of a larger software package but no copy of one or more of the Font Software typefaces may be sold by itself. \r\n\r\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL MAGENTA OR PERSONS OR BODIES IN CHARGE OF ADMINISTRATION AND MAINTENANCE OF THE FONT SOFTWARE BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.","manufacturer_name":"Magenta ltd","font_sub_family_name":"Bold"},"descender":-334,"familyName":"Helvetiker","lineHeight":1549,"underlineThickness":50}</script>
+<script type="application/json" id="font-helvetiker-bold">{"glyphs":{" ":{"x_min":0,"x_max":0,"ha":300,"o":""},"S":{"x_min":0,"x_max":826,"ha":915,"o":"m 826 306 q 701 55 826 148 q 423 -29 587 -29 q 138 60 255 -29 q 0 318 13 154 l 208 318 q 288 192 216 238 q 437 152 352 152 q 559 181 506 152 q 623 282 623 217 q 466 411 623 372 q 176 487 197 478 q 18 719 18 557 q 136 958 18 869 q 399 1040 244 1040 q 670 956 561 1040 q 791 713 791 864 l 591 713 q 526 826 583 786 q 393 866 469 866 q 277 838 326 866 q 218 742 218 804 q 374 617 218 655 q 667 542 646 552 q 826 306 826 471 "},"/":{"x_min":196.109375,"x_max":632.5625,"ha":828,"o":"m 632 1040 l 289 -128 l 196 -128 l 538 1040 l 632 1040 "},"y":{"x_min":0,"x_max":738.890625,"ha":828,"o":"m 738 749 l 444 -107 q 361 -238 413 -199 q 213 -277 308 -277 q 156 -275 176 -277 q 120 -271 131 -271 l 120 -110 q 147 -113 134 -111 q 179 -116 161 -116 q 247 -91 226 -116 q 269 -17 269 -67 q 206 173 269 -4 q 84 515 162 301 q 0 749 41 632 l 218 749 l 376 207 l 529 749 l 738 749 "},"g":{"x_min":0,"x_max":724,"ha":839,"o":"m 724 48 q 637 -223 724 -142 q 357 -304 551 -304 q 140 -253 226 -304 q 23 -72 36 -192 l 243 -72 q 290 -127 255 -110 q 368 -144 324 -144 q 504 -82 470 -144 q 530 71 530 -38 l 530 105 q 441 25 496 51 q 319 0 386 0 q 79 115 166 0 q 0 377 0 219 q 77 647 0 534 q 317 775 166 775 q 534 656 456 775 l 534 748 l 724 748 l 724 48 m 368 167 q 492 237 447 167 q 530 382 530 297 q 490 529 530 466 q 364 603 444 603 q 240 532 284 603 q 201 386 201 471 q 240 239 201 300 q 368 167 286 167 "},"e":{"x_min":0,"x_max":708,"ha":808,"o":"m 708 321 l 207 321 q 254 186 207 236 q 362 141 298 141 q 501 227 453 141 l 700 227 q 566 36 662 104 q 362 -26 477 -26 q 112 72 213 -26 q 0 369 0 182 q 95 683 0 573 q 358 793 191 793 q 619 677 531 793 q 708 321 708 561 m 501 453 q 460 571 501 531 q 353 612 420 612 q 247 570 287 612 q 207 453 207 529 l 501 453 "},"J":{"x_min":0,"x_max":649,"ha":760,"o":"m 649 294 q 573 48 649 125 q 327 -29 497 -29 q 61 82 136 -29 q 0 375 0 173 l 200 375 l 199 309 q 219 194 199 230 q 321 145 249 145 q 418 193 390 145 q 441 307 441 232 l 441 1013 l 649 1013 l 649 294 "},"^":{"x_min":197.21875,"x_max":630.5625,"ha":828,"o":"m 630 836 l 536 836 l 413 987 l 294 836 l 197 836 l 331 1090 l 493 1090 l 630 836 "},"D":{"x_min":0,"x_max":864,"ha":968,"o":"m 400 1013 q 736 874 608 1013 q 864 523 864 735 q 717 146 864 293 q 340 0 570 0 l 0 0 l 0 1013 l 400 1013 m 398 837 l 206 837 l 206 182 l 372 182 q 584 276 507 182 q 657 504 657 365 q 594 727 657 632 q 398 837 522 837 "},"w":{"x_min":0,"x_max":1056.953125,"ha":1150,"o":"m 1056 749 l 848 0 l 647 0 l 527 536 l 412 0 l 211 0 l 0 749 l 202 749 l 325 226 l 429 748 l 633 748 l 740 229 l 864 749 l 1056 749 "},"$":{"x_min":0,"x_max":704,"ha":800,"o":"m 682 693 l 495 693 q 468 782 491 749 q 391 831 441 824 l 391 579 q 633 462 562 534 q 704 259 704 389 q 616 57 704 136 q 391 -22 528 -22 l 391 -156 l 308 -156 l 308 -22 q 76 69 152 -7 q 0 300 0 147 l 183 300 q 215 191 190 230 q 308 128 245 143 l 308 414 q 84 505 157 432 q 12 700 12 578 q 89 902 12 824 q 308 981 166 981 l 308 1069 l 391 1069 l 391 981 q 595 905 521 981 q 682 693 670 829 m 308 599 l 308 831 q 228 796 256 831 q 200 712 200 762 q 225 642 200 668 q 308 599 251 617 m 391 128 q 476 174 449 140 q 504 258 504 207 q 391 388 504 354 l 391 128 "},"\\":{"x_min":-0.03125,"x_max":434.765625,"ha":532,"o":"m 434 -128 l 341 -128 l 0 1039 l 91 1040 l 434 -128 "},"-":{"x_min":27.78125,"x_max":413.890625,"ha":525,"o":"m 413 279 l 27 279 l 27 468 l 413 468 l 413 279 "},"Q":{"x_min":0,"x_max":995.59375,"ha":1096,"o":"m 995 49 l 885 -70 l 762 42 q 641 -12 709 4 q 497 -29 572 -29 q 135 123 271 -29 q 0 504 0 276 q 131 881 0 731 q 497 1040 270 1040 q 859 883 719 1040 q 994 506 994 731 q 966 321 994 413 q 884 152 938 229 l 995 49 m 730 299 q 767 395 755 344 q 779 504 779 446 q 713 743 779 644 q 505 857 638 857 q 284 745 366 857 q 210 501 210 644 q 279 265 210 361 q 492 157 357 157 q 615 181 557 157 l 508 287 l 620 405 l 730 299 "},"M":{"x_min":0,"x_max":1019,"ha":1135,"o":"m 1019 0 l 823 0 l 823 819 l 618 0 l 402 0 l 194 818 l 194 0 l 0 0 l 0 1013 l 309 1012 l 510 241 l 707 1013 l 1019 1013 l 1019 0 "},"C":{"x_min":0,"x_max":970.828125,"ha":1043,"o":"m 970 345 q 802 70 933 169 q 490 -29 672 -29 q 130 130 268 -29 q 0 506 0 281 q 134 885 0 737 q 502 1040 275 1040 q 802 939 668 1040 q 965 679 936 838 l 745 679 q 649 809 716 761 q 495 857 582 857 q 283 747 361 857 q 214 508 214 648 q 282 267 214 367 q 493 154 359 154 q 651 204 584 154 q 752 345 718 255 l 970 345 "},"!":{"x_min":0,"x_max":204,"ha":307,"o":"m 204 739 q 182 515 204 686 q 152 282 167 398 l 52 282 q 13 589 27 473 q 0 739 0 704 l 0 1013 l 204 1013 l 204 739 m 204 0 l 0 0 l 0 203 l 204 203 l 204 0 "},"{":{"x_min":0,"x_max":501.390625,"ha":599,"o":"m 501 -285 q 229 -209 301 -285 q 176 -35 176 -155 q 182 47 176 -8 q 189 126 189 103 q 156 245 189 209 q 0 294 112 294 l 0 438 q 154 485 111 438 q 189 603 189 522 q 186 666 189 636 q 176 783 176 772 q 231 945 176 894 q 501 1015 306 1015 l 501 872 q 370 833 408 872 q 340 737 340 801 q 342 677 340 705 q 353 569 353 579 q 326 451 353 496 q 207 366 291 393 q 327 289 294 346 q 353 164 353 246 q 348 79 353 132 q 344 17 344 26 q 372 -95 344 -58 q 501 -141 408 -141 l 501 -285 "},"X":{"x_min":0,"x_max":894.453125,"ha":999,"o":"m 894 0 l 654 0 l 445 351 l 238 0 l 0 0 l 316 516 l 0 1013 l 238 1013 l 445 659 l 652 1013 l 894 1013 l 577 519 l 894 0 "},"#":{"x_min":0,"x_max":1019.453125,"ha":1117,"o":"m 1019 722 l 969 582 l 776 581 l 717 417 l 919 417 l 868 279 l 668 278 l 566 -6 l 413 -5 l 516 279 l 348 279 l 247 -6 l 94 -6 l 196 278 l 0 279 l 49 417 l 245 417 l 304 581 l 98 582 l 150 722 l 354 721 l 455 1006 l 606 1006 l 507 721 l 673 722 l 776 1006 l 927 1006 l 826 721 l 1019 722 m 627 581 l 454 581 l 394 417 l 567 417 l 627 581 "},")":{"x_min":0,"x_max":389,"ha":486,"o":"m 389 357 q 319 14 389 187 q 145 -293 259 -134 l 0 -293 q 139 22 90 -142 q 189 358 189 187 q 139 689 189 525 q 0 1013 90 853 l 145 1013 q 319 703 258 857 q 389 357 389 528 "},"}":{"x_min":0,"x_max":500,"ha":597,"o":"m 500 294 q 348 246 390 294 q 315 128 315 209 q 320 42 315 101 q 326 -48 326 -17 q 270 -214 326 -161 q 0 -285 196 -285 l 0 -141 q 126 -97 90 -141 q 154 8 154 -64 q 150 91 154 37 q 146 157 146 145 q 172 281 146 235 q 294 366 206 339 q 173 451 208 390 q 146 576 146 500 q 150 655 146 603 q 154 731 154 708 q 126 831 154 799 q 0 872 90 872 l 0 1015 q 270 944 196 1015 q 326 777 326 891 q 322 707 326 747 q 313 593 313 612 q 347 482 313 518 q 500 438 390 438 l 500 294 "},"a":{"x_min":0,"x_max":700,"ha":786,"o":"m 700 0 l 488 0 q 465 93 469 45 q 365 5 427 37 q 233 -26 303 -26 q 65 37 130 -26 q 0 205 0 101 q 120 409 0 355 q 343 452 168 431 q 465 522 465 468 q 424 588 465 565 q 337 611 384 611 q 250 581 285 611 q 215 503 215 552 l 26 503 q 113 707 26 633 q 328 775 194 775 q 538 723 444 775 q 657 554 657 659 l 657 137 q 666 73 657 101 q 700 33 675 45 l 700 0 m 465 297 l 465 367 q 299 322 358 340 q 193 217 193 287 q 223 150 193 174 q 298 127 254 127 q 417 175 370 127 q 465 297 465 224 "},"=":{"x_min":29.171875,"x_max":798.609375,"ha":828,"o":"m 798 502 l 29 502 l 29 635 l 798 635 l 798 502 m 798 204 l 29 204 l 29 339 l 798 339 l 798 204 "},"N":{"x_min":0,"x_max":833,"ha":949,"o":"m 833 0 l 617 0 l 206 695 l 206 0 l 0 0 l 0 1013 l 216 1013 l 629 315 l 629 1013 l 833 1013 l 833 0 "},"2":{"x_min":64,"x_max":764,"ha":828,"o":"m 764 685 q 675 452 764 541 q 484 325 637 415 q 307 168 357 250 l 754 168 l 754 0 l 64 0 q 193 301 64 175 q 433 480 202 311 q 564 673 564 576 q 519 780 564 737 q 416 824 475 824 q 318 780 358 824 q 262 633 270 730 l 80 633 q 184 903 80 807 q 415 988 276 988 q 654 907 552 988 q 764 685 764 819 "},"Z":{"x_min":0,"x_max":804.171875,"ha":906,"o":"m 804 836 l 251 182 l 793 182 l 793 0 l 0 0 l 0 176 l 551 830 l 11 830 l 11 1013 l 804 1013 l 804 836 "},"u":{"x_min":0,"x_max":668,"ha":782,"o":"m 668 0 l 474 0 l 474 89 q 363 9 425 37 q 233 -19 301 -19 q 61 53 123 -19 q 0 239 0 126 l 0 749 l 199 749 l 199 296 q 225 193 199 233 q 316 146 257 146 q 424 193 380 146 q 469 304 469 240 l 469 749 l 668 749 l 668 0 "},"k":{"x_min":0,"x_max":688.890625,"ha":771,"o":"m 688 0 l 450 0 l 270 316 l 196 237 l 196 0 l 0 0 l 0 1013 l 196 1013 l 196 483 l 433 748 l 675 748 l 413 469 l 688 0 "},"s":{"x_min":0,"x_max":681,"ha":775,"o":"m 681 229 q 568 33 681 105 q 340 -29 471 -29 q 107 39 202 -29 q 0 245 0 114 l 201 245 q 252 155 201 189 q 358 128 295 128 q 436 144 401 128 q 482 205 482 166 q 363 284 482 255 q 143 348 181 329 q 25 533 25 408 q 129 716 25 647 q 340 778 220 778 q 554 710 465 778 q 658 522 643 643 l 463 522 q 419 596 458 570 q 327 622 380 622 q 255 606 290 622 q 221 556 221 590 q 339 473 221 506 q 561 404 528 420 q 681 229 681 344 "},"B":{"x_min":0,"x_max":835,"ha":938,"o":"m 674 547 q 791 450 747 518 q 835 304 835 383 q 718 75 835 158 q 461 0 612 0 l 0 0 l 0 1013 l 477 1013 q 697 951 609 1013 q 797 754 797 880 q 765 630 797 686 q 674 547 734 575 m 438 621 q 538 646 495 621 q 590 730 590 676 q 537 814 590 785 q 436 838 494 838 l 199 838 l 199 621 l 438 621 m 445 182 q 561 211 513 182 q 618 311 618 247 q 565 410 618 375 q 444 446 512 446 l 199 446 l 199 182 l 445 182 "},"?":{"x_min":1,"x_max":687,"ha":785,"o":"m 687 734 q 621 563 687 634 q 501 454 560 508 q 436 293 436 386 l 251 293 l 251 391 q 363 557 251 462 q 476 724 476 653 q 432 827 476 788 q 332 866 389 866 q 238 827 275 866 q 195 699 195 781 l 1 699 q 110 955 1 861 q 352 1040 210 1040 q 582 963 489 1040 q 687 734 687 878 m 446 0 l 243 0 l 243 203 l 446 203 l 446 0 "},"H":{"x_min":0,"x_max":838,"ha":953,"o":"m 838 0 l 628 0 l 628 450 l 210 450 l 210 0 l 0 0 l 0 1013 l 210 1013 l 210 635 l 628 635 l 628 1013 l 838 1013 l 838 0 "},"c":{"x_min":0,"x_max":751.390625,"ha":828,"o":"m 751 282 q 625 58 725 142 q 384 -26 526 -26 q 107 84 215 -26 q 0 366 0 195 q 98 651 0 536 q 370 774 204 774 q 616 700 518 774 q 751 486 715 626 l 536 486 q 477 570 516 538 q 380 607 434 607 q 248 533 298 607 q 204 378 204 466 q 242 219 204 285 q 377 139 290 139 q 483 179 438 139 q 543 282 527 220 l 751 282 "},"(":{"x_min":0,"x_max":388.890625,"ha":486,"o":"m 388 -293 l 243 -293 q 70 14 130 -134 q 0 357 0 189 q 69 703 0 526 q 243 1013 129 856 l 388 1013 q 248 695 297 860 q 200 358 200 530 q 248 24 200 187 q 388 -293 297 -138 "},"U":{"x_min":0,"x_max":813,"ha":926,"o":"m 813 362 q 697 79 813 187 q 405 -29 582 -29 q 114 78 229 -29 q 0 362 0 186 l 0 1013 l 210 1013 l 210 387 q 260 226 210 291 q 408 154 315 154 q 554 226 500 154 q 603 387 603 291 l 603 1013 l 813 1013 l 813 362 "},"F":{"x_min":0,"x_max":706.953125,"ha":778,"o":"m 706 837 l 206 837 l 206 606 l 645 606 l 645 431 l 206 431 l 206 0 l 0 0 l 0 1013 l 706 1013 l 706 837 "},":":{"x_min":0,"x_max":207,"ha":304,"o":"m 207 528 l 0 528 l 0 735 l 207 735 l 207 528 m 207 0 l 0 0 l 0 207 l 207 207 l 207 0 "},"*":{"x_min":115,"x_max":713,"ha":828,"o":"m 713 740 l 518 688 l 651 525 l 531 438 l 412 612 l 290 439 l 173 523 l 308 688 l 115 741 l 159 880 l 342 816 l 343 1013 l 482 1013 l 481 816 l 664 880 l 713 740 "},"V":{"x_min":0,"x_max":895.828125,"ha":997,"o":"m 895 1013 l 550 0 l 347 0 l 0 1013 l 231 1013 l 447 256 l 666 1013 l 895 1013 "},"0":{"x_min":51,"x_max":779,"ha":828,"o":"m 415 -26 q 142 129 242 -26 q 51 476 51 271 q 141 825 51 683 q 415 984 242 984 q 687 825 585 984 q 779 476 779 682 q 688 131 779 271 q 415 -26 587 -26 m 415 137 q 529 242 485 137 q 568 477 568 338 q 530 713 568 619 q 415 821 488 821 q 303 718 344 821 q 262 477 262 616 q 301 237 262 337 q 415 137 341 137 "},"@":{"x_min":0,"x_max":1276,"ha":1374,"o":"m 1115 -52 q 895 -170 1015 -130 q 647 -211 776 -211 q 158 -34 334 -211 q 0 360 0 123 q 179 810 0 621 q 698 1019 377 1019 q 1138 859 981 1019 q 1276 514 1276 720 q 1173 210 1276 335 q 884 75 1062 75 q 784 90 810 75 q 737 186 749 112 q 647 104 698 133 q 532 75 596 75 q 360 144 420 75 q 308 308 308 205 q 398 568 308 451 q 638 696 497 696 q 731 671 690 696 q 805 604 772 647 l 840 673 l 964 673 q 886 373 915 490 q 856 239 856 257 q 876 201 856 214 q 920 188 895 188 q 1084 284 1019 188 q 1150 511 1150 380 q 1051 779 1150 672 q 715 905 934 905 q 272 734 439 905 q 121 363 121 580 q 250 41 121 170 q 647 -103 394 -103 q 863 -67 751 -103 q 1061 26 975 -32 l 1115 -52 m 769 483 q 770 500 770 489 q 733 567 770 539 q 651 596 695 596 q 508 504 566 596 q 457 322 457 422 q 483 215 457 256 q 561 175 509 175 q 671 221 625 175 q 733 333 718 268 l 769 483 "},"i":{"x_min":14,"x_max":214,"ha":326,"o":"m 214 830 l 14 830 l 14 1013 l 214 1013 l 214 830 m 214 0 l 14 0 l 14 748 l 214 748 l 214 0 "},"]":{"x_min":0,"x_max":349,"ha":446,"o":"m 349 -300 l 0 -300 l 0 -154 l 163 -154 l 163 866 l 0 866 l 0 1013 l 349 1013 l 349 -300 "},"m":{"x_min":0,"x_max":1065,"ha":1174,"o":"m 1065 0 l 866 0 l 866 483 q 836 564 866 532 q 759 596 807 596 q 663 555 700 596 q 627 454 627 514 l 627 0 l 433 0 l 433 481 q 403 563 433 531 q 323 596 374 596 q 231 554 265 596 q 197 453 197 513 l 197 0 l 0 0 l 0 748 l 189 748 l 189 665 q 279 745 226 715 q 392 775 333 775 q 509 744 455 775 q 606 659 563 713 q 695 744 640 713 q 814 775 749 775 q 992 702 920 775 q 1065 523 1065 630 l 1065 0 "},"8":{"x_min":57,"x_max":770,"ha":828,"o":"m 625 516 q 733 416 697 477 q 770 284 770 355 q 675 69 770 161 q 415 -29 574 -29 q 145 65 244 -29 q 57 273 57 150 q 93 413 57 350 q 204 516 130 477 q 112 609 142 556 q 83 718 83 662 q 177 905 83 824 q 414 986 272 986 q 650 904 555 986 q 745 715 745 822 q 716 608 745 658 q 625 516 688 558 m 414 590 q 516 624 479 590 q 553 706 553 659 q 516 791 553 755 q 414 828 480 828 q 311 792 348 828 q 275 706 275 757 q 310 624 275 658 q 414 590 345 590 m 413 135 q 527 179 487 135 q 564 279 564 218 q 525 386 564 341 q 411 436 482 436 q 298 387 341 436 q 261 282 261 344 q 300 178 261 222 q 413 135 340 135 "},"R":{"x_min":0,"x_max":836.109375,"ha":947,"o":"m 836 0 l 608 0 q 588 53 596 20 q 581 144 581 86 q 581 179 581 162 q 581 215 581 197 q 553 345 581 306 q 428 393 518 393 l 208 393 l 208 0 l 0 0 l 0 1013 l 491 1013 q 720 944 630 1013 q 819 734 819 869 q 778 584 819 654 q 664 485 738 513 q 757 415 727 463 q 794 231 794 358 l 794 170 q 800 84 794 116 q 836 31 806 51 l 836 0 m 462 838 l 208 838 l 208 572 l 452 572 q 562 604 517 572 q 612 704 612 640 q 568 801 612 765 q 462 838 525 838 "},"o":{"x_min":0,"x_max":764,"ha":871,"o":"m 380 -26 q 105 86 211 -26 q 0 371 0 199 q 104 660 0 545 q 380 775 209 775 q 658 659 552 775 q 764 371 764 544 q 658 86 764 199 q 380 -26 552 -26 m 379 141 q 515 216 466 141 q 557 373 557 280 q 515 530 557 465 q 379 607 466 607 q 245 530 294 607 q 204 373 204 465 q 245 217 204 282 q 379 141 294 141 "},"5":{"x_min":59,"x_max":767,"ha":828,"o":"m 767 319 q 644 59 767 158 q 382 -29 533 -29 q 158 43 247 -29 q 59 264 59 123 l 252 264 q 295 165 252 201 q 400 129 339 129 q 512 172 466 129 q 564 308 564 220 q 514 437 564 387 q 398 488 464 488 q 329 472 361 488 q 271 420 297 456 l 93 428 l 157 958 l 722 958 l 722 790 l 295 790 l 271 593 q 348 635 306 621 q 431 649 389 649 q 663 551 560 649 q 767 319 767 453 "},"7":{"x_min":65.28125,"x_max":762.5,"ha":828,"o":"m 762 808 q 521 435 604 626 q 409 0 438 244 l 205 0 q 313 422 227 234 q 548 789 387 583 l 65 789 l 65 958 l 762 958 l 762 808 "},"K":{"x_min":0,"x_max":900,"ha":996,"o":"m 900 0 l 647 0 l 316 462 l 208 355 l 208 0 l 0 0 l 0 1013 l 208 1013 l 208 595 l 604 1013 l 863 1013 l 461 603 l 900 0 "},",":{"x_min":0,"x_max":206,"ha":303,"o":"m 206 5 q 150 -151 206 -88 q 0 -238 94 -213 l 0 -159 q 84 -100 56 -137 q 111 -2 111 -62 l 0 -2 l 0 205 l 206 205 l 206 5 "},"d":{"x_min":0,"x_max":722,"ha":836,"o":"m 722 0 l 530 0 l 530 101 q 303 -26 449 -26 q 72 103 155 -26 q 0 373 0 214 q 72 642 0 528 q 305 775 156 775 q 433 743 373 775 q 530 656 492 712 l 530 1013 l 722 1013 l 722 0 m 361 600 q 234 523 280 600 q 196 372 196 458 q 233 220 196 286 q 358 143 278 143 q 489 216 442 143 q 530 369 530 280 q 491 522 530 456 q 361 600 443 600 "},"E":{"x_min":0,"x_max":761.109375,"ha":824,"o":"m 761 0 l 0 0 l 0 1013 l 734 1013 l 734 837 l 206 837 l 206 621 l 690 621 l 690 446 l 206 446 l 206 186 l 761 186 l 761 0 "},"Y":{"x_min":0,"x_max":836,"ha":931,"o":"m 836 1013 l 532 376 l 532 0 l 322 0 l 322 376 l 0 1013 l 208 1013 l 427 576 l 626 1013 l 836 1013 "},"\"":{"x_min":0,"x_max":357,"ha":454,"o":"m 357 604 l 225 604 l 225 988 l 357 988 l 357 604 m 132 604 l 0 604 l 0 988 l 132 988 l 132 604 "},"|":{"x_min":0,"x_max":143,"ha":240,"o":"m 143 462 l 0 462 l 0 984 l 143 984 l 143 462 m 143 -242 l 0 -242 l 0 280 l 143 280 l 143 -242 "},"b":{"x_min":0,"x_max":722,"ha":822,"o":"m 416 -26 q 289 6 346 -26 q 192 101 232 39 l 192 0 l 0 0 l 0 1013 l 192 1013 l 192 656 q 286 743 226 712 q 415 775 346 775 q 649 644 564 775 q 722 374 722 533 q 649 106 722 218 q 416 -26 565 -26 m 361 600 q 232 524 279 600 q 192 371 192 459 q 229 221 192 284 q 357 145 275 145 q 487 221 441 145 q 526 374 526 285 q 488 523 526 460 q 361 600 442 600 "},"q":{"x_min":0,"x_max":722,"ha":833,"o":"m 722 -298 l 530 -298 l 530 97 q 306 -25 449 -25 q 73 104 159 -25 q 0 372 0 216 q 72 643 0 529 q 305 775 156 775 q 430 742 371 775 q 530 654 488 709 l 530 750 l 722 750 l 722 -298 m 360 601 q 234 527 278 601 q 197 378 197 466 q 233 225 197 291 q 357 144 277 144 q 488 217 441 144 q 530 370 530 282 q 491 523 530 459 q 360 601 443 601 "},"z":{"x_min":0,"x_max":663.890625,"ha":753,"o":"m 663 0 l 0 0 l 0 154 l 411 591 l 25 591 l 25 749 l 650 749 l 650 584 l 245 165 l 663 165 l 663 0 "},"~":{"x_min":0,"x_max":851,"ha":949,"o":"m 851 968 q 795 750 851 831 q 599 656 730 656 q 406 744 506 656 q 259 832 305 832 q 162 775 193 832 q 139 656 139 730 l 0 656 q 58 871 0 787 q 251 968 124 968 q 442 879 341 968 q 596 791 544 791 q 691 849 663 791 q 712 968 712 892 l 851 968 "},"[":{"x_min":0,"x_max":347.21875,"ha":444,"o":"m 347 -300 l 0 -300 l 0 1013 l 347 1013 l 347 866 l 188 866 l 188 -154 l 347 -154 l 347 -300 "},"L":{"x_min":0,"x_max":704.171875,"ha":763,"o":"m 704 0 l 0 0 l 0 1013 l 208 1013 l 208 186 l 704 186 l 704 0 "},"%":{"x_min":0,"x_max":1111,"ha":1213,"o":"m 861 484 q 1048 404 979 484 q 1111 228 1111 332 q 1048 51 1111 123 q 859 -29 979 -29 q 672 50 740 -29 q 610 227 610 122 q 672 403 610 331 q 861 484 741 484 m 861 120 q 939 151 911 120 q 967 226 967 183 q 942 299 967 270 q 861 333 912 333 q 783 301 811 333 q 756 226 756 269 q 783 151 756 182 q 861 120 810 120 m 904 984 l 316 -28 l 205 -29 l 793 983 l 904 984 m 250 984 q 436 904 366 984 q 499 730 499 832 q 436 552 499 626 q 248 472 366 472 q 62 552 132 472 q 0 728 0 624 q 62 903 0 831 q 250 984 132 984 m 249 835 q 169 801 198 835 q 140 725 140 768 q 167 652 140 683 q 247 621 195 621 q 327 654 298 621 q 357 730 357 687 q 329 803 357 772 q 249 835 301 835 "},"P":{"x_min":0,"x_max":771,"ha":838,"o":"m 208 361 l 208 0 l 0 0 l 0 1013 l 450 1013 q 682 919 593 1013 q 771 682 771 826 q 687 452 771 544 q 466 361 604 361 l 208 361 m 421 837 l 208 837 l 208 544 l 410 544 q 525 579 480 544 q 571 683 571 615 q 527 792 571 747 q 421 837 484 837 "},"_":{"x_min":61.109375,"x_max":766.671875,"ha":828,"o":"m 766 -333 l 61 -333 l 61 -190 l 766 -190 l 766 -333 "},"+":{"x_min":43,"x_max":784,"ha":828,"o":"m 784 353 l 483 353 l 483 0 l 343 0 l 343 353 l 43 353 l 43 489 l 343 489 l 343 840 l 483 840 l 483 489 l 784 489 l 784 353 "},"'":{"x_min":0,"x_max":192,"ha":289,"o":"m 192 834 q 137 692 192 751 q 0 626 82 632 l 0 697 q 101 830 101 726 l 0 830 l 0 1013 l 192 1013 l 192 834 "},"T":{"x_min":0,"x_max":809,"ha":894,"o":"m 809 831 l 509 831 l 509 0 l 299 0 l 299 831 l 0 831 l 0 1013 l 809 1013 l 809 831 "},"j":{"x_min":-45.828125,"x_max":242,"ha":361,"o":"m 242 830 l 42 830 l 42 1013 l 242 1013 l 242 830 m 242 -119 q 180 -267 242 -221 q 20 -308 127 -308 l -45 -308 l -45 -140 l -24 -140 q 25 -130 8 -140 q 42 -88 42 -120 l 42 748 l 242 748 l 242 -119 "},"1":{"x_min":197.609375,"x_max":628,"ha":828,"o":"m 628 0 l 434 0 l 434 674 l 197 674 l 197 810 q 373 837 318 810 q 468 984 450 876 l 628 984 l 628 0 "},"<":{"x_min":35.984375,"x_max":791.671875,"ha":828,"o":"m 791 17 l 36 352 l 35 487 l 791 823 l 791 672 l 229 421 l 791 168 l 791 17 "},"t":{"x_min":0,"x_max":412,"ha":511,"o":"m 412 -6 q 349 -8 391 -6 q 287 -11 307 -11 q 137 38 177 -11 q 97 203 97 87 l 97 609 l 0 609 l 0 749 l 97 749 l 97 951 l 297 951 l 297 749 l 412 749 l 412 609 l 297 609 l 297 191 q 315 152 297 162 q 366 143 334 143 q 389 143 378 143 q 412 143 400 143 l 412 -6 "},"W":{"x_min":0,"x_max":1291.671875,"ha":1399,"o":"m 1291 1013 l 1002 0 l 802 0 l 645 777 l 490 0 l 288 0 l 0 1013 l 215 1013 l 388 298 l 534 1012 l 757 1013 l 904 299 l 1076 1013 l 1291 1013 "},">":{"x_min":36.109375,"x_max":792,"ha":828,"o":"m 792 352 l 36 17 l 36 168 l 594 420 l 36 672 l 36 823 l 792 487 l 792 352 "},"v":{"x_min":0,"x_max":740.28125,"ha":828,"o":"m 740 749 l 473 0 l 266 0 l 0 749 l 222 749 l 373 211 l 529 749 l 740 749 "},"&":{"x_min":-1,"x_max":910.109375,"ha":1007,"o":"m 910 -1 l 676 -1 l 607 83 q 291 -47 439 -47 q 50 100 135 -47 q -1 273 -1 190 q 51 431 -1 357 q 218 568 104 505 q 151 661 169 629 q 120 769 120 717 q 201 951 120 885 q 382 1013 276 1013 q 555 957 485 1013 q 635 789 635 894 q 584 644 635 709 q 468 539 548 597 l 615 359 q 664 527 654 440 l 844 527 q 725 223 824 359 l 910 -1 m 461 787 q 436 848 461 826 q 381 870 412 870 q 325 849 349 870 q 301 792 301 829 q 324 719 301 757 q 372 660 335 703 q 430 714 405 680 q 461 787 461 753 m 500 214 l 318 441 q 198 286 198 363 q 225 204 198 248 q 347 135 268 135 q 425 153 388 135 q 500 214 462 172 "},"I":{"x_min":41,"x_max":249,"ha":365,"o":"m 249 0 l 41 0 l 41 1013 l 249 1013 l 249 0 "},"G":{"x_min":0,"x_max":971,"ha":1057,"o":"m 971 -1 l 829 -1 l 805 118 q 479 -29 670 -29 q 126 133 261 -29 q 0 509 0 286 q 130 884 0 737 q 493 1040 268 1040 q 790 948 659 1040 q 961 698 920 857 l 736 698 q 643 813 709 769 q 500 857 578 857 q 285 746 364 857 q 213 504 213 644 q 285 263 213 361 q 505 154 365 154 q 667 217 598 154 q 761 374 736 280 l 548 374 l 548 548 l 971 548 l 971 -1 "},"`":{"x_min":0,"x_max":190,"ha":288,"o":"m 190 654 l 0 654 l 0 830 q 55 970 0 909 q 190 1040 110 1031 l 190 969 q 111 922 134 952 q 88 836 88 892 l 190 836 l 190 654 "},"r":{"x_min":0,"x_max":431.9375,"ha":513,"o":"m 431 564 q 269 536 320 564 q 200 395 200 498 l 200 0 l 0 0 l 0 748 l 183 748 l 183 618 q 285 731 224 694 q 431 768 345 768 l 431 564 "},"x":{"x_min":0,"x_max":738.890625,"ha":826,"o":"m 738 0 l 504 0 l 366 238 l 230 0 l 0 0 l 252 382 l 11 749 l 238 749 l 372 522 l 502 749 l 725 749 l 488 384 l 738 0 "},"h":{"x_min":0,"x_max":669,"ha":782,"o":"m 669 0 l 469 0 l 469 390 q 449 526 469 472 q 353 607 420 607 q 248 554 295 607 q 201 441 201 501 l 201 0 l 0 0 l 0 1013 l 201 1013 l 201 665 q 303 743 245 715 q 425 772 362 772 q 609 684 542 772 q 669 484 669 605 l 669 0 "},".":{"x_min":0,"x_max":206,"ha":303,"o":"m 206 0 l 0 0 l 0 207 l 206 207 l 206 0 "},";":{"x_min":0,"x_max":208,"ha":306,"o":"m 208 528 l 0 528 l 0 735 l 208 735 l 208 528 m 208 6 q 152 -151 208 -89 q 0 -238 96 -212 l 0 -158 q 87 -100 61 -136 q 113 0 113 -65 l 0 0 l 0 207 l 208 207 l 208 6 "},"f":{"x_min":0,"x_max":424,"ha":525,"o":"m 424 609 l 300 609 l 300 0 l 107 0 l 107 609 l 0 609 l 0 749 l 107 749 q 145 949 107 894 q 328 1019 193 1019 l 424 1015 l 424 855 l 362 855 q 312 841 324 855 q 300 797 300 827 q 300 773 300 786 q 300 749 300 761 l 424 749 l 424 609 "},"A":{"x_min":0,"x_max":966.671875,"ha":1069,"o":"m 966 0 l 747 0 l 679 208 l 286 208 l 218 0 l 0 0 l 361 1013 l 600 1013 l 966 0 m 623 376 l 480 810 l 340 376 l 623 376 "},"6":{"x_min":57,"x_max":771,"ha":828,"o":"m 744 734 l 544 734 q 500 802 533 776 q 425 828 466 828 q 315 769 359 828 q 264 571 264 701 q 451 638 343 638 q 691 537 602 638 q 771 315 771 449 q 683 79 771 176 q 420 -29 586 -29 q 134 123 227 -29 q 57 455 57 250 q 184 865 57 721 q 452 988 293 988 q 657 916 570 988 q 744 734 744 845 m 426 128 q 538 178 498 128 q 578 300 578 229 q 538 422 578 372 q 415 479 493 479 q 303 430 342 479 q 264 313 264 381 q 308 184 264 240 q 426 128 352 128 "},"O":{"x_min":0,"x_max":994,"ha":1094,"o":"m 497 -29 q 133 127 272 -29 q 0 505 0 277 q 131 883 0 733 q 497 1040 270 1040 q 860 883 721 1040 q 994 505 994 733 q 862 127 994 277 q 497 -29 723 -29 m 497 154 q 710 266 631 154 q 780 506 780 365 q 710 745 780 647 q 497 857 631 857 q 283 747 361 857 q 213 506 213 647 q 282 266 213 365 q 497 154 361 154 "},"n":{"x_min":0,"x_max":669,"ha":782,"o":"m 669 0 l 469 0 l 469 452 q 442 553 469 513 q 352 601 412 601 q 245 553 290 601 q 200 441 200 505 l 200 0 l 0 0 l 0 748 l 194 748 l 194 659 q 289 744 230 713 q 416 775 349 775 q 600 700 531 775 q 669 509 669 626 l 669 0 "},"3":{"x_min":61,"x_max":767,"ha":828,"o":"m 767 290 q 653 51 767 143 q 402 -32 548 -32 q 168 48 262 -32 q 61 300 61 140 l 250 300 q 298 173 250 219 q 405 132 343 132 q 514 169 471 132 q 563 282 563 211 q 491 405 563 369 q 343 432 439 432 l 343 568 q 472 592 425 568 q 534 701 534 626 q 493 793 534 758 q 398 829 453 829 q 306 789 344 829 q 268 669 268 749 l 80 669 q 182 909 80 823 q 410 986 274 986 q 633 916 540 986 q 735 719 735 840 q 703 608 735 656 q 615 522 672 561 q 727 427 687 486 q 767 290 767 369 "},"9":{"x_min":58,"x_max":769,"ha":828,"o":"m 769 492 q 646 90 769 232 q 384 -33 539 -33 q 187 35 271 -33 q 83 224 98 107 l 282 224 q 323 154 286 182 q 404 127 359 127 q 513 182 471 127 q 563 384 563 248 q 475 335 532 355 q 372 315 418 315 q 137 416 224 315 q 58 642 58 507 q 144 877 58 781 q 407 984 239 984 q 694 827 602 984 q 769 492 769 699 m 416 476 q 525 521 488 476 q 563 632 563 566 q 521 764 563 709 q 403 826 474 826 q 297 773 337 826 q 258 649 258 720 q 295 530 258 577 q 416 476 339 476 "},"l":{"x_min":41,"x_max":240,"ha":363,"o":"m 240 0 l 41 0 l 41 1013 l 240 1013 l 240 0 "},"4":{"x_min":53,"x_max":775.21875,"ha":828,"o":"m 775 213 l 660 213 l 660 0 l 470 0 l 470 213 l 53 213 l 53 384 l 416 958 l 660 958 l 660 370 l 775 370 l 775 213 m 474 364 l 474 786 l 204 363 l 474 364 "},"p":{"x_min":0,"x_max":722,"ha":824,"o":"m 415 -26 q 287 4 346 -26 q 192 92 228 34 l 192 -298 l 0 -298 l 0 750 l 192 750 l 192 647 q 289 740 230 706 q 416 775 347 775 q 649 645 566 775 q 722 375 722 534 q 649 106 722 218 q 415 -26 564 -26 m 363 603 q 232 529 278 603 q 192 375 192 465 q 230 222 192 286 q 360 146 276 146 q 487 221 441 146 q 526 371 526 285 q 488 523 526 458 q 363 603 443 603 "}},"cssFontWeight":"bold","ascender":1216,"underlinePosition":-100,"cssFontStyle":"normal","boundingBox":{"yMin":-333,"xMin":-162,"yMax":1216,"xMax":1681},"resolution":1000,"original_font_information":{"postscript_name":"Helvetiker-Bold","version_string":"Version 1.00 2004 initial release","vendor_url":"http://www.magenta.gr","full_font_name":"Helvetiker Bold","font_family_name":"Helvetiker","copyright":"Copyright (c) Magenta ltd, 2004.","description":"","trademark":"","designer":"","designer_url":"","unique_font_identifier":"Magenta ltd:Helvetiker Bold:22-10-104","license_url":"http://www.ellak.gr/fonts/MgOpen/license.html","license_description":"Copyright (c) 2004 by MAGENTA Ltd. All Rights Reserved.\r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of the fonts accompanying this license (\"Fonts\") and associated documentation files (the \"Font Software\"), to reproduce and distribute the Font Software, including without limitation the rights to use, copy, merge, publish, distribute, and/or sell copies of the Font Software, and to permit persons to whom the Font Software is furnished to do so, subject to the following conditions: \r\n\r\nThe above copyright and this permission notice shall be included in all copies of one or more of the Font Software typefaces.\r\n\r\nThe Font Software may be modified, altered, or added to, and in particular the designs of glyphs or characters in the Fonts may be modified and additional glyphs or characters may be added to the Fonts, only if the fonts are renamed to names not containing the word \"MgOpen\", or if the modifications are accepted for inclusion in the Font Software itself by the each appointed Administrator.\r\n\r\nThis License becomes null and void to the extent applicable to Fonts or Font Software that has been modified and is distributed under the \"MgOpen\" name.\r\n\r\nThe Font Software may be sold as part of a larger software package but no copy of one or more of the Font Software typefaces may be sold by itself. \r\n\r\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL MAGENTA OR PERSONS OR BODIES IN CHARGE OF ADMINISTRATION AND MAINTENANCE OF THE FONT SOFTWARE BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.","manufacturer_name":"Magenta ltd","font_sub_family_name":"Bold"},"descender":-334,"familyName":"Helvetiker","lineHeight":1549,"underlineThickness":50}</script>
 </body>
 </html>
