@@ -1,4 +1,17 @@
-# $ git merge christmas
+# $ 2026 christmas
+
+The things I'm making for people this Christmas, one tab each on the site
+(<https://nikhilmath.github.io/2026-christmas-gifts/>):
+
+| Tab | What |
+|---|---|
+| [ornaments](https://nikhilmath.github.io/2026-christmas-gifts/#ornaments) | **git merge ornaments**: personalized 3D-printable git-graph ornaments (below) |
+| [haircuts](https://nikhilmath.github.io/2026-christmas-gifts/#haircuts) | haircut services and booking |
+
+To add another gift type, add a tab link in the `nav.tabs` bar of `index.html` and a matching
+`<main data-panel="…" hidden>` section.
+
+## git merge ornaments
 
 Personalized, 3D-printable Christmas ornaments shaped like a git branch graph.
 Type some names, get print-ready files. Every letter is a branch that forks off
@@ -8,7 +21,7 @@ Type some names, get print-ready files. Every letter is a branch that forks off
 
 <img src="docs/ornament.png" alt="Close-up of the SUNEET ornament: a green tree with a gold git graph, letters reading bottom to top" width="460">
 
-## Use it
+### Use it
 
 Open `index.html` in a browser (or the GitHub Pages site). Everything runs locally
 in your browser: no server, no uploads.
@@ -23,7 +36,7 @@ in your browser: no server, no uploads.
    - **`plate-N.stl`**: one binary STL per plate, for any slicer.
    - Per-ornament `.3mf` / `.stl` from the `git log` list, which also shows each ornament's size in mm.
 
-## Print it in two colors
+### Print it in two colors
 
 | Layer | Height | What |
 |---|---|---|
@@ -33,7 +46,7 @@ in your browser: no server, no uploads.
 Everything prints flat with no supports. Recommended settings: **0.2 mm layers, 0.2 mm first layer**,
 2–3 walls, 15 % infill, supports off.
 
-### Bambu Studio with an AMS (the `.3mf`, no height editing)
+#### Bambu Studio with an AMS (the `.3mf`, no height editing)
 
 Each ornament in the 3MF is one object with two parts: **base → filament 1** and
 **git graph → filament 2**. The color switch at 2.4 mm comes from the parts themselves,
@@ -47,14 +60,14 @@ so you don't touch the layer slider.
    there is only one color change per plate.
 4. Slice, check that the graph shows in color 2 from 2.4 mm up, and print.
 
-### Any slicer, or no AMS (the `.stl` + a pause)
+#### Any slicer, or no AMS (the `.stl` + a pause)
 
 1. Import the plate STL. Layer height 0.2 mm, first layer 0.2 mm. Slice with the base color loaded.
 2. In Bambu Studio's preview, drag the layer slider to **layer 13** (label `2.60`), right-click and
    choose **Add pause** (or **Change filament** with an AMS). Swap to the graph color when it pauses.
 3. PrusaSlicer / OrcaSlicer / Cura: add a color change (M600) or pause at Z = 2.6 mm.
 
-## The geometry
+### The geometry
 
 All dimensions in mm, at 100 % size.
 
@@ -86,6 +99,8 @@ Repo **Settings → Pages → Build and deployment → Source: Deploy from a bra
 `main` and `/ (root)` and save. The site appears at `https://<user>.github.io/<repo>/` within a minute or two.
 
 ## Ideas for later
+
+Ornaments:
 
 - A QR code on the back of each ornament that links to a personal message.
 - A commit-message line like `merge: suneet -> family`.

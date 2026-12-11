@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>git merge christmas</title>
-<meta name="description" content="Personalized, 3D-printable Christmas ornaments shaped like a git branch graph. One branch per letter, merged into main.">
-<meta property="og:title" content="$ git merge christmas">
-<meta property="og:description" content="Personalized, 3D-printable git-graph Christmas ornaments. Type names, download STLs, print in two colors.">
+<title>2026 christmas</title>
+<meta name="description" content="Christmas 2026: the things I'm making for people this year, from 3D-printed git-graph ornaments to haircuts.">
+<meta property="og:title" content="$ 2026 christmas">
+<meta property="og:description" content="The things I'm making for people this Christmas: git-graph ornaments, haircuts and more.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l3 6h-6z' fill='%23f2cc60'/%3E%3Cpath d='M16 6L4 26h24z' fill='%23238636'/%3E%3Crect x='14' y='26' width='4' height='4' fill='%23238636'/%3E%3Cpath d='M16 8v18' stroke='%23f2cc60' stroke-width='2'/%3E%3Ccircle cx='16' cy='14' r='2' fill='%23f2cc60'/%3E%3Ccircle cx='16' cy='21' r='2' fill='%23f2cc60'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,6 +34,11 @@
   @keyframes blink { 50% { opacity: 0; } }
   .tagline { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
   .tagline b { color: var(--text); font-weight: 600; }
+  .tab-intro { margin: 0 0 20px; }
+  .tab-intro h2 { font-size: 22px; margin: 0 0 4px; }
+  .tab-intro h2 .hash { color: var(--green); }
+  .tab-intro p { margin: 0; color: var(--muted); }
+  .tab-intro b { color: var(--text); font-weight: 600; }
 
   main { padding: 24px; }
   .grid { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 24px; align-items: start; }
@@ -157,8 +162,8 @@
 <body>
 <header>
   <div class="wrap">
-    <h1><span class="prompt">$</span>git merge christmas<span class="cursor" aria-hidden="true"></span></h1>
-    <p class="tagline">Personalized, 3D-printable ornaments shaped like a git graph. <b>Every letter is a branch</b>, merged back into <code>main</code>, with <code>HEAD</code> as the star on top.</p>
+    <h1><span class="prompt">$</span>2026 christmas<span class="cursor" aria-hidden="true"></span></h1>
+    <p class="tagline">The things I'm making for people this Christmas. <b>Pick a tab.</b></p>
   </div>
 </header>
 
@@ -171,6 +176,10 @@
 
 <main id="panel-ornaments" role="tabpanel" aria-labelledby="tab-ornaments" data-panel="ornaments">
   <div class="wrap">
+    <div class="tab-intro">
+      <h2><span class="hash">#</span> git merge ornaments</h2>
+      <p>Personalized, 3D-printable ornaments shaped like a git graph. <b>Every letter is a branch</b>, merged back into <code>main</code>, with <code>HEAD</code> as the star on top.</p>
+    </div>
     <div class="grid">
       <aside class="stack">
         <div class="panel">
@@ -333,7 +342,7 @@ Grandma</textarea>
     const id = tabs.some(t => t.dataset.tab === want) ? want : 'ornaments';
     tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
     panels.forEach(p => { p.hidden = p.dataset.panel !== id; });
-    document.title = id === 'haircuts' ? 'haircuts · git merge christmas' : 'git merge christmas';
+    document.title = `${id} · 2026 christmas`;
   }
   window.addEventListener('hashchange', show);
   show();
@@ -734,7 +743,7 @@ async function write3MF(placements, title) {
  <metadata name="Application">BambuStudio-02.00.00.00</metadata>
  <metadata name="BambuStudio:3mfVersion">1</metadata>
  <metadata name="Title">${xmlEsc(title)}</metadata>
- <metadata name="Designer">git merge christmas</metadata>
+ <metadata name="Designer">2026 christmas</metadata>
  <resources>
 ${res.join('')} </resources>
  <build>
