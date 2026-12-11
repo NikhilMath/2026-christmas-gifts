@@ -196,7 +196,7 @@
   <div class="wrap tech">
     <div class="tab-intro">
       <h2><span class="hash">#</span> git merge ornaments</h2>
-      <p>Personalized, 3D-printable ornaments shaped like a git graph. <b>Every letter is a branch</b>, merged back into <code>main</code>, with <code>HEAD</code> as the star on top.</p>
+      <p>Personalized, 3D-printable ornaments drawn as a git commit graph. <b>Every letter is a commit on <code>main</code></b>, from the root commit to <code>HEAD</code> (the star), with feature branches forking off and merging back around the name.</p>
     </div>
     <div class="grid">
       <aside class="stack">
@@ -209,7 +209,7 @@
 Mom
 Dad
 Grandma</textarea>
-              <div class="hint">Max 12 letters per name. Spaces are skipped. Reads bottom to top.</div>
+              <div class="hint">Max 12 letters per name. Spaces are skipped. Reads left to right, from the root commit to HEAD.</div>
             </div>
             <div class="row">
               <label class="switch"><input type="checkbox" id="caps" checked> CAPITALS</label>
@@ -263,7 +263,7 @@ Grandma</textarea>
 
     <section class="print" id="print">
       <h2><span class="hash">#</span> Print it in two colors</h2>
-      <p class="intro">Each ornament is two stacked layers: a <b>base</b> (tree silhouette, trunk and hanging loop) from 0 to 2.4&nbsp;mm, and the raised <b>git graph</b> (main line, branches, commits, letter tiles, star) from 2.4 to 3.6&nbsp;mm. Two colors, one filament change. Everything prints flat, no supports.</p>
+      <p class="intro">Each ornament is two stacked layers: a <b>base</b> (the rounded tag and hanging loop) from 0 to 2.4&nbsp;mm, and the raised <b>git graph</b> (main, branches, commit dots, letter rings, letters, HEAD star) from 2.4 to 3.6&nbsp;mm. Two colors, one filament change. Everything prints flat, no supports.</p>
       <div class="cards">
         <div class="panel">
           <div class="hd"><b>Bambu Studio · .3mf</b><span>recommended, AMS</span></div>
@@ -374,24 +374,138 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 // Print geometry, in millimetres. Z is up; the ornament lies flat in XY.
 // ---------------------------------------------------------------------------
 const G = {
-  baseZ0: 0, baseZ1: 2.4,      // base layer: tree silhouette, trunk, hanging loop
-  rawZ0: 2.2, rawZ1: 3.6,      // raised git graph, overlapping 0.2 mm into the base
-  lineW: 1.6,                  // main line and branch curves
-  dotR: 2.2,                   // commit dots on main
-  tile: 10, wall: 1,           // commit tile frame holding a letter
-  glyph: 6.0,                  // letters are scaled to fit this box inside the tile
-  pitch: 9,                    // distance between commits on main
-  dxMin: 11, dxStep: 2.4,      // tile offset from main: dxMin at the top, + dxStep per letter going down
-  attach: 2.5,                 // branches meet the tile's inner wall this far above / below its center
-  hullR: 4,                    // rounding radius of the tree silhouette
-  starR: 8, starRi: 3.4, starGap: 8.5,
-  trunkW: 12, trunkH: 7,
-  loopRo: 5, loopRi: 2.6,
+  baseZ0: 0, baseZ1: 2.4,      // base layer: silhouette + hanging loop
+  rawZ0: 2.2, rawZ1: 3.6,      // raised git graph, overlapping 0.2 mm into the base (STL); the 3MF lifts it to 2.4
+  loopRo: 5, loopRi: 2.6,      // hanging loop ring
   maxLetters: 12,
 };
 
 const font = new Font(JSON.parse(document.getElementById('font-helvetiker-bold').textContent));
 const GLYPHS = new Set(Object.keys(font.data.glyphs));
+
+// ---------------------------------------------------------------------------
+// Ornament layout: letters → 2D primitives in mm (+y up). Everything printed comes from this.
+//   lines  [{pts:[[x,y]...], w}]  raised stroked centerlines (branches, lanes)
+//   dots   [{x,y,r}]              raised commit dots
+//   rings  [{x,y,ro,ri}]          raised round commit frames holding a letter
+//   tiles  [{x,y,size,wall}]      raised square commit frames holding a letter
+//   glyphs [{ch,x,y,box,r}]       letters in name order, centered on a frame, fit to box × box
+//                                 (and, if r is given, with the glyph's corners inside radius r)
+//   labels [{text,x,y,h}]         raised text (e.g. HEAD), cap height h
+//   stars  [{x,y,R,r}]            raised 5-point stars
+//   base   {hullR, extraPolys}    base = rounded convex hull of everything + extraPolys
+//   loop   {x,y}                  hanging loop center
+// ---------------------------------------------------------------------------
+// LAYOUT_BEGIN
+const ornamentLayout = (() => {
+// "Network graph" ornament (GitHub network graph / GitKraken style).
+// The name is a row of round commits on `main`, read left -> right along time,
+// from a root commit on the left to HEAD (a star) on the right.
+// Feature branches fork off a letter with a short S-bend into a parallel lane just
+// above / below, carry plain commit dots in the columns between the letters, and
+// merge back into a later letter with the mirrored S-bend.
+const W = 1.6;             // raised line width
+const RO = 5.8, RI = 4.6;  // letter ring (round commit), wall 1.2
+const BOX = 6;             // glyph box
+const GLYPH_R = RI - 0.8;  // ...and the glyph's corners stay inside this radius (keeps M/W/H off the ring)
+const DOT_R = 2.2;         // plain commit dot
+const LANE = 9.5;          // distance from main to a branch lane
+const CURVE_DX = 10;       // horizontal run of a fork / merge S-bend leaving a letter ring
+const DOT_LEAVE_DEG = 50;  // heading of an S-bend leaving a plain dot
+const CURVE_DX_DOT = 13;   // ... leaving a plain dot (starts lower, so it gets a longer run)
+const ATTACH_DEG = 68;     // where a branch leaves / enters a ring (deg from horizontal)
+const LEAVE_DEG = 25;      // heading of the S-bend where it leaves the ring
+const PAD_1 = 1.2;         // a single letter gets its root/head commits a bit further out
+const ROOT_DX = 10.5;      // root dot distance from the first letter (4+ letters)
+const HEAD_DX = 12.5;      // HEAD star distance from the last letter (4+ letters)
+const STAR_R = 4.2, STAR_RI = 1.9; // HEAD
+const HULL_R = 3.5;
+const LOOP_RO = 5, LOOP_OVERLAP = 2;
+const STEP = 0.5;          // curve sampling (mm)
+
+// column pitch (letter to letter); long names tighten a little to stay compact
+const pitchFor = n => (n <= 7 ? 14 : 14 - (n - 7) * 0.24);
+
+function bezier(P) {
+  const len = Math.hypot(P[3][0] - P[0][0], P[3][1] - P[0][1]) * 1.3;
+  const N = Math.max(8, Math.ceil(len / STEP)), out = [];
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, u = 1 - t;
+    out.push([0, 1].map(k => u*u*u*P[0][k] + 3*u*u*t*P[1][k] + 3*u*t*t*P[2][k] + t*t*t*P[3][k]));
+  }
+  return out;
+}
+
+// which main-lane nodes each branch forks from / merges into (side +1 = above, -1 = below)
+function branchPlan(N) {
+  // N counts main-lane nodes (letters, plus root/head dots for names of 1-3 letters)
+  if (N === 3) return [{ from: 0, to: 2, side: 1 }, { from: 0, to: 2, side: -1 }];
+  if (N === 4) return [{ from: 0, to: 3, side: 1 }, { from: 1, to: 3, side: -1 }];
+  if (N === 5) return [{ from: 0, to: 4, side: 1 }, { from: 1, to: 3, side: -1 }];
+  if (N === 6) return [{ from: 1, to: 4, side: 1 }, { from: 0, to: 2, side: -1 }, { from: 3, to: 5, side: -1 }];
+  const h = Math.floor((N - 1) / 2);
+  return [{ from: 1, to: N - 2, side: 1 }, { from: 0, to: h, side: -1 }, { from: N - 1 - h, to: N - 1, side: -1 }];
+}
+
+function layout(letters) {
+  const n = letters.length, p = pitchFor(n);
+  const spec = { lines: [], dots: [], rings: [], tiles: [], glyphs: [], labels: [], stars: [], base: { hullR: HULL_R, extraPolys: [] }, loop: null };
+
+  // main lane: root commit, the letters, then HEAD. Short names push root/HEAD out a full
+  // column so their branches have room to fork and merge.
+  const nodes = [];
+  const padDx = n === 1 ? p * PAD_1 : p;
+  nodes.push({ x: -(n <= 3 ? padDx : ROOT_DX), kind: 'dot' });
+  letters.forEach((ch, i) => nodes.push({ x: i * p, kind: 'ring', ch }));
+  nodes.push({ x: (n - 1) * p + (n <= 3 ? padDx : HEAD_DX), kind: 'head' });
+  const attachR = nd => (nd.kind === 'ring' ? (RO + RI) / 2 : 0.8);
+
+  for (const nd of nodes) {
+    if (nd.kind === 'ring') {
+      spec.rings.push({ x: nd.x, y: 0, ro: RO, ri: RI });
+      spec.glyphs.push({ ch: nd.ch, x: nd.x, y: 0, box: BOX, r: GLYPH_R });
+    } else if (nd.kind === 'head') spec.stars.push({ x: nd.x, y: 0, R: STAR_R, r: STAR_RI });
+    else spec.dots.push({ x: nd.x, y: 0, r: DOT_R });
+  }
+  for (let i = 1; i < nodes.length; i++) {
+    const a = nodes[i - 1], b = nodes[i];
+    spec.lines.push({ pts: [[a.x + attachR(a), 0], [b.x - attachR(b), 0]], w: W });
+  }
+
+  // how a branch leaves / enters a node: a ring from its shoulder, a plain dot from inside it
+  const rad = d => d * Math.PI / 180;
+  const endOf = nd => (nd.kind === 'ring'
+    ? { r: attachR(nd), at: rad(ATTACH_DEG), head: rad(LEAVE_DEG), dx: CURVE_DX }
+    : { r: attachR(nd), at: rad(DOT_LEAVE_DEG), head: rad(DOT_LEAVE_DEG), dx: CURVE_DX_DOT });
+  for (const br of branchPlan(nodes.length)) {
+    const A = nodes[br.from], B = nodes[br.to], s = br.side, ea = endOf(A), eb = endOf(B);
+    // branch commits sit in the half-columns between main nodes, on the straight run
+    const y = s * LANE, xa = A.x + ea.dx, xb = B.x - eb.dx;
+    let cols = [];
+    for (let k = br.from; k < br.to; k++) {
+      const c = (nodes[k].x + nodes[k + 1].x) / 2;
+      if (c >= xa + DOT_R - 1 && c <= xb - DOT_R + 1) cols.push(c);
+    }
+    if (!cols.length) cols = [(A.x + B.x) / 2];
+    // S-bend: leaves the node at its heading, arrives on the lane horizontally (and mirrored)
+    const p0 = [A.x + ea.r * Math.cos(ea.at), s * ea.r * Math.sin(ea.at)], p3 = [xa, y];
+    const k0 = (p3[0] - p0[0]) * 0.5;
+    const fork = bezier([p0, [p0[0] + k0 * Math.cos(ea.head), p0[1] + s * k0 * Math.sin(ea.head)], [p3[0] - k0, y], p3]);
+    const q3 = [B.x - eb.r * Math.cos(eb.at), s * eb.r * Math.sin(eb.at)], q0 = [xb, y];
+    const k1 = (q3[0] - q0[0]) * 0.5;
+    const merge = bezier([q0, [q0[0] + k1, y], [q3[0] - k1 * Math.cos(eb.head), q3[1] + s * k1 * Math.sin(eb.head)], q3]);
+    spec.lines.push({ pts: [...fork, ...merge.slice(xb > xa + 0.01 ? 0 : 1)], w: W });
+    for (const c of cols) spec.dots.push({ x: c, y, r: DOT_R });
+  }
+
+  // hang from the middle of the top edge (top lane always spans the centre)
+  const cx = (nodes[0].x + nodes[nodes.length - 1].x) / 2;
+  spec.loop = { x: cx, y: LANE + DOT_R + HULL_R + LOOP_RO - LOOP_OVERLAP };
+  return spec;
+}
+return layout;
+})();
+// LAYOUT_END
 
 // ---------------------------------------------------------------------------
 // 2D shape helpers
@@ -423,20 +537,25 @@ function starPoints(cx, cy, R, r) {
   }
   return pts;
 }
-// A cubic "S" from a to b that leaves and arrives horizontally, stroked to width w.
-function strokeS(a, b, w, n = 28) {
-  const mx = (a.x + b.x) / 2;
-  const P = [a, V(mx, a.y), V(mx, b.y), b];
-  const L = [], R = [];
-  for (let i = 0; i <= n; i++) {
-    const t = i / n, u = 1 - t;
-    const x = u*u*u*P[0].x + 3*u*u*t*P[1].x + 3*u*t*t*P[2].x + t*t*t*P[3].x;
-    const y = u*u*u*P[0].y + 3*u*u*t*P[1].y + 3*u*t*t*P[2].y + t*t*t*P[3].y;
-    let dx = 3*u*u*(P[1].x-P[0].x) + 6*u*t*(P[2].x-P[1].x) + 3*t*t*(P[3].x-P[2].x);
-    let dy = 3*u*u*(P[1].y-P[0].y) + 6*u*t*(P[2].y-P[1].y) + 3*t*t*(P[3].y-P[2].y);
-    const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
-    L.push(V(x - dy * w / 2, y + dx * w / 2));
-    R.push(V(x + dy * w / 2, y - dx * w / 2));
+// Stroke a centerline polyline to width w: offset every point along its (mitered) normal.
+function strokePolyline(points, w) {
+  const pts = [];
+  for (const [x, y] of points) {
+    const last = pts[pts.length - 1];
+    if (!last || Math.hypot(x - last[0], y - last[1]) > 1e-4) pts.push([x, y]);
+  }
+  if (pts.length < 2) return null;
+  const n = pts.length, L = [], R = [];
+  const dir = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; };
+  for (let i = 0; i < n; i++) {
+    const d0 = i > 0 ? dir(pts[i - 1], pts[i]) : dir(pts[0], pts[1]);
+    const d1 = i < n - 1 ? dir(pts[i], pts[i + 1]) : d0;
+    let tx = d0[0] + d1[0], ty = d0[1] + d1[1];
+    const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+    const miter = Math.min(2, 1 / Math.max(0.5, tx * d1[0] + ty * d1[1]));   // keep width through bends
+    const ox = -ty * w / 2 * miter, oy = tx * w / 2 * miter;
+    L.push(V(pts[i][0] + ox, pts[i][1] + oy));
+    R.push(V(pts[i][0] - ox, pts[i][1] - oy));
   }
   return new THREE.Shape([...L, ...R.reverse()]);
 }
@@ -466,6 +585,7 @@ function roundedHullShape(points, r) {
   }
   return new THREE.Shape(out);
 }
+const circlePoints = (x, y, r, n = 24) => Array.from({ length: n }, (_, i) => V(x + r * Math.cos(i / n * 2 * Math.PI), y + r * Math.sin(i / n * 2 * Math.PI)));
 function extrude(shapes, z0, z1, curveSegments = 32) {
   const g = new THREE.ExtrudeGeometry(shapes, { depth: z1 - z0, bevelEnabled: false, curveSegments });
   g.translate(0, 0, z0);
@@ -473,69 +593,64 @@ function extrude(shapes, z0, z1, curveSegments = 32) {
 }
 
 // ---------------------------------------------------------------------------
-// One ornament
+// Primitives → 3D
 // ---------------------------------------------------------------------------
-function layout(letters) {
-  const n = letters.length;
-  const commits = Array.from({ length: n + 1 }, (_, k) => k * G.pitch);
-  const tiles = letters.map((ch, i) => {
-    const side = i % 2 === 0 ? 1 : -1;               // alternate right / left going up
-    const dx = G.dxMin + G.dxStep * (n - 1 - i);      // closer to main near the top
-    return { ch, side, dx, x: side * dx, y: (i + 0.5) * G.pitch };
-  });
-  return { n, commits, tiles, starY: n * G.pitch + G.starGap };
-}
-
-function letterGeometry(ch, cx, cy) {
-  const g = new TextGeometry(ch, { font, size: 10, depth: G.rawZ1 - G.rawZ0, curveSegments: 8, bevelEnabled: false });
+const textDepth = () => G.rawZ1 - G.rawZ0;
+// A single letter, centered at (cx, cy), scaled to fit a box × box square and (for round
+// frames) a circle of radius r, so square-cornered letters like M, N, H never touch the ring.
+function letterGeometry(ch, cx, cy, box, r = Infinity) {
+  const g = new TextGeometry(ch, { font, size: 10, depth: textDepth(), curveSegments: 8, bevelEnabled: false });
   g.computeBoundingBox();
   const bb = g.boundingBox, w = bb.max.x - bb.min.x, h = bb.max.y - bb.min.y;
-  const s = Math.min(G.glyph / w, G.glyph / h);
+  const s = Math.min(box / w, box / h, (2 * r) / Math.hypot(w, h));
   g.translate(-(bb.min.x + bb.max.x) / 2, -(bb.min.y + bb.max.y) / 2, 0);
   g.scale(s, s, 1);
   g.translate(cx, cy, G.rawZ0);
   return g;
 }
+// A text label with cap height h, centered horizontally on x, caps vertically centered on y.
+let CAP_AT_10 = 0;
+function labelGeometry(text, x, y, h) {
+  if (!CAP_AT_10) { const t = new TextGeometry('H', { font, size: 10, depth: 1, bevelEnabled: false }); t.computeBoundingBox(); CAP_AT_10 = t.boundingBox.max.y - t.boundingBox.min.y; t.dispose(); }
+  const g = new TextGeometry(text, { font, size: 10, depth: textDepth(), curveSegments: 8, bevelEnabled: false });
+  g.computeBoundingBox();
+  const s = h / CAP_AT_10, bb = g.boundingBox;
+  g.translate(-(bb.min.x + bb.max.x) / 2, 0, 0);
+  g.scale(s, s, 1);
+  g.translate(x, y - h / 2, G.rawZ0);
+  return g;
+}
 
 function buildOrnament(letters, scale) {
-  const L = layout(letters);
-  const { commits, tiles, starY } = L;
-  const y0 = commits[0];
+  const spec = { lines: [], dots: [], rings: [], tiles: [], glyphs: [], labels: [], stars: [], base: { hullR: 4 }, ...ornamentLayout(letters) };
 
   // Raised git graph
-  const raised = [];
-  raised.push(rectShape(-G.lineW / 2, y0, G.lineW / 2, starY));                 // main
-  for (const y of commits) raised.push(circleShape(0, y, G.dotR));              // commits on main
-  tiles.forEach((t, i) => {
-    raised.push(frameShape(t.x, t.y, G.tile, G.wall));                         // commit tile
-    const xin = t.side * (t.dx - G.tile / 2 + G.wall / 2);                      // into the tile's inner wall
-    // Branch ends sit just off-center inside the commit dot, on the branch's own side, so a
-    // merge and the next fork from the same commit never share an end face (keeps meshes manifold).
-    const xc = t.side * 1.0;
-    raised.push(strokeS(V(xc, commits[i]), V(xin, t.y - G.attach), G.lineW));   // fork from main
-    raised.push(strokeS(V(xin, t.y + G.attach), V(xc, commits[i + 1]), G.lineW));// merge back into main
-  });
-  const star = starPoints(0, starY, G.starR, G.starRi);
-  raised.push(new THREE.Shape(star));                                           // HEAD
-
-  // Base: rounded hull of tiles + star, plus trunk and hanging loop
-  const hullPts = [...star, V(0, y0 - G.dotR), V(-G.dotR, y0), V(G.dotR, y0)];
-  for (const t of tiles) {
-    const a = G.tile / 2;
-    hullPts.push(V(t.x - a, t.y - a), V(t.x + a, t.y - a), V(t.x + a, t.y + a), V(t.x - a, t.y + a));
+  const raised = [], hullPts = [];
+  for (const l of spec.lines) {
+    const s = strokePolyline(l.pts, l.w); if (s) raised.push(s);
+    for (const [x, y] of l.pts) hullPts.push(V(x - l.w / 2, y), V(x + l.w / 2, y), V(x, y - l.w / 2), V(x, y + l.w / 2));
   }
-  const hullTop = starY + G.starR + G.hullR;
-  const loopY = hullTop + G.loopRi + 0.4;
-  const trunkBottom = y0 - G.dotR - G.hullR - G.trunkH;
-  const base = [
-    roundedHullShape(hullPts, G.hullR),
-    rectShape(-G.trunkW / 2, trunkBottom, G.trunkW / 2, y0),
-    ringShape(0, loopY, G.loopRo, G.loopRi),
-  ];
+  for (const d of spec.dots) { raised.push(circleShape(d.x, d.y, d.r)); hullPts.push(...circlePoints(d.x, d.y, d.r)); }
+  for (const r of spec.rings) { raised.push(ringShape(r.x, r.y, r.ro, r.ri)); hullPts.push(...circlePoints(r.x, r.y, r.ro)); }
+  for (const t of spec.tiles) {
+    raised.push(frameShape(t.x, t.y, t.size, t.wall));
+    const a = t.size / 2; hullPts.push(V(t.x - a, t.y - a), V(t.x + a, t.y - a), V(t.x + a, t.y + a), V(t.x - a, t.y + a));
+  }
+  for (const st of spec.stars) { const pts = starPoints(st.x, st.y, st.R, st.r); raised.push(new THREE.Shape(pts)); hullPts.push(...pts); }
 
-  const baseParts = [extrude(base, G.baseZ0, G.baseZ1)];
   const rawParts = [extrude(raised, G.rawZ0, G.rawZ1)];
-  for (const t of tiles) rawParts.push(letterGeometry(t.ch, t.x, t.y));
+  for (const g of spec.glyphs) rawParts.push(letterGeometry(g.ch, g.x, g.y, g.box, g.r));
+  for (const l of spec.labels) {
+    const g = labelGeometry(l.text, l.x, l.y, l.h); g.computeBoundingBox();
+    const bb = g.boundingBox; hullPts.push(V(bb.min.x, bb.min.y), V(bb.max.x, bb.min.y), V(bb.max.x, bb.max.y), V(bb.min.x, bb.max.y));
+    rawParts.push(g);
+  }
+  for (const poly of spec.base.extraPolys || []) for (const [x, y] of poly) hullPts.push(V(x, y));
+
+  // Base: rounded convex hull of everything, plus the hanging loop
+  const base = [roundedHullShape(hullPts, spec.base.hullR ?? 4)];
+  if (spec.loop) base.push(ringShape(spec.loop.x, spec.loop.y, G.loopRo, G.loopRi));
+  const baseParts = [extrude(base, G.baseZ0, G.baseZ1)];
 
   const soup = g => (g.index ? g.toNonIndexed() : g);
   const baseGeo = mergeGeometries(baseParts.map(soup), false);
@@ -917,7 +1032,11 @@ function rebuild() {
   for (const [k, o] of cache) if (!used.has(k)) { o.baseGeo.dispose(); o.rawGeo.dispose(); cache.delete(k); }
 
   const { plates, tooBig } = pack(items, bed);
-  for (const it of tooBig) msgs.push(['err', `"${it.name}" is ${mm(it.w)} × ${mm(it.h)} mm, too big for a ${bed} mm bed. Shrink it or pick a bigger bed.`]);
+  for (const it of tooBig) {
+    const fit = Math.floor(((bed - 2 * MARGIN) / Math.max(it.w, it.h)) * scale * 100 / 5) * 5;
+    const hint = fit >= +ui.size.min ? `Set the size to ${fit}% or less, or pick a bigger bed.` : 'Pick a bigger bed.';
+    msgs.push(['err', `"${it.name}" is ${mm(it.w)} × ${mm(it.h)} mm, too big for a ${bed} mm bed. ${hint}`]);
+  }
   Object.assign(state, { items, plates, tooBig, bed, scale });
 
   // Messages

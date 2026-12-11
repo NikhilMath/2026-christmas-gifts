@@ -13,24 +13,25 @@ To add another gift type, add a tab link in the `nav.tabs` bar of `index.html` a
 
 ## git merge ornaments
 
-Personalized, 3D-printable Christmas ornaments shaped like a git branch graph.
-Type some names, get print-ready files. Every letter is a branch that forks off
-`main`, holds its letter in a commit tile, and merges back in. `HEAD` is the star on top.
+Personalized, 3D-printable Christmas ornaments drawn as a git commit graph, in the style of
+GitHub's network graph. Type some names, get print-ready files. Every letter is a commit on `main`,
+read left to right from the root commit to `HEAD` (a star). Feature branches fork off and merge back
+above and below the name.
 
 ![git merge christmas: the generator with six ornaments on a 256 mm print bed](docs/screenshot.png)
 
-<img src="docs/ornament.png" alt="Close-up of the SUNEET ornament: a green tree with a gold git graph, letters reading bottom to top" width="460">
+<img src="docs/ornament.png" alt="Close-up of the SUNEET ornament: gold letters in round commit rings on a green tag, joined by a main line from a root dot to a HEAD star, with branches above and below" width="460">
 
 ### Use it
 
 Open `index.html` in a browser (or the GitHub Pages site). Everything runs locally
 in your browser: no server, no uploads.
 
-1. Type names, one per line (max 12 letters each, spaces are skipped, the name reads bottom to top).
+1. Type names, one per line (max 12 letters each, spaces are skipped, the name reads left to right).
 2. Pick **CAPITALS** on or off, the **size** (70–140 %, scales X/Y only; thickness stays 3.6 mm)
    and your **print bed** (180 / 220 / 256 / 300 mm).
 3. The 3D preview packs the ornaments onto print plates (5 mm margins and gaps; extra
-   ornaments go to plate 2, 3, …). Names too big for the bed are flagged in red.
+   ornaments go to plate 2, 3, …). Names too big for the bed are flagged in red, with the largest size that would fit.
 4. Download:
    - **`plate-N.3mf`**: Bambu Studio file with the two colors already assigned (recommended).
    - **`plate-N.stl`**: one binary STL per plate, for any slicer.
@@ -40,8 +41,8 @@ in your browser: no server, no uploads.
 
 | Layer | Height | What |
 |---|---|---|
-| Base | 0 → 2.4 mm (layers 1–12) | tree silhouette, trunk, hanging loop |
-| Git graph | 2.4 → 3.6 mm (layers 13–18) | main line, branches, commit dots, letter tiles, letters, star |
+| Base | 0 → 2.4 mm (layers 1–12) | rounded tag, hanging loop |
+| Git graph | 2.4 → 3.6 mm (layers 13–18) | main, branches, commit dots, letter rings, letters, HEAD star |
 
 Everything prints flat with no supports. Recommended settings: **0.2 mm layers, 0.2 mm first layer**,
 2–3 walls, 15 % infill, supports off.
@@ -71,14 +72,21 @@ so you don't touch the layer slider.
 
 All dimensions in mm, at 100 % size.
 
-- `main` is a vertical 1.6 mm line with commit dots (r = 2.2) at a 9 mm pitch.
-- Letter *i* forks from commit *i*, curves out to a 10 × 10 tile (1 mm wall), and merges back
-  into commit *i + 1*. Branches alternate right/left and step 2.4 mm closer to `main` per letter
-  going up, so the boughs form a tree.
-- Letters are real 3D text (three.js `TextGeometry` with an embedded Helvetiker Bold subset),
-  centered and scaled to fit a 6 × 6 mm box inside the tile.
-- The base is the convex hull of all tiles and the star, grown by 4 mm with round corners,
-  plus a 12 mm wide trunk and a hanging loop (Ø 10 outside, Ø 5.2 hole) above the star.
+- `main` is a horizontal 1.6 mm line. Each letter is a round commit on it: a ring Ø 11.6 with a
+  1.2 mm wall, 14 mm apart (tightening to 12.8 mm for 12-letter names). `main` starts at a root
+  commit dot (r = 2.2) and ends at `HEAD`, a 5-point star.
+- Branches run on lanes 9.5 mm above and below `main`. They fork off a commit with a short S-bend,
+  carry plain commit dots between the letters, and merge back with the mirrored S-bend. For 4+ letters
+  there is one long branch on top (first letter to last) and two shorter ones below (root to the
+  middle, and the middle to `HEAD`).
+- Letters are real 3D text (three.js `TextGeometry` with an embedded Helvetiker Bold subset), centered
+  and scaled to fit a 6 mm box with their corners inside a 3.8 mm radius, so M, W and H stay clear of the ring.
+- The base is the rounded convex hull of the whole graph (3.5 mm margin), and a hanging loop
+  (Ø 10 outside, Ø 5.2 hole) sits centered on top. Every ornament is 38 mm tall. Widths: MOM 69 mm,
+  SUNEET 106 mm, 12 letters 177 mm (fits 220 mm+ beds at 100 %, a 180 mm bed at 95 %).
+- The whole layout is one function, `ornamentLayout(letters)` in `index.html`, between the
+  `LAYOUT_BEGIN` / `LAYOUT_END` markers. It returns 2D primitives (lines, dots, rings, glyphs, stars,
+  base, loop) that the page extrudes into the two layers.
 - In the STL the raised graph overlaps 0.2 mm into the base (2.2 → 3.6) so the shells fuse.
   In the 3MF the graph part starts exactly at 2.4 so the two colored parts touch without overlapping.
 
