@@ -69,6 +69,8 @@
   .hint { color: var(--muted); font-size: 12px; margin-top: 6px; }
   .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .row > .grow { flex: 1; }
+  input[type=number] { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; font: 13px var(--sans); width: 110px; }
+  .maker-light input[type=number] { background: #fff; }
   select { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; font: 13px var(--mono); width: 100%; }
   input[type=range] { width: 100%; accent-color: var(--green); }
   output { font-family: var(--mono); color: var(--green); min-width: 48px; text-align: right; }
@@ -566,8 +568,14 @@ Suneet</textarea>
               <label class="switch"><input type="checkbox" id="mb-caps" checked> Capitals</label>
             </div>
             <div>
-              <label class="lbl" for="mb-size">Size (bigger boxes get a longer maze; walls and gaps stay the same)</label>
-              <div class="row"><input class="grow" type="range" id="mb-size" min="80" max="130" step="5" value="100"><output id="mb-sizeOut" for="mb-size">100%</output></div>
+              <label class="lbl" for="mb-size">Size (100% is about 2 inches across and tall, 265% about 5 inches)</label>
+              <div class="row"><input class="grow" type="range" id="mb-size" min="80" max="300" step="5" value="265"><output id="mb-sizeOut" for="mb-size">265%</output></div>
+              <div class="hint">The closed size of each box is in the list under the preview. Up to 265% the body and lid fit side by side on a 256&nbsp;mm bed.</div>
+            </div>
+            <div>
+              <label class="lbl" for="mb-price">Filament price ($ per kg)</label>
+              <input type="number" id="mb-price" min="1" max="200" step="1" value="20" inputmode="decimal">
+              <div class="hint">Used for the estimated cost of each set (body and lid) in the list under the preview.</div>
             </div>
             <div>
               <label class="lbl" for="mb-bed">Print bed</label>
@@ -615,7 +623,7 @@ Suneet</textarea>
 
     <section class="print">
       <h2>Print it and close it</h2>
-      <p class="intro">The body prints upright on its foot and the lid prints upside down beside it, as shown in the preview. Every overhang (groove ceilings, the nubs, the underside of the letters) is a 45° slope, so there are <b>no supports</b>. At 100% a closed box is about 49&nbsp;mm across and 47&nbsp;mm tall, with a 36&nbsp;mm wide space inside for a note, cash or a small gift.</p>
+      <p class="intro">The body prints upright on its foot and the lid prints upside down beside it, as shown in the preview. Every overhang (groove ceilings, the nubs, the underside of the letters) is a 45° slope, so there are <b>no supports</b>. At 265% a closed box is about 120&nbsp;mm across and 127&nbsp;mm tall (4.7 × 5 inches), with a space about 104&nbsp;mm wide and 120&nbsp;mm deep inside. At 100% it is a 49&nbsp;mm pocket-size box with a 36&nbsp;mm wide space for a note, cash or a small gift. Bigger boxes get bigger grooves and nubs, not a longer maze.</p>
       <div class="cards">
         <div class="panel">
           <div class="hd"><b>Slicer settings</b><span>0.4 mm nozzle</span></div>
@@ -646,7 +654,7 @@ Suneet</textarea>
           <div class="hd"><b>If the fit is off</b><span>tuning</span></div>
           <div class="bd">
             <ol class="steps">
-              <li>The lid has 0.35&nbsp;mm of room all round and the nubs have 0.35&nbsp;mm each side in the grooves, sized for a well-tuned 0.4&nbsp;mm nozzle.</li>
+              <li>At every size the lid has 0.35&nbsp;mm of room all round and the nubs have 0.35&nbsp;mm each side in the grooves, sized for a well-tuned 0.4&nbsp;mm nozzle.</li>
               <li>Too tight to turn: lightly scrape the two nubs with a knife, or print the lid at 100.5% in X and Y.</li>
               <li>Too loose: print the lid at 99.5% in X and Y. Don't scale the two pieces by different amounts in Z.</li>
             </ol>
@@ -1443,12 +1451,18 @@ function makeMaze(nC, nR, rand) {
 
 // All dimensions, the maze and the two surface functions (groove depth, nub height) for a name.
 function mazeBoxModel(letters, scale) {
-  const M = MB, k = scale;
+  const k = scale;
+  // Above 100% the maze cells, nubs and writing grow with the box instead of multiplying, so a
+  // big box keeps a maze of about the same difficulty. f = feature scale, fd = depth scale.
+  const f = Math.min(3, Math.max(1, k)), fd = Math.min(f, 1.5);
+  const M = { ...MB, f, W: MB.W * f, D: MB.D * fd, textT: MB.textT * fd, lidWall: MB.lidWall * Math.min(f, 1.25) };
+  Object.assign(M, { nubP: M.D - 0.1, nubW: M.W - 0.7, nubH: M.W - 0.4 });
   const Rb = 21 * k, Ric = Rb - M.D - M.back, Rli = Rb + M.c, Rlo = Rli + M.lidWall, Rf = Rlo + M.textT;
-  const P = M.W + M.D + M.land;
-  const nR = Math.max(4, Math.floor((47 * k - 10.2) / P) + 1);
-  const nC = Math.max(6, Math.floor(Math.PI * Rb / 6.4));
   const F = M.flange, z0 = F + M.nubA - M.rest;
+  // rows: as many as fit the target height, then stretched to fill it exactly
+  const nR = Math.max(4, Math.floor((47 * k - z0) / (M.W + M.D + MB.land * f)));
+  const P = (47 * k - z0) / nR;
+  const nC = Math.max(6, Math.floor(Math.PI * Rb / (6.4 * f)));
   const zRow = r => z0 + r * P;
   const zTop = zRow(nR - 1) + P;
   const HL = zTop - F + 0.6 + M.lidTop;
@@ -1486,7 +1500,7 @@ function mazeBoxModel(letters, scale) {
     if (!nubTh.some(t => Math.abs(angDiff(th, t)) <= nubWTh / 2 + 1e-9)) return 0;
     return z >= nubTop - M.nubH - 1e-9 ? M.nubP : Math.max(0, M.nubP - (nubTop - M.nubH - z));
   };
-  return { k, Rb, Ric, Rli, Rlo, Rf, P, nR, nC, F, zRow, zTop, HL, dTh, wTh, maze, depth, nub, nubTh, nubWTh, nubTop, goalTh };
+  return { M, k, Rb, Ric, Rli, Rlo, Rf, P, nR, nC, F, zRow, zTop, HL, dTh, wTh, maze, depth, nub, nubTh, nubWTh, nubTop, goalTh };
 }
 
 // Sorted angles in [0, 2π) containing every break, with no gap wider than maxStep.
@@ -1534,7 +1548,7 @@ function meshVolume(p) {
 // The writing on the lid, drawn flat (u = distance around the lid, v = height above the rim,
 // both as you read it on the closed box) and sampled as a 0..1 height map.
 function lidRelief(letters, m) {
-  const k = m.k, cap10 = capAt10(), circ = TAU * m.Rlo, items = [];
+  const k = m.k, f = m.M.f, cap10 = capAt10(), circ = TAU * m.Rlo, items = [];
   const lay = (text, cap, maxW, maxH, vc) => {
     const ex = font.generateShapes(text, 10).map(s => s.extractPoints(10));
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
@@ -1546,8 +1560,8 @@ function lidRelief(letters, m) {
   const name = lay(letters.join(''), 13 * k, 0.6 * circ, 15 * k, m.HL * 0.6);
   const line = lay('CHRISTMAS 2026', 4.6 * k, 0.5 * circ, 6 * k, name.v0 - 3 * k - 2.3 * k);
   const starR = 2.4 * k, starU = line.w / 2 + 2.2 * k + starR;
-  const uHalf = Math.max(name.w / 2, starU + starR) + 1.5, vMin = line.v0 - 1.2, vMax = name.v1 + 1.2;
-  const ppm = 10, cw = Math.ceil(2 * uHalf * ppm), chh = Math.ceil((vMax - vMin) * ppm);
+  const uHalf = Math.max(name.w / 2, starU + starR) + 1.5 * f, vMin = line.v0 - 1.2 * f, vMax = name.v1 + 1.2 * f;
+  const ppm = 10 / f, cw = Math.ceil(2 * uHalf * ppm), chh = Math.ceil((vMax - vMin) * ppm);
   const cv = document.createElement('canvas'); cv.width = cw; cv.height = chh;
   const ctx = cv.getContext('2d', { willReadFrequently: true });
   ctx.fillStyle = '#fff';
@@ -1580,7 +1594,7 @@ function lidRelief(letters, m) {
 }
 
 function buildMazeBox(letters, scale) {
-  const M = MB, m = mazeBoxModel(letters, scale);
+  const m = mazeBoxModel(letters, scale), M = m.M;
   const { Rb, Ric, Rli, Rlo, Rf, F, zTop, HL, nR, nC, dTh, wTh } = m;
 
   // --- body: flange, maze wall, cup ---
@@ -1597,10 +1611,10 @@ function buildMazeBox(letters, scale) {
   const relief = lidRelief(letters, m), textTh = 1.5 * Math.PI;   // the writing faces the front (-y)
   const lBreaks = [];
   for (const t of m.nubTh) lBreaks.push(t - m.nubWTh / 2 - eTh, t - m.nubWTh / 2, t + m.nubWTh / 2, t + m.nubWTh / 2 + eTh);
-  const cols = Math.ceil(2 * relief.uHalf / 0.3);
+  const cols = Math.ceil(2 * relief.uHalf / (0.3 * M.f));
   for (let i = 0; i <= cols; i++) lBreaks.push(textTh + (-relief.uHalf + 2 * relief.uHalf * i / cols) / Rlo);
   const lTh = fillAngles(lBreaks, Math.PI / 72);
-  const zA = HL - relief.vMax - M.textT - 0.3, zB = HL - relief.vMin + 0.3, rows = Math.ceil((zB - zA) / 0.25);
+  const zA = HL - relief.vMax - M.textT - 0.3 * M.f, zB = HL - relief.vMin + 0.3 * M.f, rows = Math.ceil((zB - zA) / (0.25 * M.f));
   const band = Array.from({ length: rows + 1 }, (_, j) => {
     const z = zA + (zB - zA) * j / rows;
     return { z, r: Float64Array.from(lTh, t => { const u = -Rlo * angDiff(t, textTh); return Math.abs(u) < relief.uHalf ? M.textT * relief.sample(u, HL - z) : 0; }) };
@@ -1640,7 +1654,7 @@ function mazeMoves(m) {
 // Design check: walk the nubs along the solution and measure the gap between lid and body, and
 // make sure a closed lid cannot be lifted straight off.
 function checkMazeBox(m) {
-  const M = MB;
+  const M = m.M;
   const gapAt = (phi, lift) => {
     let min = Infinity;
     for (let n = 0; n < 2; n++) {
@@ -2044,7 +2058,7 @@ function createMaker(cfg) {
       : '<div class="hint">Nothing to print yet.</div>';
 
     const placed = new Set(plates.flatMap(p => p.items.map(x => x.it)));
-    $('logCount').textContent = cfg.countLabel(items.length);
+    $('logCount').textContent = cfg.countLabel(items.length, items);
     $('log').innerHTML = items.length ? items.map((it, i) => {
       const big = !placed.has(it);
       const plateNo = plates.findIndex(p => p.items.some(x => x.it === it)) + 1;
@@ -2212,18 +2226,20 @@ window.haircutGifts = createMaker({
   plateFile: (i, n) => `haircut-scissors-plate-${i + 1}-of-${n}`,
 });
 window.haircutGifts.checkScissors = checkScissors;
+const mazeBoxCost = grams => grams / 1000 * Math.max(0, +document.getElementById('mb-price').value || 0);
 window.mazeBoxes = createMaker({
   prefix: 'mb-', build: buildMazeBox, theme: LIGHT, title: 'maze boxes',
   noun: 'box', nouns: 'boxes', basePart: 'body', raisedPart: 'lid',
   stlHint: 'One STL with body and lid, for any slicer',
   assemble: { close: 'Put the lid on', open: 'Take the lid off' },
-  countLabel: n => `${n} name${n === 1 ? '' : 's'}`,
-  itemLabel: (it, esc) => `<span class="br">${esc(it.name)}</span><span class="letters" title="How to open it: ${esc(it.geo.moves.text)}">${it.geo.model.nC} × ${it.geo.model.nR} maze · ${it.geo.moves.steps} moves · about ${Math.round(it.geo.grams)} g</span>`,
+  countLabel: (n, items) => `${n} set${n === 1 ? '' : 's'}${n ? ` · about ${Math.round(items.reduce((s, it) => s + it.geo.grams, 0))} g · $${items.reduce((s, it) => s + mazeBoxCost(it.geo.grams), 0).toFixed(2)} of filament` : ''}`,
+  itemLabel: (it, esc) => `<span class="br">${esc(it.name)}</span><span class="letters" title="${it.geo.moves.steps} moves to open: ${esc(it.geo.moves.text)}">${it.geo.model.nC} × ${it.geo.model.nR} maze · ${(it.geo.closedSize[0] / 25.4).toFixed(1)} × ${(it.geo.closedSize[1] / 25.4).toFixed(1)} in closed · ${Math.round(it.geo.grams)} g · $${mazeBoxCost(it.geo.grams).toFixed(2)}</span>`,
   objName: slug => `maze box ${slug}`,
   itemFile: slug => `maze-box-${slug}`,
   plateFile: (i, n) => `maze-boxes-plate-${i + 1}-of-${n}`,
 });
 window.mazeBoxes.checkMazeBox = checkMazeBox;
+document.getElementById('mb-price').addEventListener('input', () => window.mazeBoxes.rebuild());
 </script>
 
 <!-- Helvetiker Bold, subset to printable ASCII. © 2004 MAGENTA Ltd.; license text is inside the JSON (original_font_information.license_description). -->

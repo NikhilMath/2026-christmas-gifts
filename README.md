@@ -148,10 +148,14 @@ lift your way through by feel. The name is written on the lid above "CHRISTMAS 2
   gets the same maze. It repeats every half turn (one copy per nub). The closed position is a
   dead-end pocket in the bottom row that is entered sideways, so a closed lid cannot be pulled
   straight off. The way in is the top-row cell furthest from it.
-- **Size.** At 100% a closed box is 49 mm across and 47 mm tall with a 36 mm wide space inside, a
-  10 × 7 maze and about 40 g of PLA if printed solid. The size slider (80–130%) changes the box
-  and the number of maze cells; groove width (3 mm), groove depth (1.6 mm), walls and the 0.35 mm
-  clearances stay the same.
+- **Size.** The size slider goes from 80% to 300% and starts at 265%, where a closed box is
+  120 mm across and 127 mm tall (4.7 × 5 inches) with a space about 104 mm wide and 120 mm deep
+  inside, and uses about 340 g of PLA. At 100% it is a 49 mm pocket-size box (36 mm wide inside,
+  about 40 g). Above 100% the grooves, nubs and writing grow with the box, so the maze stays
+  around 10 × 7 cells instead of getting longer. The 0.35 mm clearances are the same at every
+  size. Up to 265% a body and lid fit side by side on a 256 mm bed.
+- **Cost.** Set your filament price per kg and the list shows the weight and filament cost of
+  each set (body and lid) and the total. The weight is the solid volume, so it is an upper bound.
 - **Solution.** Hover the maze details next to a name in the list: `↺` `↻` turn the lid
   counter-clockwise / clockwise seen from above, `↑` `↓` lift or push it, each with a step count.
 
