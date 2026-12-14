@@ -148,9 +148,9 @@ lift your way through by feel. The name is written on the lid above "CHRISTMAS 2
   gets the same maze. It repeats every half turn (one copy per nub). The closed position is a
   dead-end pocket in the bottom row that is entered sideways, so a closed lid cannot be pulled
   straight off. The way in is the top-row cell furthest from it.
-- **Size.** The size slider goes from 80% to 300% and starts at 265%, where a closed box is
-  120 mm across and 127 mm tall (4.7 × 5 inches) with a space about 104 mm wide and 120 mm deep
-  inside, and uses about 340 g of PLA. At 100% it is a 49 mm pocket-size box (36 mm wide inside,
+- **Size.** The size slider goes from 80% to 300% and starts at 185%, where a closed box is
+  86 mm across and 89 mm tall (3.4 × 3.5 inches) with a space about 70 mm wide and 85 mm deep
+  inside, and uses about 165 g of PLA. At 265% it is 4.7 × 5 inches and about 340 g. At 100% it is a 49 mm pocket-size box (36 mm wide inside,
   about 40 g). Above 100% the grooves, nubs and writing grow with the box, so the maze stays
   around 10 × 7 cells instead of getting longer. The 0.35 mm clearances are the same at every
   size. Up to 265% a body and lid fit side by side on a 256 mm bed.
