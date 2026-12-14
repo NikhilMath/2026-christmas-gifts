@@ -7,9 +7,12 @@ The things I'm making for people this Christmas, one tab each on the site
 |---|---|
 | [ornaments](https://nikhilmath.github.io/2026-christmas-gifts/#ornaments) | **git merge ornaments**: personalized 3D-printable git-graph ornaments (below) |
 | [haircuts](https://nikhilmath.github.io/2026-christmas-gifts/#haircuts) | working 3D-printed scissors for the people who cut my hair, with their name and Christmas 2026 |
+| [maze boxes](https://nikhilmath.github.io/2026-christmas-gifts/#maze-boxes) | puzzle gift boxes: the lid only comes off by feeling your way through a maze made from the person's name |
 
-To add another gift type, add a tab link in the `nav.tabs` bar of `index.html` and a matching
-`<main data-panel="…" hidden>` section.
+The site opens on an **All gifts** page with one card per gift.
+
+To add another gift type, add a tab link in the `nav.tabs` bar of `index.html`, a matching
+`<main data-panel="…" hidden>` section, and a card in the `gift-cards` block of the All gifts page.
 
 ## git merge ornaments
 
@@ -130,6 +133,33 @@ The look came from three competing designs (classic shears, festive, modern), sc
 three judges on looks, legibility and print quality, and mechanism strength. The modern
 design won, with centered writing, larger text, stars and a smaller thumb ring added from
 the others.
+
+## Maze boxes
+
+A round gift box that is also a puzzle. A maze is cut into the outside of the body and hidden
+by the lid. Two nubs inside the lid ride in the maze, so the lid only comes off if you twist and
+lift your way through by feel. The name is written on the lid above "CHRISTMAS 2026". Press
+**Put the lid on** in the preview to see the closed box.
+
+- **Two pieces, nothing else.** The body prints upright on its foot, the lid upside down next to it.
+  Every overhang (groove ceilings, nubs, the underside of the letters) is a 45° slope, so there are
+  no supports. In the `.3mf` the body is filament 1 and the lid filament 2.
+- **A maze per name.** The maze is a random perfect maze seeded by the letters, so a name always
+  gets the same maze. It repeats every half turn (one copy per nub). The closed position is a
+  dead-end pocket in the bottom row that is entered sideways, so a closed lid cannot be pulled
+  straight off. The way in is the top-row cell furthest from it.
+- **Size.** At 100% a closed box is 49 mm across and 47 mm tall with a 36 mm wide space inside, a
+  10 × 7 maze and about 40 g of PLA if printed solid. The size slider (80–130%) changes the box
+  and the number of maze cells; groove width (3 mm), groove depth (1.6 mm), walls and the 0.35 mm
+  clearances stay the same.
+- **Solution.** Hover the maze details next to a name in the list: `↺` `↻` turn the lid
+  counter-clockwise / clockwise seen from above, `↑` `↓` lift or push it, each with a step count.
+
+The code is between the `MAZEBOX_BEGIN` / `MAZEBOX_END` markers in `index.html`. Both pieces are
+"ring solids": stacks of rings around the z axis whose radius changes with the angle, so the
+grooves, nubs and raised writing are part of one closed surface. `checkMazeBox(model)` walks the
+nubs along the solution and reports the smallest gap between lid and body, and confirms that
+lifting or turning the closed lid the wrong way is blocked. The fit has not been test-printed yet.
 
 ## Run locally
 

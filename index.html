@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas 2026</title>
-<meta name="description" content="Christmas 2026: the things I'm making for people this year, from 3D-printed git-graph ornaments to scissors for the people who cut my hair.">
+<meta name="description" content="Christmas 2026: the things I'm 3D printing for people this year. Git-graph ornaments, working scissors for the people who cut my hair, and maze puzzle boxes, each made from a name.">
 <meta property="og:title" content="Christmas 2026">
-<meta property="og:description" content="The things I'm making for people this Christmas: git-graph ornaments, haircut scissors and more.">
+<meta property="og:description" content="The things I'm 3D printing for people this Christmas: git-graph ornaments, working haircut scissors and maze puzzle boxes.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='13' y='3' width='6' height='5' rx='1' fill='%23c9a227'/%3E%3Ccircle cx='16' cy='19' r='12' fill='%23b4232c'/%3E%3Cpath d='M6 17c6 3 14 3 20 0' stroke='%23f6e7c1' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -182,6 +182,46 @@
   .maker-light .msg.err { color: var(--red); }
   .maker-light ol.steps li::marker { color: var(--accent); font-family: var(--sans); }
 
+  /* Landing page: one card per gift. */
+  header { background: radial-gradient(circle at 12% 0%, rgba(201,162,39,0.14), transparent 42%), radial-gradient(circle at 88% 10%, rgba(30,90,58,0.10), transparent 40%); }
+  .tagline { max-width: 720px; }
+  .gift-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+  a.gift { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; color: var(--text); text-decoration: none; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+  a.gift:hover, a.gift:focus-visible { transform: translateY(-3px); box-shadow: 0 18px 40px -22px rgba(42,33,27,0.5); border-color: #d6c7b0; text-decoration: none; }
+  a.gift:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .gift .art { background: var(--panel-2); padding: 18px 18px 10px; }
+  .gift .art.art-dark { background: #0d1117; }
+  .gift .art svg { display: block; width: 100%; height: auto; max-height: 190px; }
+  .gift-bd { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 20px; flex: 1; }
+  .gift-bd h3 { margin: 0; font-size: 22px; color: var(--pine); }
+  .gift-bd p { margin: 0; color: var(--muted); font-size: 15px; }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+  .tags li { font-size: 12px; color: var(--muted); background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; }
+  .gift .go { margin-top: auto; padding-top: 6px; color: var(--accent); font-weight: 600; font-size: 15px; }
+  .gift .go span { display: inline-block; transition: transform .15s ease; }
+  .gift:hover .go span { transform: translateX(4px); }
+  .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 28px; margin-top: 28px; padding: 20px 22px; border: 1px dashed var(--border); border-radius: 16px; }
+  .how > div { display: flex; gap: 12px; align-items: flex-start; color: var(--muted); font-size: 14px; }
+  .how b { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--pine); color: #fff; font: 700 13px/26px var(--sans); text-align: center; }
+  .how strong { color: var(--text); }
+
+  /* Small-screen and motion polish. */
+  nav.tabs { background: rgba(251,246,238,0.92); backdrop-filter: blur(8px); }
+  nav.tabs .wrap { overflow-x: auto; scrollbar-width: none; }
+  nav.tabs .wrap::-webkit-scrollbar { display: none; }
+  nav.tabs a { white-space: nowrap; transition: color .12s ease, border-color .12s ease; }
+  .btn { transition: background .12s ease; }
+  @media (max-width: 640px) {
+    header { padding: 22px 16px 10px; }
+    nav.tabs { padding: 0 8px; }
+    main { padding: 16px; }
+    .tech { padding: 16px; border-radius: 14px; }
+    .viewer { height: 62vh; min-height: 340px; }
+    .log li { grid-template-columns: 22px minmax(0, 1fr) auto; }
+    .log li .size, .log li .flag { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { a.gift, .gift .go span, .btn, nav.tabs a { transition: none; } a.gift:hover { transform: none; } }
+
   footer { margin-top: 48px; border-top: 1px solid var(--border); padding: 20px 24px 40px; color: var(--muted); font-size: 12px; }
 </style>
 <script type="importmap">
@@ -198,18 +238,86 @@
 <header>
   <div class="wrap">
     <h1><span class="star" aria-hidden="true">✦</span>Christmas <span class="year">2026</span></h1>
-    <p class="tagline">The things I'm making for people this Christmas.</p>
+    <p class="tagline">The things I'm making for people this Christmas. <b>Type a name, see it in 3D, download a file that is ready to print.</b></p>
   </div>
 </header>
 
 <nav class="tabs" aria-label="Site sections">
   <div class="wrap" role="tablist">
-    <a href="#ornaments" role="tab" id="tab-ornaments" aria-controls="panel-ornaments" aria-selected="true" data-tab="ornaments"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 1h3v2.1A6 6 0 1 1 6.5 3.1Zm1.5 3.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"/></svg>Ornaments</a>
+    <a href="#gifts" role="tab" id="tab-gifts" aria-controls="panel-gifts" aria-selected="true" data-tab="gifts"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 1.2c1.2 0 2.2.8 2.8 1.9.6-1.1 1.6-1.9 2.8-1.9a2.2 2.2 0 0 1 1.9 3.3H14a1 1 0 0 1 1 1V7a1 1 0 0 1-1 1v5.5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1h1.3a2.2 2.2 0 0 1 1.9-3.3Zm2 6.8H3.5v5h3.7Zm5.3 0H8.8v5h3.7ZM7.2 6H2.5v.5h4.7Zm6.3 0H8.8v.5h4.7ZM5.2 2.7a.7.7 0 0 0 0 1.8h1.9c-.3-1-1-1.8-1.9-1.8Zm5.6 0c-.9 0-1.6.8-1.9 1.8h1.9a.7.7 0 0 0 0-1.8Z"/></svg>All gifts</a>
+    <a href="#ornaments" role="tab" id="tab-ornaments" aria-controls="panel-ornaments" aria-selected="false" data-tab="ornaments"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 1h3v2.1A6 6 0 1 1 6.5 3.1Zm1.5 3.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"/></svg>Ornaments</a>
     <a href="#haircuts" role="tab" id="tab-haircuts" aria-controls="panel-haircuts" aria-selected="false" data-tab="haircuts"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2a2.5 2.5 0 0 1 2.32 3.43L8 6.6l4.47-4.47a.75.75 0 1 1 1.06 1.06L9.06 7.66l4.47 4.47a.75.75 0 1 1-1.06 1.06L8 8.72 6.82 9.9a2.5 2.5 0 1 1-1.06-1.06L6.94 7.66 5.76 6.48A2.5 2.5 0 1 1 4.5 2Zm0 1.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm0 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg>Haircuts</a>
+    <a href="#maze-boxes" role="tab" id="tab-maze-boxes" aria-controls="panel-maze-boxes" aria-selected="false" data-tab="maze-boxes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v12H2Zm1.5 1.5v9h9v-9H9.75v3.75h-3.5V8.75H4.5v-1.5h1.75V5.75h2V3.5Zm4.25 3.75v1.5h.5v-1.5Zm2 2h1.5v1.5h-1.5Z"/></svg>Maze boxes</a>
   </div>
 </nav>
 
-<main id="panel-ornaments" role="tabpanel" aria-labelledby="tab-ornaments" data-panel="ornaments">
+<main id="panel-gifts" role="tabpanel" aria-labelledby="tab-gifts" data-panel="gifts">
+  <div class="wrap">
+    <div class="gift-cards">
+      <a class="gift" href="#ornaments">
+        <div class="art art-dark">
+          <svg viewBox="0 0 240 130" role="img" aria-label="A green ornament tag with the letters M, O, M as commits on a gold git graph">
+            <circle cx="120" cy="22" r="9" fill="none" stroke="#238636" stroke-width="5"/>
+            <rect x="30" y="28" width="180" height="84" rx="26" fill="#238636"/>
+            <g fill="none" stroke="#f2cc60" stroke-width="4" stroke-linecap="round">
+              <path d="M52 70H188"/><path d="M84 58C92 44 100 46 108 46H132C140 46 148 44 156 58"/><path d="M52 70C62 92 72 94 82 94H110C118 94 116 86 120 82"/>
+            </g>
+            <g fill="#238636" stroke="#f2cc60" stroke-width="4"><circle cx="84" cy="70" r="13"/><circle cx="120" cy="70" r="13"/><circle cx="156" cy="70" r="13"/></g>
+            <g fill="#f2cc60"><circle cx="52" cy="70" r="5"/><circle cx="120" cy="46" r="5"/><circle cx="96" cy="94" r="5"/>
+              <path d="M188 58l3.5 8 8.5.8-6.4 5.7 1.9 8.5-7.5-4.5-7.5 4.5 1.9-8.5-6.4-5.7 8.5-.8Z"/>
+              <g font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="14" text-anchor="middle"><text x="84" y="75">M</text><text x="120" y="75">O</text><text x="156" y="75">M</text></g></g>
+          </svg>
+        </div>
+        <div class="gift-bd">
+          <h3>Git merge ornaments</h3>
+          <p>A name drawn as a git commit graph: every letter is a commit on <code>main</code>, with branches forking off and merging back around it.</p>
+          <ul class="tags"><li>For the family</li><li>Two colors</li><li>Prints flat</li></ul>
+          <span class="go">Make ornaments <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="gift" href="#haircuts">
+        <div class="art">
+          <svg viewBox="0 0 240 130" role="img" aria-label="A pair of grey scissors with red finger rings, slightly open">
+            <g fill="none" stroke="#b4232c" stroke-width="8"><ellipse cx="52" cy="38" rx="20" ry="15"/><ellipse cx="52" cy="94" rx="22" ry="16"/></g>
+            <path d="M68 46 116 62 214 40 216 46 122 76 70 86 66 80 108 66 64 52Z" fill="#b9c1c9"/>
+            <path d="M70 86 116 70 214 92 216 86 122 56 68 46 64 52 108 66 66 80Z" fill="#9aa4ae"/>
+            <circle cx="114" cy="66" r="7" fill="#b4232c"/>
+          </svg>
+        </div>
+        <div class="gift-bd">
+          <h3>Haircut scissors</h3>
+          <p>A thank-you for the people who cut my hair: scissors with their name on the blade that really open and close, printed already assembled.</p>
+          <ul class="tags"><li>For my barbers</li><li>Print in place</li><li>Moving pivot</li></ul>
+          <span class="go">Make scissors <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="gift" href="#maze-boxes">
+        <div class="art">
+          <svg viewBox="0 0 240 130" role="img" aria-label="A green box with a maze cut into its side, next to its red lid with a name on it">
+            <rect x="40" y="36" width="64" height="74" fill="#1e5a3a"/><ellipse cx="72" cy="110" rx="38" ry="9" fill="#17472d"/><rect x="34" y="104" width="76" height="6" fill="#17472d"/><ellipse cx="72" cy="104" rx="38" ry="9" fill="#1e5a3a"/>
+            <rect x="40" y="36" width="64" height="66" fill="#1e5a3a"/><ellipse cx="72" cy="36" rx="32" ry="8" fill="#2f7a52"/><ellipse cx="72" cy="36" rx="25" ry="5.5" fill="#123a25"/>
+            <path d="M52 42V56H68V68H54V82H82V94H66M68 56H92V74M82 82V70" fill="none" stroke="#0d2b1b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="136" y="30" width="72" height="74" fill="#b4232c"/><ellipse cx="172" cy="104" rx="36" ry="9" fill="#b4232c"/><ellipse cx="172" cy="30" rx="36" ry="9" fill="#d0444c"/>
+            <text x="172" y="76" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="20" fill="#f6e7c1" letter-spacing="2">MAYA</text>
+          </svg>
+        </div>
+        <div class="gift-bd">
+          <h3>Maze boxes</h3>
+          <p>A gift box that is also a puzzle. The lid hides a maze made from the person's name and only comes off if you find the way through by feel.</p>
+          <ul class="tags"><li>For anyone</li><li>Two pieces</li><li>No supports</li></ul>
+          <span class="go">Make maze boxes <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </div>
+    <div class="how">
+      <div><b>1</b><span><strong>Type names.</strong> One per line; each one becomes its own piece.</span></div>
+      <div><b>2</b><span><strong>Check the 3D preview.</strong> Pieces are laid out on print plates for your bed size.</span></div>
+      <div><b>3</b><span><strong>Download and print.</strong> A Bambu Studio <code>.3mf</code> with the colors set, or a plain <code>.stl</code>.</span></div>
+    </div>
+  </div>
+</main>
+
+<main id="panel-ornaments" role="tabpanel" aria-labelledby="tab-ornaments" data-panel="ornaments" hidden>
   <div class="wrap tech">
     <div class="tab-intro">
       <h2><span class="hash">#</span> git merge ornaments</h2>
@@ -437,26 +545,138 @@ Jordan</textarea>
   </div>
 </main>
 
+<main id="panel-maze-boxes" role="tabpanel" aria-labelledby="tab-maze-boxes" data-panel="maze-boxes" hidden>
+  <div class="wrap haircuts maker-light">
+    <div class="tab-intro">
+      <h2>Maze boxes</h2>
+      <p>A round gift box that is also a puzzle. A maze is cut into the body and hidden by the lid; two small nubs inside the lid ride in it, so the lid only comes off if you <b>twist and lift your way through the maze by feel</b>. Every name gets <b>its own maze</b> and is written on the lid. Two printed pieces, nothing else needed.</p>
+    </div>
+    <div class="grid">
+      <aside class="stack">
+        <div class="panel">
+          <div class="hd"><b>Names</b><span>one box each</span></div>
+          <div class="bd stack">
+            <div>
+              <label class="lbl" for="mb-names">One name per line</label>
+              <textarea id="mb-names" spellcheck="false" autocomplete="off">Maya
+Suneet</textarea>
+              <div class="hint">Up to 12 letters each; spaces are skipped. The maze is made from the letters, so the same name always gets the same maze.</div>
+            </div>
+            <div class="row">
+              <label class="switch"><input type="checkbox" id="mb-caps" checked> Capitals</label>
+            </div>
+            <div>
+              <label class="lbl" for="mb-size">Size (bigger boxes get a longer maze; walls and gaps stay the same)</label>
+              <div class="row"><input class="grow" type="range" id="mb-size" min="80" max="130" step="5" value="100"><output id="mb-sizeOut" for="mb-size">100%</output></div>
+            </div>
+            <div>
+              <label class="lbl" for="mb-bed">Print bed</label>
+              <select id="mb-bed">
+                <option value="180">180 × 180 mm (e.g. Bambu A1 mini)</option>
+                <option value="220">220 × 220 mm (e.g. Ender-3 class)</option>
+                <option value="256" selected>256 × 256 mm (e.g. Bambu X1 / P1 / A1)</option>
+                <option value="300">300 × 300 mm</option>
+              </select>
+            </div>
+            <div>
+              <label class="lbl">Preview colors</label>
+              <div class="colors">
+                <label class="color"><input type="color" id="mb-colBase" value="#1e5a3a"> Body</label>
+                <label class="color"><input type="color" id="mb-colGraph" value="#b4232c"> Lid</label>
+              </div>
+            </div>
+            <div id="mb-msgs" class="msgs" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="hd"><b>Download</b><span id="mb-plateCount"></span></div>
+          <div class="bd">
+            <div id="mb-plates" class="plates"></div>
+            <div class="hint"><b>.3mf</b> opens in Bambu Studio with the body on filament 1 and the lid on filament 2. <b>.stl</b> is one plain mesh with both pieces for any slicer. Single boxes are in the list under the preview.</div>
+          </div>
+        </div>
+      </aside>
+
+      <div>
+        <div class="viewer" id="mb-viewer">
+          <div class="stats" id="mb-stats"></div>
+          <div class="overlay">Drag to turn · right-drag to move · scroll to zoom</div>
+          <button type="button" class="btn snip" id="mb-snip" title="Show the box closed, or as it prints">Put the lid on</button>
+          <div class="err-box" id="mb-glError">WebGL is not available, so the 3D preview is off.<br>The downloads still work.</div>
+        </div>
+
+        <div class="panel log">
+          <div class="hd"><b>Who gets one</b><span id="mb-logCount"></span></div>
+          <ul id="mb-log"></ul>
+        </div>
+      </div>
+    </div>
+
+    <section class="print">
+      <h2>Print it and close it</h2>
+      <p class="intro">The body prints upright on its foot and the lid prints upside down beside it, as shown in the preview. Every overhang (groove ceilings, the nubs, the underside of the letters) is a 45° slope, so there are <b>no supports</b>. At 100% a closed box is about 49&nbsp;mm across and 47&nbsp;mm tall, with a 36&nbsp;mm wide space inside for a note, cash or a small gift.</p>
+      <div class="cards">
+        <div class="panel">
+          <div class="hd"><b>Slicer settings</b><span>0.4 mm nozzle</span></div>
+          <div class="bd">
+            <table class="settings">
+              <tr><td>Layer height</td><td>0.2 mm</td></tr>
+              <tr><td>Supports</td><td>off</td></tr>
+              <tr><td>Walls / infill</td><td>3 walls, 15%</td></tr>
+              <tr><td>Seam</td><td>aligned or back</td></tr>
+              <tr><td>Brim</td><td>off</td></tr>
+              <tr><td>Colors</td><td>one per piece</td></tr>
+            </table>
+            <p class="hint">Without an AMS, print the <b>.stl</b> in one color, or print one name's body and lid as separate jobs in different colors.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="hd"><b>Closing and opening</b><span>after printing</span></div>
+          <div class="bd">
+            <ol class="steps">
+              <li>Put the gift in the body. Hold the lid over it and turn until the two nubs drop into the two notches in the top rim.</li>
+              <li>Work the lid down through the maze. It is closed when the rim sits on the foot and the lid has turned into its last pocket.</li>
+              <li>To open, do the same in reverse. A closed lid will not pull straight off: the last move in was sideways.</li>
+            </ol>
+            <p class="hint">Stuck? Hover the maze details next to a name in the list for its solution: ↺ ↻ turn the lid, ↑ ↓ lift or push it, and the number is how many steps.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="hd"><b>If the fit is off</b><span>tuning</span></div>
+          <div class="bd">
+            <ol class="steps">
+              <li>The lid has 0.35&nbsp;mm of room all round and the nubs have 0.35&nbsp;mm each side in the grooves, sized for a well-tuned 0.4&nbsp;mm nozzle.</li>
+              <li>Too tight to turn: lightly scrape the two nubs with a knife, or print the lid at 100.5% in X and Y.</li>
+              <li>Too loose: print the lid at 99.5% in X and Y. Don't scale the two pieces by different amounts in Z.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
 <footer>
   <div class="wrap">
-    Christmas 2026. The ornament and scissors makers run in your browser and upload nothing; 3D preview by <a href="https://threejs.org">three.js</a>.
+    Christmas 2026. The ornament, scissors and maze box makers run in your browser and upload nothing; 3D preview by <a href="https://threejs.org">three.js</a>.
     Letters use an embedded subset of <i>Helvetiker Bold</i>, © 2004 MAGENTA Ltd., distributed under its own license (included in the page source).
   </div>
 </footer>
 
 <script>
-// Tabs: #ornaments (default) and #haircuts, linkable and back-button friendly.
+// Tabs: #gifts (default) plus one per gift, linkable and back-button friendly.
 (function () {
   const tabs = [...document.querySelectorAll('[data-tab]')];
   const panels = [...document.querySelectorAll('[data-panel]')];
   function show() {
-    const want = (location.hash || '#ornaments').slice(1);
-    const id = tabs.some(t => t.dataset.tab === want) ? want : 'ornaments';
+    const want = (location.hash || '#gifts').slice(1);
+    const id = tabs.some(t => t.dataset.tab === want) ? want : 'gifts';
     tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
     panels.forEach(p => { p.hidden = p.dataset.panel !== id; });
-    document.title = `${id[0].toUpperCase()}${id.slice(1)} · Christmas 2026`;
+    document.title = id === 'gifts' ? 'Christmas 2026' : `${tabs.find(t => t.dataset.tab === id).textContent.trim()} · Christmas 2026`;
   }
-  window.addEventListener('hashchange', show);
+  window.addEventListener('hashchange', () => { show(); window.scrollTo(0, 0); });
   show();
 })();
 </script>
@@ -1156,6 +1376,298 @@ function scissorsDesign(letters) {
 }
 // SCISSORS_END
 
+// MAZEBOX_BEGIN
+// ---------------------------------------------------------------------------
+// Maze-lid puzzle box: a round box whose lid only comes off by steering two hidden
+// nubs (inside the lid) through a maze cut into the outside of the body. The maze is
+// generated from the name, repeats every half turn (one copy per nub) and ends in a
+// dead-end pocket in the bottom row, so the closed lid cannot simply be pulled off.
+// Two pieces, printed side by side without supports:
+//   body  upright, on its flange. Every groove ceiling is a 45° chamfer.
+//   lid   upside down, closed end on the bed. The nubs and the raised writing get a
+//         45° ramp on their print-underside.
+// Both are "ring solids": a stack of rings around the z axis whose radius varies with
+// the angle, so grooves, nubs and writing are all part of one closed surface.
+// ---------------------------------------------------------------------------
+const MB = {
+  W: 3.0,            // groove width (mm)
+  D: 1.6,            // groove depth
+  land: 1.2,         // wall left between a groove's chamfer and the next groove up
+  back: 1.2,         // wall left behind a groove
+  c: 0.35,           // radial clearance between body and lid
+  lidWall: 2.4, lidTop: 1.6, flange: 3.0, floor: 1.6, chamfer: 0.6,
+  textT: 0.6,        // raised writing
+  nubP: 1.5, nubW: 2.3, nubH: 2.6, nubA: 1.6,   // nub: reach, width, height, distance from the lid rim
+  rest: 0.2,         // closed: the rim sits on the flange, the nubs hover this far above the groove floor
+  eps: 0.02,         // width of a "vertical" step in the surface grid
+  density: 1.24,     // PLA, g/cm³
+};
+const TAU = Math.PI * 2;
+const angNorm = a => ((a % TAU) + TAU) % TAU;
+const angDiff = (a, b) => { const d = angNorm(a - b); return d > Math.PI ? d - TAU : d; };
+
+function rngFrom(str) {
+  let h = 2166136261;
+  for (const ch of str) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); }
+  let a = h >>> 0;
+  return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+
+// A perfect maze on nC × nR cells that wraps around horizontally. The goal (lid closed) is a
+// dead end in the bottom row, entered sideways; the entry is the top-row cell furthest from it.
+function makeMaze(nC, nR, rand) {
+  const id = (c, r) => r * nC + ((c % nC) + nC) % nC;
+  const key = (a, b) => (a < b ? `${a}|${b}` : `${b}|${a}`);
+  const open = new Set();
+  const goalC = Math.floor(rand() * nC), goal = id(goalC, 0);
+  const seen = new Uint8Array(nC * nR); seen[goal] = 1;
+  const start = id(goalC + (rand() < 0.5 ? 1 : -1), 0); seen[start] = 1; open.add(key(goal, start));
+  const nbrs = k => { const c = k % nC, r = (k - c) / nC, o = [id(c + 1, r), id(c - 1, r)]; if (r > 0) o.push(id(c, r - 1)); if (r < nR - 1) o.push(id(c, r + 1)); return o; };
+  const stack = [start];
+  while (stack.length) {
+    const k = stack[stack.length - 1], opts = nbrs(k).filter(n => !seen[n]);
+    if (!opts.length) { stack.pop(); continue; }
+    const n = opts[Math.floor(rand() * opts.length)];
+    seen[n] = 1; open.add(key(k, n)); stack.push(n);
+  }
+  const isOpen = (a, b) => open.has(key(a, b));
+  const dist = new Int32Array(nC * nR).fill(-1), prev = new Int32Array(nC * nR).fill(-1);
+  dist[goal] = 0;
+  for (let q = [goal], i = 0; i < q.length; i++) for (const n of nbrs(q[i])) if (dist[n] < 0 && isOpen(q[i], n)) { dist[n] = dist[q[i]] + 1; prev[n] = q[i]; q.push(n); }
+  let entry = id(0, nR - 1);
+  for (let c = 0; c < nC; c++) if (dist[id(c, nR - 1)] > dist[entry]) entry = id(c, nR - 1);
+  const path = [];
+  for (let k = entry; k >= 0; k = prev[k]) path.unshift(k);
+  return { nC, nR, id, isOpen, goalC, entryC: entry % nC, path: path.map(k => [k % nC, (k - k % nC) / nC]) };
+}
+
+// All dimensions, the maze and the two surface functions (groove depth, nub height) for a name.
+function mazeBoxModel(letters, scale) {
+  const M = MB, k = scale;
+  const Rb = 21 * k, Ric = Rb - M.D - M.back, Rli = Rb + M.c, Rlo = Rli + M.lidWall, Rf = Rlo + M.textT;
+  const P = M.W + M.D + M.land;
+  const nR = Math.max(4, Math.floor((47 * k - 10.2) / P) + 1);
+  const nC = Math.max(6, Math.floor(Math.PI * Rb / 6.4));
+  const F = M.flange, z0 = F + M.nubA - M.rest;
+  const zRow = r => z0 + r * P;
+  const zTop = zRow(nR - 1) + P;
+  const HL = zTop - F + 0.6 + M.lidTop;
+  const dTh = Math.PI / nC, wTh = M.W / Rb;
+  const maze = makeMaze(nC, nR, rngFrom(`maze:${letters.join('')}`));
+
+  // grooves as rectangles in (angle, z): [th0, th1, zLow, zHigh]; the 45° ceiling sits above zHigh
+  const rects = [];
+  for (let r = 0; r < nR; r++) for (let c = 0; c < nC; c++) {
+    const a = maze.id(c, r);
+    rects.push([c * dTh, c * dTh + wTh, zRow(r), zRow(r) + M.W]);
+    if (maze.isOpen(a, maze.id(c + 1, r))) rects.push([c * dTh, (c + 1) * dTh + wTh, zRow(r), zRow(r) + M.W]);
+    if (r < nR - 1 && maze.isOpen(a, maze.id(c, r + 1))) rects.push([c * dTh, c * dTh + wTh, zRow(r), zRow(r + 1) + M.W]);
+  }
+  rects.push([maze.entryC * dTh, maze.entryC * dTh + wTh, zRow(nR - 1), Infinity]);
+  const depth = (th, z) => {
+    const t0 = ((th % Math.PI) + Math.PI) % Math.PI;
+    let d = 0;
+    for (const [a, b, zl, zh] of rects) {
+      if (z < zl - 1e-9 || z >= zh + M.D) continue;
+      if (!((t0 >= a - 1e-9 && t0 <= b + 1e-9) || (t0 + Math.PI >= a - 1e-9 && t0 + Math.PI <= b + 1e-9))) continue;
+      const v = z <= zh + 1e-9 ? M.D : M.D - (z - zh);
+      if (v > d) d = v;
+    }
+    return d;
+  };
+
+  // Nubs, in the lid's print coordinates (upside down: the closed end is z = 0, the rim z = HL).
+  // Flipping the lid onto the body maps the angle th → π - th.
+  const goalTh = maze.goalC * dTh + wTh / 2;
+  const nubTh = [Math.PI - goalTh, TAU - goalTh].map(angNorm), nubWTh = M.nubW / Rb;
+  const nubTop = HL - M.nubA;
+  const nub = (th, z) => {
+    if (z > nubTop + 1e-9) return 0;
+    if (!nubTh.some(t => Math.abs(angDiff(th, t)) <= nubWTh / 2 + 1e-9)) return 0;
+    return z >= nubTop - M.nubH - 1e-9 ? M.nubP : Math.max(0, M.nubP - (nubTop - M.nubH - z));
+  };
+  return { k, Rb, Ric, Rli, Rlo, Rf, P, nR, nC, F, zRow, zTop, HL, dTh, wTh, maze, depth, nub, nubTh, nubWTh, nubTop, goalTh };
+}
+
+// Sorted angles in [0, 2π) containing every break, with no gap wider than maxStep.
+function fillAngles(breaks, maxStep) {
+  const s = [...new Set(breaks.map(a => Math.round(angNorm(a) * 1e7) / 1e7))].filter(a => a < TAU - 1e-7).sort((a, b) => a - b);
+  const out = [];
+  s.forEach((a, i) => {
+    const gap = (i + 1 < s.length ? s[i + 1] : s[0] + TAU) - a, n = Math.ceil(gap / maxStep - 1e-9);
+    for (let q = 0; q < n; q++) out.push(a + gap * q / n);
+  });
+  return out;
+}
+
+// Closed solid from rings around the z axis. rings: [{ z, r }] in order along the surface, where r is a
+// number or one radius per angle; the first and last ring are closed with a fan to the axis at z0 / z1.
+function ringSolid(thetas, rings, z0, z1) {
+  const N = thetas.length, cs = thetas.map(Math.cos), sn = thetas.map(Math.sin);
+  const R = rings.map(g => (typeof g.r === 'number' ? new Float64Array(N).fill(g.r) : g.r));
+  const out = [];
+  const pt = (j, i) => [R[j][i] * cs[i], R[j][i] * sn[i], rings[j].z];
+  const same = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) < 1e-7;
+  const tri = (a, b, c) => { if (!same(a, b) && !same(b, c) && !same(a, c)) out.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]); };
+  const last = rings.length - 1;
+  for (let i = 0; i < N; i++) {
+    const i2 = (i + 1) % N;
+    tri([0, 0, z0], pt(0, i2), pt(0, i));
+    for (let j = 0; j < last; j++) { const a = pt(j, i), b = pt(j, i2), c = pt(j + 1, i2), d = pt(j + 1, i); tri(a, b, c); tri(a, c, d); }
+    tri([0, 0, z1], pt(last, i), pt(last, i2));
+  }
+  const pos = new Float32Array(out);
+  if (meshVolume(pos) < 0) for (let i = 0; i < pos.length; i += 9) for (let q = 0; q < 3; q++) { const t = pos[i + 3 + q]; pos[i + 3 + q] = pos[i + 6 + q]; pos[i + 6 + q] = t; }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  return g;
+}
+function meshVolume(p) {
+  let v = 0;
+  for (let i = 0; i < p.length; i += 9) {
+    v += p[i] * (p[i + 4] * p[i + 8] - p[i + 5] * p[i + 7]) - p[i + 1] * (p[i + 3] * p[i + 8] - p[i + 5] * p[i + 6]) + p[i + 2] * (p[i + 3] * p[i + 7] - p[i + 4] * p[i + 6]);
+  }
+  return v / 6;
+}
+
+// The writing on the lid, drawn flat (u = distance around the lid, v = height above the rim,
+// both as you read it on the closed box) and sampled as a 0..1 height map.
+function lidRelief(letters, m) {
+  const k = m.k, cap10 = capAt10(), circ = TAU * m.Rlo, items = [];
+  const lay = (text, cap, maxW, maxH, vc) => {
+    const ex = font.generateShapes(text, 10).map(s => s.extractPoints(10));
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (const e of ex) for (const p of e.shape) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
+    const w = x1 - x0, h = y1 - y0, s = Math.min(cap / cap10, maxW / w, maxH / h);
+    items.push({ ex, s, ox: -(x0 + x1) / 2 * s, oy: vc - (y0 + y1) / 2 * s });
+    return { w: w * s, v0: vc - h * s / 2, v1: vc + h * s / 2, vc };
+  };
+  const name = lay(letters.join(''), 13 * k, 0.6 * circ, 15 * k, m.HL * 0.6);
+  const line = lay('CHRISTMAS 2026', 4.6 * k, 0.5 * circ, 6 * k, name.v0 - 3 * k - 2.3 * k);
+  const starR = 2.4 * k, starU = line.w / 2 + 2.2 * k + starR;
+  const uHalf = Math.max(name.w / 2, starU + starR) + 1.5, vMin = line.v0 - 1.2, vMax = name.v1 + 1.2;
+  const ppm = 10, cw = Math.ceil(2 * uHalf * ppm), chh = Math.ceil((vMax - vMin) * ppm);
+  const cv = document.createElement('canvas'); cv.width = cw; cv.height = chh;
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  ctx.fillStyle = '#fff';
+  const X = u => (u + uHalf) * ppm, Y = v => (vMax - v) * ppm;
+  const ring = pts => { pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); };
+  for (const it of items) for (const e of it.ex) {
+    const tf = p => [X(it.ox + p.x * it.s), Y(it.oy + p.y * it.s)];
+    ctx.beginPath(); ring(e.shape.map(tf)); e.holes.forEach(h => ring(h.map(tf))); ctx.fill('evenodd');
+  }
+  for (const sgn of [-1, 1]) { ctx.beginPath(); ring(starPoints(sgn * starU, line.vc, starR, starR * 0.45).map(p => [X(p.x), Y(p.y)])); ctx.fill(); }
+  const rgba = ctx.getImageData(0, 0, cw, chh).data;
+  let img = Float32Array.from({ length: cw * chh }, (_, i) => rgba[i * 4 + 3] / 255);
+  // Soften the edges (two 0.3 mm box blurs each way) so the letters get smooth, slightly sloped sides.
+  const blur = (src, step, len, lines, lineStep) => {
+    const dst = new Float32Array(src.length);
+    for (let l = 0; l < lines; l++) for (let i = 0; i < len; i++) {
+      let s = 0;
+      for (let q = -1; q <= 1; q++) { const j = Math.min(len - 1, Math.max(0, i + q)); s += src[l * lineStep + j * step]; }
+      dst[l * lineStep + i * step] = s / 3;
+    }
+    return dst;
+  };
+  for (let pass = 0; pass < 2; pass++) { img = blur(img, 1, cw, chh, cw); img = blur(img, cw, chh, cw, 1); }
+  const px = (x, y) => (x < 0 || y < 0 || x >= cw || y >= chh ? 0 : img[y * cw + x]);
+  const sample = (u, v) => {
+    const fx = X(u) - 0.5, fy = Y(v) - 0.5, x = Math.floor(fx), y = Math.floor(fy), ax = fx - x, ay = fy - y;
+    return (px(x, y) * (1 - ax) + px(x + 1, y) * ax) * (1 - ay) + (px(x, y + 1) * (1 - ax) + px(x + 1, y + 1) * ax) * ay;
+  };
+  return { sample, uHalf, vMin, vMax };
+}
+
+function buildMazeBox(letters, scale) {
+  const M = MB, m = mazeBoxModel(letters, scale);
+  const { Rb, Ric, Rli, Rlo, Rf, F, zTop, HL, nR, nC, dTh, wTh } = m;
+
+  // --- body: flange, maze wall, cup ---
+  const eTh = M.eps / Rb, bBreaks = [];
+  for (let c = 0; c < 2 * nC; c++) bBreaks.push(c * dTh - eTh, c * dTh, c * dTh + wTh, c * dTh + wTh + eTh);
+  const bTh = fillAngles(bBreaks, Math.PI / 72);
+  const wall = z => ({ z, r: Float64Array.from(bTh, t => Rb - m.depth(t, z)) });
+  const bRings = [{ z: 0, r: Rf - M.chamfer }, { z: M.chamfer, r: Rf }, { z: F, r: Rf }, { z: F, r: Rb }];
+  for (let r = 0; r < nR; r++) { const z = m.zRow(r); bRings.push(wall(z - M.eps), wall(z), wall(z + M.W), wall(z + M.W + M.D)); }
+  bRings.push(wall(zTop - 0.5), { z: zTop, r: Float64Array.from(bTh, t => Math.min(Rb - 0.5, Rb - m.depth(t, zTop))) }, { z: zTop, r: Ric }, { z: M.floor, r: Ric });
+  const body = ringSolid(bTh, bRings, 0, M.floor);
+
+  // --- lid (print orientation): closed end down, writing outside, nubs inside near the rim ---
+  const relief = lidRelief(letters, m), textTh = 1.5 * Math.PI;   // the writing faces the front (-y)
+  const lBreaks = [];
+  for (const t of m.nubTh) lBreaks.push(t - m.nubWTh / 2 - eTh, t - m.nubWTh / 2, t + m.nubWTh / 2, t + m.nubWTh / 2 + eTh);
+  const cols = Math.ceil(2 * relief.uHalf / 0.3);
+  for (let i = 0; i <= cols; i++) lBreaks.push(textTh + (-relief.uHalf + 2 * relief.uHalf * i / cols) / Rlo);
+  const lTh = fillAngles(lBreaks, Math.PI / 72);
+  const zA = HL - relief.vMax - M.textT - 0.3, zB = HL - relief.vMin + 0.3, rows = Math.ceil((zB - zA) / 0.25);
+  const band = Array.from({ length: rows + 1 }, (_, j) => {
+    const z = zA + (zB - zA) * j / rows;
+    return { z, r: Float64Array.from(lTh, t => { const u = -Rlo * angDiff(t, textTh); return Math.abs(u) < relief.uHalf ? M.textT * relief.sample(u, HL - z) : 0; }) };
+  });
+  // 45° ramp under everything raised (below in print = above the letters on the closed box)
+  for (let j = rows - 1; j >= 0; j--) { const a = band[j].r, b = band[j + 1].r, dz = band[j + 1].z - band[j].z; for (let i = 0; i < a.length; i++) a[i] = Math.max(a[i], b[i] - dz); }
+  for (const g of band) for (let i = 0; i < g.r.length; i++) g.r[i] += Rlo;
+  const inner = z => ({ z, r: Float64Array.from(lTh, t => Rli - m.nub(t, z)) });
+  const lRings = [{ z: 0, r: Rlo - M.chamfer }, { z: M.chamfer, r: Rlo }, ...band, { z: HL, r: Rlo }, { z: HL, r: Rli + 0.4 }, { z: HL - 0.4, r: Rli },
+    inner(m.nubTop + M.eps), inner(m.nubTop), inner(m.nubTop - M.nubH), inner(m.nubTop - M.nubH - M.nubP), { z: M.lidTop, r: Rli }];
+  const lid = ringSolid(lTh, lRings, 0, M.lidTop);
+
+  const grams = (meshVolume(body.attributes.position.array) + meshVolume(lid.attributes.position.array)) / 1000 * M.density;
+  const gap = 4, cy = Rf, bx = Rf, lx = 3 * Rf + gap;
+  body.translate(bx, cy, 0); lid.translate(lx, cy, 0);
+  body.computeBoundingBox(); lid.computeBoundingBox();
+  return {
+    baseGeo: body, rawGeo: lid, noLift: true,
+    w: 4 * Rf + gap, h: 2 * Rf, tris: (body.attributes.position.count + lid.attributes.position.count) / 3,
+    lid: { cx: lx, cy, h: HL, bx, by: cy, zClosed: F },
+    model: m, grams, moves: mazeMoves(m), closedSize: [2 * Rf, F + HL],
+  };
+}
+
+// How to open it, from closed: ↺ / ↻ turn the lid counter-clockwise / clockwise (seen from above), ↑ / ↓ lift / push.
+function mazeMoves(m) {
+  const runs = [];
+  m.maze.path.forEach(([c, r], i, p) => {
+    if (!i) return;
+    const [pc, pr] = p[i - 1], dc = ((c - pc + m.nC + 1) % m.nC) - 1;
+    const sym = r > pr ? '↑' : r < pr ? '↓' : dc > 0 ? '↺' : '↻';
+    if (runs.length && runs[runs.length - 1][0] === sym) runs[runs.length - 1][1]++; else runs.push([sym, 1]);
+  });
+  return { steps: m.maze.path.length - 1, text: runs.map(([s, n]) => `${s}${n}`).join(' ') + ' ↑ off' };
+}
+
+// Design check: walk the nubs along the solution and measure the gap between lid and body, and
+// make sure a closed lid cannot be lifted straight off.
+function checkMazeBox(m) {
+  const M = MB;
+  const gapAt = (phi, lift) => {
+    let min = Infinity;
+    for (let n = 0; n < 2; n++) {
+      const center = m.goalTh + n * Math.PI + phi;
+      for (let du = -M.nubW / 2 - 0.5; du <= M.nubW / 2 + 0.5; du += 0.1) {
+        for (let zl = M.nubA - 0.3; zl <= M.nubA + M.nubH + M.nubP + 0.3; zl += 0.05) {
+          const th = center + du / m.Rb, z = m.F + lift + zl;
+          if (z > m.zTop) continue;
+          const g = (m.Rli - m.nub(Math.PI - (th - phi), m.HL - zl)) - (m.Rb - m.depth(th, z));
+          if (g < min) min = g;
+        }
+      }
+    }
+    return min;
+  };
+  let col = m.maze.goalC, minPathGap = Infinity, prev = null;
+  for (const [c, r] of m.maze.path) {
+    if (prev) col += ((c - prev[0] + m.nC + 1) % m.nC) - 1;
+    const pose = [(col - m.maze.goalC) * m.dTh, r * m.P];
+    minPathGap = Math.min(minPathGap, gapAt(...pose));
+    if (prev) minPathGap = Math.min(minPathGap, gapAt((pose[0] + prev[2][0]) / 2, (pose[1] + prev[2][1]) / 2));
+    prev = [c, r, pose];
+  }
+  return { minPathGap, closedLiftGap: gapAt(0, m.P / 2), closedTurnAwayGap: gapAt((m.maze.path[1][0] === (m.maze.goalC + 1) % m.nC ? -1 : 1) * m.dTh / 2, 0) };
+}
+// MAZEBOX_END
+
 // ---------------------------------------------------------------------------
 // Names → letters
 // ---------------------------------------------------------------------------
@@ -1333,7 +1845,7 @@ async function write3MF(placements, title, naming = { obj: it => `git merge ${it
   placements.forEach(({ it, x, y }, i) => {
     const baseId = nextId++, graphId = nextId++, objId = nextId++;
     res.push(meshXML(baseId, weld(it.geo.baseGeo)));
-    res.push(meshXML(graphId, weld(it.geo.rawGeo, G.baseZ1)));
+    res.push(meshXML(graphId, weld(it.geo.rawGeo, it.geo.noLift ? null : G.baseZ1)));
     res.push(`  <object id="${objId}" type="model">\n   <components>\n    <component objectid="${baseId}" transform="${IDENTITY}"/>\n    <component objectid="${graphId}" transform="${IDENTITY}"/>\n   </components>\n  </object>\n`);
     build.push(`  <item objectid="${objId}" transform="1 0 0 0 1 0 0 0 1 ${num(x)} ${num(y)} 0" printable="1"/>\n`);
     const name = xmlEsc(naming.obj(it));
@@ -1341,7 +1853,7 @@ async function write3MF(placements, title, naming = { obj: it => `git merge ${it
     <metadata key="name" value="${name}"/>
     <metadata key="extruder" value="1"/>
     <part id="${baseId}" subtype="normal_part">
-      <metadata key="name" value="${name} · base"/>
+      <metadata key="name" value="${name} · ${xmlEsc(naming.base || 'base')}"/>
       <metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/>
       <metadata key="extruder" value="1"/>
     </part>
@@ -1490,7 +2002,7 @@ function createMaker(cfg) {
   function tick() {
     requestAnimationFrame(tick);
     if (!renderer || viewerHidden) return;
-    animateSnip(performance.now());
+    animateSnip(performance.now()); animateLid(performance.now());
     controls.update();
     renderer.render(scene, camera);
   }
@@ -1528,7 +2040,7 @@ function createMaker(cfg) {
 
     $('plateCount').textContent = plates.length ? `${plates.length} plate${plates.length > 1 ? 's' : ''}` : '';
     $('plates').innerHTML = plates.length
-      ? plates.map((p, i) => `<div class="plate-row"><button class="btn" data-plate="${i}" data-fmt="3mf" title="Bambu Studio project: base on filament 1, ${esc(cfg.raisedPart)} on filament 2">${ICON_DL} plate-${i + 1}.3mf <span class="meta">${p.items.length} ${nouns(p.items.length)} · 2 colors</span></button><button class="btn secondary" data-plate="${i}" data-fmt="stl" title="Single-color STL, use a filament change at 2.4 mm">.stl</button></div>`).join('')
+      ? plates.map((p, i) => `<div class="plate-row"><button class="btn" data-plate="${i}" data-fmt="3mf" title="Bambu Studio project: ${esc(cfg.basePart || 'base')} on filament 1, ${esc(cfg.raisedPart)} on filament 2">${ICON_DL} plate-${i + 1}.3mf <span class="meta">${p.items.length} ${nouns(p.items.length)} · 2 colors</span></button><button class="btn secondary" data-plate="${i}" data-fmt="stl" title="${esc(cfg.stlHint || 'Single-color STL, use a filament change at 2.4 mm')}">.stl</button></div>`).join('')
       : '<div class="hint">Nothing to print yet.</div>';
 
     const placed = new Set(plates.flatMap(p => p.items.map(x => x.it)));
@@ -1545,7 +2057,7 @@ function createMaker(cfg) {
     const tris = items.reduce((s, it) => s + it.geo.tris, 0);
     $('stats').innerHTML = `<b>${items.length}</b> ${nouns(items.length)} · <b>${plates.length}</b> plate${plates.length === 1 ? '' : 's'} · ${bed} mm bed · ${(tris / 1000).toFixed(0)}k tris`;
 
-    disposeGroup(world); scene.remove(world); world = new THREE.Group(); scene.add(world); hinges = [];
+    disposeGroup(world); scene.remove(world); world = new THREE.Group(); scene.add(world); hinges = []; lids = [];
     const stride = bed + PLATE_SPACING;
     plates.forEach((p, i) => {
       const g = plateMesh(bed, `PLATE ${i + 1}`); g.position.x = i * stride; world.add(g);
@@ -1558,6 +2070,7 @@ function createMaker(cfg) {
       for (const it of tooBig) { addItem(it, x, 0, true); x += it.w + GAP * 2; }
       extentW = x;
     }
+    setLid(lidT);
     const fitKey = `${plates.length}|${tooBig.length}|${bed}`;
     if (fitKey !== lastFitKey) { lastFitKey = fitKey; fitCamera(extentW, bed); }
   }
@@ -1577,7 +2090,34 @@ function createMaker(cfg) {
     }
     const b = new THREE.Mesh(it.geo.baseGeo, bad ? matBaseBad : matBase);
     const r = new THREE.Mesh(it.geo.rawGeo, matGraph);
-    for (const m of [b, r]) { m.userData.shared = true; m.position.set(x, y, 0); world.add(m); }
+    for (const m of [b, r]) { m.userData.shared = true; m.position.set(x, y, 0); }
+    world.add(b);
+    if (it.geo.lid) {
+      // A box lid prints upside down next to its body; the preview can flip it onto the body.
+      const L = it.geo.lid, grp = new THREE.Group();
+      r.position.set(-L.cx, -L.cy, -L.h / 2); grp.add(r);
+      grp.userData = { from: [x + L.cx, y + L.cy, L.h / 2], to: [x + L.bx, y + L.by, L.zClosed + L.h / 2], lift: L.h * 1.2 };
+      world.add(grp); lids.push(grp);
+    } else world.add(r);
+  }
+  let lids = [], lidT = 0, lidGoal = 0, lidLast = 0;
+  function setLid(t) {
+    lidT = t;
+    const s = t * t * (3 - 2 * t);
+    for (const g of lids) {
+      const { from, to, lift } = g.userData;
+      g.position.set(from[0] + (to[0] - from[0]) * s, from[1] + (to[1] - from[1]) * s, from[2] + (to[2] - from[2]) * s + lift * Math.sin(Math.PI * s));
+      g.rotation.y = Math.PI * s;
+    }
+  }
+  function toggleLid() {
+    lidGoal = lidGoal ? 0 : 1; lidLast = performance.now();
+    if ($('snip')) $('snip').textContent = lidGoal ? cfg.assemble.open : cfg.assemble.close;
+  }
+  function animateLid(now) {
+    if (lidT === lidGoal) return;
+    const step = (now - lidLast) / 1500; lidLast = now;
+    setLid(lidGoal > lidT ? Math.min(1, lidT + step) : Math.max(0, lidT - step));
   }
   const setOpen = deg => { for (const g of hinges) g.rotation.z = g.userData.dir * deg * Math.PI / 180; };
   // Snip: open and close every pair twice.
@@ -1590,8 +2130,9 @@ function createMaker(cfg) {
     setOpen(cfg.openDeg * Math.sin(Math.PI * (t % 1)) ** 2);
   }
   // Test hook: hold every pair open at `deg` and frame the first one (top or angled view).
-  function pose({ deg = 0, view = 'top' } = {}) {
+  function pose({ deg = 0, view = 'top', closed = null } = {}) {
     snipT0 = -1; setOpen(deg);
+    if (closed !== null) { lidGoal = closed ? 1 : 0; setLid(lidGoal); }
     const p = state.plates[0]; if (!p) return;
     const { it, x, y } = p.items[0];
     const cx = x + it.w / 2, cy = y + it.h / 2 + (deg ? 8 : 0), d = Math.max(it.w * 0.95, it.h * 2.1) * 1.25;
@@ -1599,7 +2140,7 @@ function createMaker(cfg) {
     controls.target.set(cx, cy, 0); controls.update();
   }
 
-  const naming = { obj: it => cfg.objName(it.slug), raised: cfg.raisedPart };
+  const naming = { obj: it => cfg.objName(it.slug), raised: cfg.raisedPart, base: cfg.basePart };
   function plateSTL(i) {
     const p = state.plates[i];
     const parts = p.items.flatMap(({ it, x, y }) => [{ geo: it.geo.baseGeo, dx: x, dy: y }, { geo: it.geo.rawGeo, dx: x, dy: y }]);
@@ -1644,7 +2185,7 @@ function createMaker(cfg) {
   resize();
   rebuild();
   tick();
-  if ($('snip')) $('snip').addEventListener('click', snip);
+  if ($('snip')) $('snip').addEventListener('click', cfg.assemble ? toggleLid : snip);
   return { state, plateSTL, itemSTL, plate3MF, item3MF, rebuild, G, camera, controls, pose, snip };
 }
 
@@ -1671,6 +2212,18 @@ window.haircutGifts = createMaker({
   plateFile: (i, n) => `haircut-scissors-plate-${i + 1}-of-${n}`,
 });
 window.haircutGifts.checkScissors = checkScissors;
+window.mazeBoxes = createMaker({
+  prefix: 'mb-', build: buildMazeBox, theme: LIGHT, title: 'maze boxes',
+  noun: 'box', nouns: 'boxes', basePart: 'body', raisedPart: 'lid',
+  stlHint: 'One STL with body and lid, for any slicer',
+  assemble: { close: 'Put the lid on', open: 'Take the lid off' },
+  countLabel: n => `${n} name${n === 1 ? '' : 's'}`,
+  itemLabel: (it, esc) => `<span class="br">${esc(it.name)}</span><span class="letters" title="How to open it: ${esc(it.geo.moves.text)}">${it.geo.model.nC} × ${it.geo.model.nR} maze · ${it.geo.moves.steps} moves · about ${Math.round(it.geo.grams)} g</span>`,
+  objName: slug => `maze box ${slug}`,
+  itemFile: slug => `maze-box-${slug}`,
+  plateFile: (i, n) => `maze-boxes-plate-${i + 1}-of-${n}`,
+});
+window.mazeBoxes.checkMazeBox = checkMazeBox;
 </script>
 
 <!-- Helvetiker Bold, subset to printable ASCII. © 2004 MAGENTA Ltd.; license text is inside the JSON (original_font_information.license_description). -->
