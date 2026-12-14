@@ -148,6 +148,11 @@ lift your way through by feel. The name is written on the lid above "CHRISTMAS 2
   so each plate prints in a single color with no AMS: print the bodies, swap the spool, print the
   lids. Turn the switch off to put each body next to its lid instead; that `.3mf` has the body on
   filament 1 and the lid on filament 2.
+- **One file, every plate.** On the 256 mm bed, `all plates.3mf` is a single Bambu Studio project
+  with the bodies and the lids on separate plate tabs. Studio only keeps plates for a file that
+  carries project settings, so the file names the stock X2D presets (printer, 0.20 mm Standard, PLA
+  Basic) and Studio fills in the rest from its own copies. It has one filament on purpose: a second
+  one named the same way came out as a generic 200 °C profile in testing (Studio 2.9.1).
 - **Printer.** The print settings on the page are written for a Bambu Lab X2D with its stock
   0.4 mm nozzles (256 × 256 mm bed, 0.2 mm layers). Its two nozzles can also print both colors in
   one job with the switch off; the second nozzle only reaches 235.5 mm of the bed's width.
