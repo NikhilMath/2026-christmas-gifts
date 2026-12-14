@@ -141,19 +141,23 @@ by the lid. Two nubs inside the lid ride in the maze, so the lid only comes off 
 lift your way through by feel. The name is written on the lid above "CHRISTMAS 2026". Press
 **Put the lid on** in the preview to see the closed box.
 
-- **Two pieces, nothing else.** The body prints upright on its foot, the lid upside down next to it.
+- **Two pieces, nothing else.** The body prints upright on its foot, the lid upside down.
   Every overhang (groove ceilings, nubs, the underside of the letters) is a 45° slope, so there are
-  no supports. In the `.3mf` the body is filament 1 and the lid filament 2.
+  no supports.
+- **One plate per color.** By default all the bodies go on one plate and all the lids on another,
+  so each plate prints in a single color with no AMS: print the bodies, swap the spool, print the
+  lids. Turn the switch off to put each body next to its lid instead; that `.3mf` has the body on
+  filament 1 and the lid on filament 2.
 - **A maze per name.** The maze is a random perfect maze seeded by the letters, so a name always
   gets the same maze. It repeats every half turn (one copy per nub). The closed position is a
   dead-end pocket in the bottom row that is entered sideways, so a closed lid cannot be pulled
   straight off. The way in is the top-row cell furthest from it.
-- **Size.** The size slider goes from 80% to 300% and starts at 185%, where a closed box is
-  86 mm across and 89 mm tall (3.4 × 3.5 inches) with a space about 70 mm wide and 85 mm deep
-  inside, and uses about 165 g of PLA. At 265% it is 4.7 × 5 inches and about 340 g. At 100% it is a 49 mm pocket-size box (36 mm wide inside,
+- **Size.** The size slider goes from 80% to 300% and starts at 150%, where a closed box is
+  72 mm across and 73 mm tall (2.8 × 2.9 inches) with a space about 56 mm wide and 69 mm deep
+  inside, and uses about 110 g of PLA. At 265% it is 4.7 × 5 inches and about 340 g. At 100% it is a 49 mm pocket-size box (36 mm wide inside,
   about 40 g). Above 100% the grooves, nubs and writing grow with the box, so the maze stays
   around 10 × 7 cells instead of getting longer. The 0.35 mm clearances are the same at every
-  size. Up to 265% a body and lid fit side by side on a 256 mm bed.
+  size.
 - **Cost.** Set your filament price per kg and the list shows the weight and filament cost of
   each set (body and lid) and the total. The weight is the solid volume, so it is an upper bound.
 - **Solution.** Hover the maze details next to a name in the list: `↺` `↻` turn the lid
