@@ -350,7 +350,7 @@ Grandma</textarea>
               <select id="bed">
                 <option value="180">180 × 180 mm (e.g. Bambu A1 mini)</option>
                 <option value="220">220 × 220 mm (e.g. Ender-3 class)</option>
-                <option value="256" selected>256 × 256 mm (e.g. Bambu X1 / P1 / A1)</option>
+                <option value="256" selected>256 × 256 mm (Bambu X2D, X1 / P1 / A1)</option>
                 <option value="300">300 × 300 mm</option>
               </select>
             </div>
@@ -467,7 +467,7 @@ Jordan</textarea>
               <select id="hc-bed">
                 <option value="180">180 × 180 mm (e.g. Bambu A1 mini)</option>
                 <option value="220">220 × 220 mm (e.g. Ender-3 class)</option>
-                <option value="256" selected>256 × 256 mm (e.g. Bambu X1 / P1 / A1)</option>
+                <option value="256" selected>256 × 256 mm (Bambu X2D, X1 / P1 / A1)</option>
                 <option value="300">300 × 300 mm</option>
               </select>
             </div>
@@ -586,7 +586,7 @@ Suneet</textarea>
               <select id="mb-bed">
                 <option value="180">180 × 180 mm (e.g. Bambu A1 mini)</option>
                 <option value="220">220 × 220 mm (e.g. Ender-3 class)</option>
-                <option value="256" selected>256 × 256 mm (e.g. Bambu X1 / P1 / A1)</option>
+                <option value="256" selected>256 × 256 mm (Bambu X2D, X1 / P1 / A1)</option>
                 <option value="300">300 × 300 mm</option>
               </select>
             </div>
@@ -630,9 +630,12 @@ Suneet</textarea>
       <p class="intro">The bodies print upright on their feet and the lids print upside down, on separate plates so each plate is one color (or side by side if you turn <b>One plate per color</b> off). Every overhang (groove ceilings, the nubs, the underside of the letters) is a 45° slope, so there are <b>no supports</b>. At 150% a closed box is about 72&nbsp;mm across and 73&nbsp;mm tall (2.8 × 2.9 inches), with a space about 56&nbsp;mm wide and 69&nbsp;mm deep inside. At 265% it is 4.7 × 5 inches, and at 100% it is a 49&nbsp;mm pocket-size box with a 36&nbsp;mm wide space for a note, cash or a small gift. Bigger boxes get bigger grooves and nubs, not a longer maze.</p>
       <div class="cards">
         <div class="panel">
-          <div class="hd"><b>Slicer settings</b><span>0.4 mm nozzle</span></div>
+          <div class="hd"><b>Bambu X2D settings</b><span>stock 0.4 mm nozzles</span></div>
           <div class="bd">
             <table class="settings">
+              <tr><td>Printer</td><td>Bambu Lab X2D</td></tr>
+              <tr><td>Nozzle</td><td>0.4 mm (as shipped)</td></tr>
+              <tr><td>Bed</td><td>256 × 256 mm</td></tr>
               <tr><td>Layer height</td><td>0.2 mm</td></tr>
               <tr><td>Supports</td><td>off</td></tr>
               <tr><td>Walls / infill</td><td>3 walls, 15%</td></tr>
@@ -640,7 +643,7 @@ Suneet</textarea>
               <tr><td>Brim</td><td>off</td></tr>
               <tr><td>Colors</td><td>one per plate</td></tr>
             </table>
-            <p class="hint">No AMS needed: load one color, print the bodies plate, swap the spool and print the lids plate.</p>
+            <p class="hint">Load one color and print the bodies plate, then the other color for the lids plate. The X2D has two nozzles, so you can also turn <b>One plate per color</b> off and print both colors in one job: body on filament 1, lid on filament 2. The second nozzle only reaches 235.5&nbsp;mm of the bed's width, so check the layout in Bambu Studio before printing that way.</p>
           </div>
         </div>
         <div class="panel">

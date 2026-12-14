@@ -148,6 +148,9 @@ lift your way through by feel. The name is written on the lid above "CHRISTMAS 2
   so each plate prints in a single color with no AMS: print the bodies, swap the spool, print the
   lids. Turn the switch off to put each body next to its lid instead; that `.3mf` has the body on
   filament 1 and the lid on filament 2.
+- **Printer.** The print settings on the page are written for a Bambu Lab X2D with its stock
+  0.4 mm nozzles (256 × 256 mm bed, 0.2 mm layers). Its two nozzles can also print both colors in
+  one job with the switch off; the second nozzle only reaches 235.5 mm of the bed's width.
 - **A maze per name.** The maze is a random perfect maze seeded by the letters, so a name always
   gets the same maze. It repeats every half turn (one copy per nub). The closed position is a
   dead-end pocket in the bottom row that is entered sideways, so a closed lid cannot be pulled
