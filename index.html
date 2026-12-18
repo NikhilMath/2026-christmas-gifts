@@ -569,8 +569,8 @@ Suneet</textarea>
               <label class="switch"><input type="checkbox" id="mb-caps" checked> Capitals</label>
             </div>
             <div>
-              <label class="switch"><input type="checkbox" id="mb-split" checked> One plate per color</label>
-              <div class="hint">On: all the bodies go on one plate and all the lids on another, so each plate prints in a single color. Off: each body sits next to its lid, for a printer that changes colors itself.</div>
+              <label class="switch"><input type="checkbox" id="mb-split" checked> Bodies and lids on separate plates</label>
+              <div class="hint">On: all the bodies go on one plate (one color) and all the lids on another (lid color plus name color, one per nozzle on the X2D). Off: each body sits next to its lid and one plate uses all three colors.</div>
             </div>
             <div>
               <label class="lbl" for="mb-size">Size (100% is about 2 inches across and tall, 150% about 3 inches, 265% about 5 inches)</label>
@@ -592,10 +592,11 @@ Suneet</textarea>
               </select>
             </div>
             <div>
-              <label class="lbl">Preview colors</label>
+              <label class="lbl">Colors (filament 1, 2 and 3)</label>
               <div class="colors">
                 <label class="color"><input type="color" id="mb-colBase" value="#1e5a3a"> Body</label>
                 <label class="color"><input type="color" id="mb-colGraph" value="#b4232c"> Lid</label>
+                <label class="color"><input type="color" id="mb-colName" value="#f6e7c1"> Name</label>
               </div>
             </div>
             <div id="mb-msgs" class="msgs" aria-live="polite"></div>
@@ -606,7 +607,7 @@ Suneet</textarea>
           <div class="hd"><b>Download</b><span id="mb-plateCount"></span></div>
           <div class="bd">
             <div id="mb-plates" class="plates"></div>
-            <div class="hint"><b>all plates.3mf</b> is one Bambu Studio project for the X2D: the bodies and the lids each sit on their own plate tab, and each plate is a single color, so print one plate, pick the other spool when you send the next. It shows on the 256 mm bed; the single-plate files below it are one color each and work in any slicer. With <b>One plate per color</b> off, the <b>.3mf</b> has the body on filament 1 and the lid on filament 2. Single sets (body and lid together) are in the list under the preview.</div>
+            <div class="hint"><b>all plates.3mf</b> is one Bambu Studio project for the X2D with three PLA Basic filaments in the colors above: <b>body → filament 1</b>, <b>lid → filament 2</b>, <b>name → filament 3</b>. The bodies and the lids each sit on their own plate tab; the bodies plate is one color and the lids plate is two (lid and name), so with one on each nozzle nothing is purged. It shows on the 256 mm bed. The single-plate <b>.3mf</b> files use the same filament numbers and keep your own presets; the <b>.stl</b> is one color with the name engraved. Single sets (body and lid together) are in the list under the preview.</div>
           </div>
         </div>
       </aside>
@@ -628,7 +629,7 @@ Suneet</textarea>
 
     <section class="print">
       <h2>Print it and close it</h2>
-      <p class="intro">The bodies print upright on their feet and the lids print upside down, on separate plates so each plate is one color (or side by side if you turn <b>One plate per color</b> off). Every overhang (groove ceilings, the nubs, the underside of the letters) is a 45° slope, so there are <b>no supports</b>. At 150% a closed box is about 72&nbsp;mm across and 73&nbsp;mm tall (2.8 × 2.9 inches), with a space about 56&nbsp;mm wide and 69&nbsp;mm deep inside. At 265% it is 4.7 × 5 inches, and at 100% it is a 49&nbsp;mm pocket-size box with a 36&nbsp;mm wide space for a note, cash or a small gift. Bigger boxes get bigger grooves and nubs, not a longer maze.</p>
+      <p class="intro">The bodies print upright on their feet and the lids print upside down, on separate plates (or side by side if you turn <b>Bodies and lids on separate plates</b> off). The name is a 0.8&nbsp;mm deep inlay in its own color that sits <b>flush with the lid</b>, so the lid is smooth to the touch. Every overhang (groove ceilings, the nubs) is a 45° slope, so there are <b>no supports</b>. At 150% a closed box is about 72&nbsp;mm across and 73&nbsp;mm tall (2.8 × 2.9 inches), with a space about 56&nbsp;mm wide and 69&nbsp;mm deep inside. At 265% it is 4.7 × 5 inches, and at 100% it is a 49&nbsp;mm pocket-size box with a 36&nbsp;mm wide space for a note, cash or a small gift. Bigger boxes get bigger grooves and nubs, not a longer maze.</p>
       <div class="cards">
         <div class="panel">
           <div class="hd"><b>Bambu X2D settings</b><span>stock 0.4 mm nozzles</span></div>
@@ -642,9 +643,9 @@ Suneet</textarea>
               <tr><td>Walls / infill</td><td>3 walls, 15%</td></tr>
               <tr><td>Seam</td><td>aligned or back</td></tr>
               <tr><td>Brim</td><td>off</td></tr>
-              <tr><td>Colors</td><td>one per plate</td></tr>
+              <tr><td>Colors</td><td>bodies 1, lids 2</td></tr>
             </table>
-            <p class="hint">Load one color and print the bodies plate, then the other color for the lids plate. The X2D has two nozzles, so you can also turn <b>One plate per color</b> off and print both colors in one job: body on filament 1, lid on filament 2. The second nozzle only reaches 235.5&nbsp;mm of the bed's width, so check the layout in Bambu Studio before printing that way.</p>
+            <p class="hint">Print the bodies plate in the body color. For the lids plate, put the lid color on one nozzle and the name color on the other: the name is under a gram per lid and the two nozzles swap without purging. With <b>Bodies and lids on separate plates</b> off, one plate uses all three colors, so two of them share a nozzle and purge at each change. The second nozzle only reaches 235.5&nbsp;mm of the bed's width, so check the layout in Bambu Studio before printing.</p>
           </div>
         </div>
         <div class="panel">
@@ -1400,10 +1401,12 @@ function scissorsDesign(letters) {
 // dead-end pocket in the bottom row, so the closed lid cannot simply be pulled off.
 // Two pieces, printed side by side without supports:
 //   body  upright, on its flange. Every groove ceiling is a 45° chamfer.
-//   lid   upside down, closed end on the bed. The nubs and the raised writing get a
-//         45° ramp on their print-underside.
-// Both are "ring solids": a stack of rings around the z axis whose radius varies with
-// the angle, so grooves, nubs and writing are all part of one closed surface.
+//   lid   upside down, closed end on the bed. The nubs get a 45° ramp on their
+//         print-underside. The writing is a pocket in the outside of the lid wall, and a
+//         third mesh (the inlay) fills that pocket exactly, flush with the wall, so the
+//         name can print in another color.
+// Body and lid are "ring solids": a stack of rings around the z axis whose radius varies
+// with the angle, so grooves, nubs and the writing pocket are part of one closed surface.
 // ---------------------------------------------------------------------------
 const MB = {
   W: 3.0,            // groove width (mm)
@@ -1412,7 +1415,7 @@ const MB = {
   back: 1.2,         // wall left behind a groove
   c: 0.35,           // radial clearance between body and lid
   lidWall: 2.4, lidTop: 1.6, flange: 3.0, floor: 1.6, chamfer: 0.6,
-  textT: 0.6,        // raised writing
+  inlay: 0.8,        // depth of the flush writing inlay: two 0.4 mm walls
   nubP: 1.5, nubW: 2.3, nubH: 2.6, nubA: 1.6,   // nub: reach, width, height, distance from the lid rim
   rest: 0.2,         // closed: the rim sits on the flange, the nubs hover this far above the groove floor
   eps: 0.02,         // width of a "vertical" step in the surface grid
@@ -1463,9 +1466,9 @@ function mazeBoxModel(letters, scale) {
   // Above 100% the maze cells, nubs and writing grow with the box instead of multiplying, so a
   // big box keeps a maze of about the same difficulty. f = feature scale, fd = depth scale.
   const f = Math.min(3, Math.max(1, k)), fd = Math.min(f, 1.5);
-  const M = { ...MB, f, W: MB.W * f, D: MB.D * fd, textT: MB.textT * fd, lidWall: MB.lidWall * Math.min(f, 1.25) };
+  const M = { ...MB, f, W: MB.W * f, D: MB.D * fd, lidWall: MB.lidWall * Math.min(f, 1.25) };
   Object.assign(M, { nubP: M.D - 0.1, nubW: M.W - 0.7, nubH: M.W - 0.4 });
-  const Rb = 21 * k, Ric = Rb - M.D - M.back, Rli = Rb + M.c, Rlo = Rli + M.lidWall, Rf = Rlo + M.textT;
+  const Rb = 21 * k, Ric = Rb - M.D - M.back, Rli = Rb + M.c, Rlo = Rli + M.lidWall, Rf = Rlo;
   const F = M.flange, z0 = F + M.nubA - M.rest;
   // rows: as many as fit the target height, then stretched to fill it exactly
   const nR = Math.max(4, Math.floor((47 * k - z0) / (M.W + M.D + MB.land * f)));
@@ -1554,7 +1557,7 @@ function meshVolume(p) {
 }
 
 // The writing on the lid, drawn flat (u = distance around the lid, v = height above the rim,
-// both as you read it on the closed box) and sampled as a 0..1 height map.
+// both as you read it on the closed box) and sampled as a 0..1 depth map for the inlay.
 function lidRelief(letters, m) {
   const k = m.k, f = m.M.f, cap10 = capAt10(), circ = TAU * m.Rlo, items = [];
   const lay = (text, cap, maxW, maxH, vc) => {
@@ -1582,7 +1585,8 @@ function lidRelief(letters, m) {
   for (const sgn of [-1, 1]) { ctx.beginPath(); ring(starPoints(sgn * starU, line.vc, starR, starR * 0.45).map(p => [X(p.x), Y(p.y)])); ctx.fill(); }
   const rgba = ctx.getImageData(0, 0, cw, chh).data;
   let img = Float32Array.from({ length: cw * chh }, (_, i) => rgba[i * 4 + 3] / 255);
-  // Soften the edges (two 0.3 mm box blurs each way) so the letters get smooth, slightly sloped sides.
+  // Soften the edges (two 0.3 mm box blurs each way) so the outlines land between grid points; sample() then
+  // steepens them again, so the inlay is full depth right up to a narrow sloped edge.
   const blur = (src, step, len, lines, lineStep) => {
     const dst = new Float32Array(src.length);
     for (let l = 0; l < lines; l++) for (let i = 0; i < len; i++) {
@@ -1596,9 +1600,30 @@ function lidRelief(letters, m) {
   const px = (x, y) => (x < 0 || y < 0 || x >= cw || y >= chh ? 0 : img[y * cw + x]);
   const sample = (u, v) => {
     const fx = X(u) - 0.5, fy = Y(v) - 0.5, x = Math.floor(fx), y = Math.floor(fy), ax = fx - x, ay = fy - y;
-    return (px(x, y) * (1 - ax) + px(x + 1, y) * ax) * (1 - ay) + (px(x, y + 1) * (1 - ax) + px(x + 1, y + 1) * ax) * ay;
+    const s = (px(x, y) * (1 - ax) + px(x + 1, y) * ax) * (1 - ay) + (px(x, y + 1) * (1 - ax) + px(x + 1, y + 1) * ax) * ay;
+    return Math.min(1, Math.max(0, (s - 0.5) * 1.5 + 0.5));
   };
   return { sample, uHalf, vMin, vMax };
+}
+
+// The writing as its own closed mesh: the skin of the lid wall (radius R) over a (thetas × zs) grid,
+// cut[j][i] deep. Same grid and diagonals as the lid's pocket, so the two surfaces match exactly.
+function inlaySolid(thetas, zs, cut, R) {
+  const N = thetas.length, out = [];
+  const pt = ([i, j], inner) => { const r = inner ? R - cut[j][i] : R; return [r * Math.cos(thetas[i]), r * Math.sin(thetas[i]), zs[j]]; };
+  for (let j = 0; j + 1 < zs.length; j++) for (let i = 0; i < N; i++) {
+    const i2 = (i + 1) % N;
+    for (const [a, b, c] of [[[i, j], [i2, j], [i2, j + 1]], [[i, j], [i2, j + 1], [i, j + 1]]]) {
+      if (!(cut[a[1]][a[0]] > 0 || cut[b[1]][b[0]] > 0 || cut[c[1]][c[0]] > 0)) continue;
+      out.push(...pt(a), ...pt(b), ...pt(c), ...pt(a, true), ...pt(c, true), ...pt(b, true));
+    }
+  }
+  const pos = new Float32Array(out);
+  if (meshVolume(pos) < 0) for (let i = 0; i < pos.length; i += 9) for (let q = 0; q < 3; q++) { const t = pos[i + 3 + q]; pos[i + 3 + q] = pos[i + 6 + q]; pos[i + 6 + q] = t; }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  return g;
 }
 
 function buildMazeBox(letters, scale) {
@@ -1615,36 +1640,53 @@ function buildMazeBox(letters, scale) {
   bRings.push(wall(zTop - 0.5), { z: zTop, r: Float64Array.from(bTh, t => Math.min(Rb - 0.5, Rb - m.depth(t, zTop))) }, { z: zTop, r: Ric }, { z: M.floor, r: Ric });
   const body = ringSolid(bTh, bRings, 0, M.floor);
 
-  // --- lid (print orientation): closed end down, writing outside, nubs inside near the rim ---
+  // --- lid (print orientation): closed end down, writing pocket outside, nubs inside near the rim ---
   const relief = lidRelief(letters, m), textTh = 1.5 * Math.PI;   // the writing faces the front (-y)
   const lBreaks = [];
   for (const t of m.nubTh) lBreaks.push(t - m.nubWTh / 2 - eTh, t - m.nubWTh / 2, t + m.nubWTh / 2, t + m.nubWTh / 2 + eTh);
-  const cols = Math.ceil(2 * relief.uHalf / (0.3 * M.f));
+  const cols = Math.ceil(2 * relief.uHalf / (0.2 * M.f));
   for (let i = 0; i <= cols; i++) lBreaks.push(textTh + (-relief.uHalf + 2 * relief.uHalf * i / cols) / Rlo);
   const lTh = fillAngles(lBreaks, Math.PI / 72);
-  const zA = HL - relief.vMax - M.textT - 0.3 * M.f, zB = HL - relief.vMin + 0.3 * M.f, rows = Math.ceil((zB - zA) / (0.25 * M.f));
-  const band = Array.from({ length: rows + 1 }, (_, j) => {
-    const z = zA + (zB - zA) * j / rows;
-    return { z, r: Float64Array.from(lTh, t => { const u = -Rlo * angDiff(t, textTh); return Math.abs(u) < relief.uHalf ? M.textT * relief.sample(u, HL - z) : 0; }) };
-  });
-  // 45° ramp under everything raised (below in print = above the letters on the closed box)
-  for (let j = rows - 1; j >= 0; j--) { const a = band[j].r, b = band[j + 1].r, dz = band[j + 1].z - band[j].z; for (let i = 0; i < a.length; i++) a[i] = Math.max(a[i], b[i] - dz); }
-  for (const g of band) for (let i = 0; i < g.r.length; i++) g.r[i] += Rlo;
+  const zA = HL - relief.vMax - 0.3 * M.f, zB = HL - relief.vMin + 0.3 * M.f, rows = Math.ceil((zB - zA) / (0.2 * M.f));
+  const bandZ = Array.from({ length: rows + 1 }, (_, j) => zA + (zB - zA) * j / rows);
+  // how deep the writing goes into the wall at each grid point (0 on the first and last row)
+  const cut = bandZ.map((z, j) => Float64Array.from(lTh, t => {
+    if (!j || j === rows) return 0;
+    const u = -Rlo * angDiff(t, textTh);
+    const c = Math.abs(u) < relief.uHalf ? M.inlay * relief.sample(u, HL - z) : 0;
+    return c < 0.02 ? 0 : c;   // no film-thin edges
+  }));
+  // Where two letters come within a grid cell of each other the inlay would pinch to zero thickness along
+  // an edge (four faces on one edge). Give one end of such an edge a sliver of depth so the mesh stays manifold.
+  for (let pass = 0, again = true; again && pass < 20; pass++) {
+    again = false;
+    const N = lTh.length, at = (i, j) => cut[j][(i + N) % N];
+    for (let j = 1; j < rows; j++) for (let i = 0; i < N; i++) {
+      if (at(i, j) > 0) continue;
+      const pinched = (at(i + 1, j) === 0 && at(i + 1, j + 1) > 0 && at(i, j - 1) > 0)        // edge to the next column
+        || (at(i, j + 1) === 0 && at(i + 1, j + 1) > 0 && at(i - 1, j) > 0)                   // edge to the next row
+        || (at(i + 1, j + 1) === 0 && at(i + 1, j) > 0 && at(i, j + 1) > 0);                  // the cell's diagonal
+      if (pinched) { cut[j][i] = 0.1; again = true; }
+    }
+  }
+  const band = bandZ.map((z, j) => ({ z, r: cut[j].map(c => Rlo - c) }));
   const inner = z => ({ z, r: Float64Array.from(lTh, t => Rli - m.nub(t, z)) });
   const lRings = [{ z: 0, r: Rlo - M.chamfer }, { z: M.chamfer, r: Rlo }, ...band, { z: HL, r: Rlo }, { z: HL, r: Rli + 0.4 }, { z: HL - 0.4, r: Rli },
     inner(m.nubTop + M.eps), inner(m.nubTop), inner(m.nubTop - M.nubH), inner(m.nubTop - M.nubH - M.nubP), { z: M.lidTop, r: Rli }];
   const lid = ringSolid(lTh, lRings, 0, M.lidTop);
+  const inlay = inlaySolid(lTh, bandZ, cut, Rlo);
 
-  const grams = (meshVolume(body.attributes.position.array) + meshVolume(lid.attributes.position.array)) / 1000 * M.density;
+  const vol = g => meshVolume(g.attributes.position.array);
+  const grams = (vol(body) + vol(lid) + vol(inlay)) / 1000 * M.density, inlayGrams = vol(inlay) / 1000 * M.density;
   const gap = 4, cy = Rf, bx = Rf, lx = 3 * Rf + gap;
-  body.translate(bx, cy, 0); lid.translate(lx, cy, 0);
+  body.translate(bx, cy, 0); lid.translate(lx, cy, 0); inlay.translate(lx, cy, 0);
   body.computeBoundingBox(); lid.computeBoundingBox();
   return {
-    baseGeo: body, rawGeo: lid, noLift: true,
-    w: 4 * Rf + gap, h: 2 * Rf, tris: (body.attributes.position.count + lid.attributes.position.count) / 3,
+    baseGeo: body, rawGeo: lid, inlayGeo: inlay, noLift: true,
+    w: 4 * Rf + gap, h: 2 * Rf, tris: (body.attributes.position.count + lid.attributes.position.count + inlay.attributes.position.count) / 3,
     lid: { cx: lx, cy, h: HL, bx, by: cy, zClosed: F },
     pieces: { base: { x: 0, y: 0, w: 2 * Rf, h: 2 * Rf }, raw: { x: 2 * Rf + gap, y: 0, w: 2 * Rf, h: 2 * Rf } },
-    model: m, grams, moves: mazeMoves(m), closedSize: [2 * Rf, F + HL],
+    model: m, grams, inlayGrams, moves: mazeMoves(m), closedSize: [2 * Rf, F + HL],
   };
 }
 
@@ -1864,60 +1906,42 @@ const IDENTITY = '1 0 0 0 1 0 0 0 1 0 0 0';
 const PROJECT_BED = 256;   // the one-file project names Bambu X2D presets, so it is offered on that bed only
 async function write3MF(placements, title, naming = { obj: it => `git merge ${it.slug}`, raised: 'git graph' }, multi = null) {
   // placements: [{ it, x, y, plate? }] in bed coordinates (mm, bed corner = origin).
-  // multi = { bed, names: [...], color } writes a Bambu Studio project with several
+  // multi = { bed, names: [...], colors } writes a Bambu Studio project with several
   // plates: Bambu lays plates out in a grid, 1.2 bed sizes apart, columns = ceil(sqrt(plates)), rows
   // going down in -y. Bambu Studio only keeps plates for a file that carries project settings
   // (otherwise it imports "geometry only" onto one plate), so the file names the stock X2D presets
   // and Studio fills in every other setting from its own copy of them. Checked against 2.9.1.
-  // Keep it to ONE filament: Studio resolves only the first filament from its preset name, a second
-  // one comes out as a generic 200 °C profile. The color of each plate is picked when it is sent.
+  // Every filament is listed in inherits_group as inheriting the stock preset with no differences
+  // (different_settings_to_system): without that Studio resolves only the first filament from its
+  // preset name and the others come out as a generic profile embedded in the file.
   const res = [], build = [], objCfg = [];
   const nPlates = multi ? multi.names.length : 1, plateCfgs = Array.from({ length: nPlates }, () => []);
   const gridCols = Math.ceil(Math.sqrt(nPlates) - 1e-9), stride = multi ? multi.bed * 1.2 : 0;
-  let nextId = 1;
+  let nextId = 1, nFil = 1;
   placements.forEach(({ it, x: px, y: py, part, plate = 0 }, i) => {
     const x = px + (plate % gridCols) * stride, y = py - Math.floor(plate / gridCols) * stride, plateCfg = plateCfgs[plate];
-    if (part) {
-      // one piece of a set on its own plate (single color)
-      const meshId = nextId++, objId = nextId++;
-      res.push(meshXML(meshId, part === 'base' ? weld(it.geo.baseGeo) : weld(it.geo.rawGeo, it.geo.noLift ? null : G.baseZ1)));
-      res.push(`  <object id="${objId}" type="model">\n   <components>\n    <component objectid="${meshId}" transform="${IDENTITY}"/>\n   </components>\n  </object>\n`);
-      build.push(`  <item objectid="${objId}" transform="1 0 0 0 1 0 0 0 1 ${num(x)} ${num(y)} 0" printable="1"/>\n`);
-      const name = xmlEsc(`${naming.obj(it)} · ${part === 'base' ? naming.base || 'base' : naming.raised}`);
-      const ext = 1;
-      objCfg.push(`  <object id="${objId}">
-    <metadata key="name" value="${name}"/>
-    <metadata key="extruder" value="${ext}"/>
-    <part id="${meshId}" subtype="normal_part">
-      <metadata key="name" value="${name}"/>
-      <metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/>
-      <metadata key="extruder" value="${ext}"/>
-    </part>
-  </object>
-`);
-      plateCfg.push(`    <model_instance>\n      <metadata key="object_id" value="${objId}"/>\n      <metadata key="instance_id" value="0"/>\n      <metadata key="identify_id" value="${100 + i}"/>\n    </model_instance>\n`);
-      return;
+    // parts of this object: [mesh, label, filament]. A set with a writing inlay (the maze box) has
+    // the body on filament 1, the lid on 2 and the inlay on 3, on any plate layout.
+    const parts = [];
+    if (part !== 'raw') parts.push([weld(it.geo.baseGeo), naming.base || 'base', 1]);
+    if (part !== 'base') {
+      parts.push([weld(it.geo.rawGeo, it.geo.noLift ? null : G.baseZ1), naming.raised, part && !it.geo.inlayGeo ? 1 : 2]);
+      if (it.geo.inlayGeo) parts.push([weld(it.geo.inlayGeo), naming.inlay || 'name', 3]);
     }
-    const baseId = nextId++, graphId = nextId++, objId = nextId++;
-    res.push(meshXML(baseId, weld(it.geo.baseGeo)));
-    res.push(meshXML(graphId, weld(it.geo.rawGeo, it.geo.noLift ? null : G.baseZ1)));
-    res.push(`  <object id="${objId}" type="model">\n   <components>\n    <component objectid="${baseId}" transform="${IDENTITY}"/>\n    <component objectid="${graphId}" transform="${IDENTITY}"/>\n   </components>\n  </object>\n`);
+    const ids = parts.map(() => nextId++), objId = nextId++;
+    parts.forEach(([mesh, , ext], q) => { res.push(meshXML(ids[q], mesh)); nFil = Math.max(nFil, ext); });
+    res.push(`  <object id="${objId}" type="model">\n   <components>\n${ids.map(id => `    <component objectid="${id}" transform="${IDENTITY}"/>\n`).join('')}   </components>\n  </object>\n`);
     build.push(`  <item objectid="${objId}" transform="1 0 0 0 1 0 0 0 1 ${num(x)} ${num(y)} 0" printable="1"/>\n`);
     const name = xmlEsc(naming.obj(it));
     objCfg.push(`  <object id="${objId}">
-    <metadata key="name" value="${name}"/>
-    <metadata key="extruder" value="1"/>
-    <part id="${baseId}" subtype="normal_part">
-      <metadata key="name" value="${name} · ${xmlEsc(naming.base || 'base')}"/>
+    <metadata key="name" value="${name}${part ? ` · ${xmlEsc(parts[0][1])}` : ''}"/>
+    <metadata key="extruder" value="${parts[0][2]}"/>
+${parts.map(([, label, ext], q) => `    <part id="${ids[q]}" subtype="normal_part">
+      <metadata key="name" value="${name} · ${xmlEsc(label)}"/>
       <metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/>
-      <metadata key="extruder" value="1"/>
+      <metadata key="extruder" value="${ext}"/>
     </part>
-    <part id="${graphId}" subtype="normal_part">
-      <metadata key="name" value="${name} · ${xmlEsc(naming.raised)}"/>
-      <metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/>
-      <metadata key="extruder" value="2"/>
-    </part>
-  </object>
+`).join('')}  </object>
 `);
     plateCfg.push(`    <model_instance>\n      <metadata key="object_id" value="${objId}"/>\n      <metadata key="instance_id" value="0"/>\n      <metadata key="identify_id" value="${100 + i}"/>\n    </model_instance>\n`);
   });
@@ -1943,14 +1967,17 @@ ${cfg.join('')}  </plate>
 `).join('')}</config>
 `;
   const hex = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c.toUpperCase() : '#888888';
+  const FIL = 'Bambu PLA Basic @BBL X2D 0.4 nozzle';
   const project = multi && JSON.stringify({
     from: 'project', name: 'project_settings', version: '02.09.01.70',
     printer_model: 'Bambu Lab X2D',
     printer_settings_id: 'Bambu Lab X2D 0.4 nozzle',
     print_settings_id: '0.20mm Standard @BBL X2D',
-    filament_settings_id: ['Bambu PLA Basic @BBL X2D 0.4 nozzle'],
-    filament_colour: [hex(multi.color)],
-    flush_volumes_matrix: ['0', '0'],
+    filament_settings_id: Array(nFil).fill(FIL),
+    filament_colour: Array.from({ length: nFil }, (_, i) => hex(multi.colors[i])),
+    filament_ids: Array(nFil).fill('GFA00'),
+    inherits_group: ['', ...Array(nFil).fill(FIL), ''],
+    different_settings_to_system: Array(nFil + 2).fill(''),
   }, null, 1);
   return zip([
     ...(project ? [{ name: 'Metadata/project_settings.config', data: project }] : []),
@@ -2013,9 +2040,10 @@ function createMaker(cfg) {
   const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(-0.6, -1, 1.6); scene.add(sun);
   const rim = new THREE.DirectionalLight(T.rim, 0.6); rim.position.set(1, 1, 0.6); scene.add(rim);
 
-  const ui = { names: $('names'), caps: $('caps'), size: $('size'), sizeOut: $('sizeOut'), bed: $('bed'), colBase: $('colBase'), colGraph: $('colGraph') };
+  const ui = { names: $('names'), caps: $('caps'), size: $('size'), sizeOut: $('sizeOut'), bed: $('bed'), colBase: $('colBase'), colGraph: $('colGraph'), colName: $('colName') };
   const matBase = new THREE.MeshStandardMaterial({ color: ui.colBase.value, roughness: 0.55, metalness: 0.05 });
   const matGraph = new THREE.MeshStandardMaterial({ color: ui.colGraph.value, roughness: 0.35, metalness: 0.25 });
+  const matName = new THREE.MeshStandardMaterial({ color: ui.colName ? ui.colName.value : ui.colGraph.value, roughness: 0.45, metalness: 0.1 });
   const matBaseBad = new THREE.MeshStandardMaterial({ color: '#6e2b2b', roughness: 0.6 });
   const matPlate = new THREE.MeshStandardMaterial({ color: T.plate, roughness: 0.9 });
   let world = new THREE.Group(); scene.add(world);
@@ -2092,7 +2120,7 @@ function createMaker(cfg) {
       const o = cache.get(key);
       items.push({ ...p, order, key, geo: o, w: o.w, h: o.h });
     });
-    for (const [k, o] of cache) if (!used.has(k)) { o.baseGeo.dispose(); o.rawGeo.dispose(); cache.delete(k); }
+    for (const [k, o] of cache) if (!used.has(k)) { o.baseGeo.dispose(); o.rawGeo.dispose(); if (o.inlayGeo) o.inlayGeo.dispose(); cache.delete(k); }
 
     // Sets whose pieces print in different colors can go on one plate per piece (cfg.split),
     // so each plate is a single color: all the bodies on the first plates, all the lids after.
@@ -2116,17 +2144,18 @@ function createMaker(cfg) {
       const hint = fit >= +ui.size.min ? `Set the size to ${fit}% or less, or pick a bigger bed.` : 'Pick a bigger bed.';
       msgs.push(['err', `"${it.name}" is ${mm(fw)} × ${mm(fh)} mm, too big for a ${bed} mm bed. ${hint}`]);
     }
+    const twoTone = p => p.part === 'raw' && !!cfg.inlayPart;   // a lids plate: lid plus its writing
     const partWord = p => cfg.partNames[p.part][p.items.length === 1 ? 0 : 1];
     Object.assign(state, { items, plates, tooBig, bed, scale });
 
     $('msgs').innerHTML = msgs.map(([k, t]) => `<div class="msg ${k}">${esc(t)}</div>`).join('');
 
     $('plateCount').textContent = plates.length ? `${plates.length} plate${plates.length > 1 ? 's' : ''}` : '';
-    const allRow = plates.length > 1 && state.bed === PROJECT_BED && plates.every(p => p.part)   // single-color plates only
+    const allRow = plates.length > 1 && state.bed === PROJECT_BED && plates.every(p => p.part)   // bodies and lids on their own plates
       ? `<div class="plate-row"><button class="btn" data-all="1" title="One Bambu Studio project for the Bambu X2D with every plate in it, each on its own plate tab">${ICON_DL} all plates.3mf <span class="meta">1 file · ${plates.length} plates · Bambu X2D</span></button></div><div class="hint plates-or">or one plate at a time:</div>`
       : '';
     $('plates').innerHTML = plates.length
-      ? allRow + plates.map((p, i) => `<div class="plate-row"><button class="btn${allRow ? ' secondary' : ''}" data-plate="${i}" data-fmt="3mf" title="${p.part ? 'Bambu Studio project, one color' : `Bambu Studio project: ${esc(cfg.basePart || 'base')} on filament 1, ${esc(cfg.raisedPart)} on filament 2`}">${ICON_DL} plate-${i + 1}.3mf <span class="meta">${p.part ? `${p.items.length} ${partWord(p)} · 1 color` : `${p.items.length} ${nouns(p.items.length)} · 2 colors`}</span></button><button class="btn secondary" data-plate="${i}" data-fmt="stl" title="${esc(cfg.stlHint || 'Single-color STL, use a filament change at 2.4 mm')}">.stl</button></div>`).join('')
+      ? allRow + plates.map((p, i) => `<div class="plate-row"><button class="btn${allRow ? ' secondary' : ''}" data-plate="${i}" data-fmt="3mf" title="${p.part ? (twoTone(p) ? `Bambu Studio file: ${esc(cfg.raisedPart)} on filament 2, ${esc(cfg.inlayPart)} on filament 3` : 'Bambu Studio file, one color') : `Bambu Studio file: ${esc(cfg.basePart || 'base')} on filament 1, ${esc(cfg.raisedPart)} on filament 2${cfg.inlayPart ? `, ${esc(cfg.inlayPart)} on filament 3` : ''}`}">${ICON_DL} plate-${i + 1}.3mf <span class="meta">${p.part ? `${p.items.length} ${partWord(p)} · ${twoTone(p) ? '2 colors' : '1 color'}` : `${p.items.length} ${nouns(p.items.length)} · ${cfg.inlayPart ? 3 : 2} colors`}</span></button><button class="btn secondary" data-plate="${i}" data-fmt="stl" title="${esc(cfg.stlHint || 'Single-color STL, use a filament change at 2.4 mm')}">.stl</button></div>`).join('')
       : '<div class="hint">Nothing to print yet.</div>';
 
     const placed = new Set(plates.flatMap(p => p.items.map(x => x.it)));
@@ -2186,6 +2215,7 @@ function createMaker(cfg) {
       // A box lid prints upside down next to its body; the preview can flip it onto the body.
       const L = it.geo.lid, grp = new THREE.Group();
       r.position.set(-L.cx, -L.cy, -L.h / 2); grp.add(r);
+      if (it.geo.inlayGeo) { const n = new THREE.Mesh(it.geo.inlayGeo, matName); n.userData.shared = true; n.position.copy(r.position); grp.add(n); }
       const [tx, ty] = bodyXY || [x, y];
       grp.userData = { from: [x + L.cx, y + L.cy, L.h / 2], to: [tx + L.bx, ty + L.by, L.zClosed + L.h / 2], lift: L.h * 1.2 };
       world.add(grp); lids.push(grp);
@@ -2231,7 +2261,7 @@ function createMaker(cfg) {
     controls.target.set(cx, cy, 0); controls.update();
   }
 
-  const naming = { obj: it => cfg.objName(it.slug), raised: cfg.raisedPart, base: cfg.basePart };
+  const naming = { obj: it => cfg.objName(it.slug), raised: cfg.raisedPart, base: cfg.basePart, inlay: cfg.inlayPart };
   function plateSTL(i) {
     const p = state.plates[i];
     const parts = p.items.flatMap(({ it, x, y, part }) => [part !== 'raw' && { geo: it.geo.baseGeo, dx: x, dy: y }, part !== 'base' && { geo: it.geo.rawGeo, dx: x, dy: y }].filter(Boolean));
@@ -2248,7 +2278,7 @@ function createMaker(cfg) {
   const plateName = (p, i) => `Plate ${i + 1}${p.part ? ` · ${cfg.partNames[p.part][1]}` : ''}`;
   function all3MF() {
     const placements = state.plates.flatMap((p, plate) => p.items.map(pl => ({ ...pl, plate })));
-    return write3MF(placements, cfg.title, naming, { bed: state.bed, names: state.plates.map(plateName), color: $('colBase').value });
+    return write3MF(placements, cfg.title, naming, { bed: state.bed, names: state.plates.map(plateName), colors: [ui.colBase.value, ui.colGraph.value, ui.colName ? ui.colName.value : ui.colGraph.value] });
   }
   function item3MF(i) {
     const it = state.items[i], bed = state.bed;
@@ -2280,6 +2310,7 @@ function createMaker(cfg) {
   for (const el of [ui.caps, ui.bed]) el.addEventListener('change', rebuild);
   ui.colBase.addEventListener('input', () => matBase.color.set(ui.colBase.value));
   ui.colGraph.addEventListener('input', () => matGraph.color.set(ui.colGraph.value));
+  if (ui.colName) ui.colName.addEventListener('input', () => matName.color.set(ui.colName.value));
 
   resize();
   rebuild();
@@ -2314,8 +2345,8 @@ window.haircutGifts.checkScissors = checkScissors;
 const mazeBoxCost = grams => grams / 1000 * Math.max(0, +document.getElementById('mb-price').value || 0);
 window.mazeBoxes = createMaker({
   prefix: 'mb-', build: buildMazeBox, theme: LIGHT, title: 'maze boxes',
-  noun: 'box', nouns: 'boxes', basePart: 'body', raisedPart: 'lid',
-  stlHint: 'One STL with body and lid, for any slicer',
+  noun: 'box', nouns: 'boxes', basePart: 'body', raisedPart: 'lid', inlayPart: 'name',
+  stlHint: 'One STL with body and lid, for any slicer. The name is engraved 0.8 mm deep instead of inlaid',
   assemble: { close: 'Put the lid on', open: 'Take the lid off' },
   countLabel: (n, items) => `${n} set${n === 1 ? '' : 's'}${n ? ` · about ${Math.round(items.reduce((s, it) => s + it.geo.grams, 0))} g · $${items.reduce((s, it) => s + mazeBoxCost(it.geo.grams), 0).toFixed(2)} of filament` : ''}`,
   itemLabel: (it, esc) => `<span class="br">${esc(it.name)}</span><span class="letters" title="${it.geo.moves.steps} moves to open: ${esc(it.geo.moves.text)}">${it.geo.model.nC} × ${it.geo.model.nR} maze · ${(it.geo.closedSize[0] / 25.4).toFixed(1)} × ${(it.geo.closedSize[1] / 25.4).toFixed(1)} in closed · ${Math.round(it.geo.grams)} g · $${mazeBoxCost(it.geo.grams).toFixed(2)}</span>`,

@@ -138,24 +138,30 @@ the others.
 
 A round gift box that is also a puzzle. A maze is cut into the outside of the body and hidden
 by the lid. Two nubs inside the lid ride in the maze, so the lid only comes off if you twist and
-lift your way through by feel. The name is written on the lid above "CHRISTMAS 2026". Press
+lift your way through by feel. The name is written on the lid above "CHRISTMAS 2026", as a flush
+inlay in its own color. Press
 **Put the lid on** in the preview to see the closed box.
 
 - **Two pieces, nothing else.** The body prints upright on its foot, the lid upside down.
-  Every overhang (groove ceilings, nubs, the underside of the letters) is a 45° slope, so there are
-  no supports.
-- **One plate per color.** By default all the bodies go on one plate and all the lids on another,
-  so each plate prints in a single color with no AMS: print the bodies, swap the spool, print the
-  lids. Turn the switch off to put each body next to its lid instead; that `.3mf` has the body on
-  filament 1 and the lid on filament 2.
+  Every overhang (groove ceilings, nubs) is a 45° slope, so there are no supports.
+- **Three colors.** In every `.3mf` the body is on filament 1, the lid on filament 2 and the name
+  on filament 3. The name is a separate part that fills a 0.8 mm deep pocket in the lid wall
+  exactly (two 0.4 mm walls), so it sits flush with the lid and uses under a gram per lid. The
+  `.stl` is one color and has the name engraved instead.
+- **Bodies and lids on separate plates.** By default all the bodies go on one plate (one color)
+  and all the lids on another (lid color and name color). On the X2D that is one color per nozzle
+  on the lids plate, so nothing is purged. Turn the switch off to put each body next to its lid
+  instead; that plate uses all three colors.
 - **One file, every plate.** On the 256 mm bed, `all plates.3mf` is a single Bambu Studio project
   with the bodies and the lids on separate plate tabs. Studio only keeps plates for a file that
-  carries project settings, so the file names the stock X2D presets (printer, 0.20 mm Standard, PLA
-  Basic) and Studio fills in the rest from its own copies. It has one filament on purpose: a second
-  one named the same way came out as a generic 200 °C profile in testing (Studio 2.9.1).
+  carries project settings, so the file names the stock X2D presets (printer, 0.20 mm Standard,
+  three PLA Basic filaments in the page's colors) and Studio fills in the rest from its own copies.
+  Each filament is listed in `inherits_group` as inheriting the stock preset with an empty
+  `different_settings_to_system`; without that only the first filament resolves and the others load
+  as a generic profile embedded in the file (Studio 2.9.1).
 - **Printer.** The print settings on the page are written for a Bambu Lab X2D with its stock
-  0.4 mm nozzles (256 × 256 mm bed, 0.2 mm layers). Its two nozzles can also print both colors in
-  one job with the switch off; the second nozzle only reaches 235.5 mm of the bed's width.
+  0.4 mm nozzles (256 × 256 mm bed, 0.2 mm layers). The second nozzle only reaches 235.5 mm of the
+  bed's width, so check the layout in Bambu Studio.
 - **A maze per name.** The maze is a random perfect maze seeded by the letters, so a name always
   gets the same maze. It repeats every half turn (one copy per nub). The closed position is a
   dead-end pocket in the bottom row that is entered sideways, so a closed lid cannot be pulled
@@ -173,7 +179,8 @@ lift your way through by feel. The name is written on the lid above "CHRISTMAS 2
 
 The code is between the `MAZEBOX_BEGIN` / `MAZEBOX_END` markers in `index.html`. Both pieces are
 "ring solids": stacks of rings around the z axis whose radius changes with the angle, so the
-grooves, nubs and raised writing are part of one closed surface. `checkMazeBox(model)` walks the
+grooves, nubs and the pocket for the writing are part of one closed surface; the writing inlay is
+a third mesh built on the same grid, so it matches the pocket exactly. `checkMazeBox(model)` walks the
 nubs along the solution and reports the smallest gap between lid and body, and confirms that
 lifting or turning the closed lid the wrong way is blocked. The fit has not been test-printed yet.
 
