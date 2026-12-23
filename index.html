@@ -663,7 +663,7 @@ Suneet</textarea>
           <div class="hd"><b>If the fit is off</b><span>tuning</span></div>
           <div class="bd">
             <ol class="steps">
-              <li>At every size the lid has 0.35&nbsp;mm of room all round and the nubs have 0.35&nbsp;mm each side in the grooves, sized for a well-tuned 0.4&nbsp;mm nozzle.</li>
+              <li>At every size the lid has 0.35&nbsp;mm of room all round and the nubs have 0.85&nbsp;mm each side in the grooves, sized for a well-tuned 0.4&nbsp;mm nozzle.</li>
               <li>Too tight to turn: lightly scrape the two nubs with a knife, or print the lid at 100.5% in X and Y.</li>
               <li>Too loose: print the lid at 99.5% in X and Y. Don't scale the two pieces by different amounts in Z.</li>
             </ol>
@@ -1467,7 +1467,9 @@ function mazeBoxModel(letters, scale) {
   // big box keeps a maze of about the same difficulty. f = feature scale, fd = depth scale.
   const f = Math.min(3, Math.max(1, k)), fd = Math.min(f, 1.5);
   const M = { ...MB, f, W: MB.W * f, D: MB.D * fd, lidWall: MB.lidWall * Math.min(f, 1.25) };
-  Object.assign(M, { nubP: M.D - 0.1, nubW: M.W - 0.7, nubH: M.W - 0.4 });
+  // Nub room in the groove: 0.85 mm each side across, 1.4 mm in height, 0.65 mm between tip and groove floor.
+  // (0.35 / 0.4 / 0.45 was too tight to push through the turns.)
+  Object.assign(M, { nubP: M.D - 0.3, nubW: M.W - 1.7, nubH: M.W - 1.4 });
   const Rb = 21 * k, Ric = Rb - M.D - M.back, Rli = Rb + M.c, Rlo = Rli + M.lidWall, Rf = Rlo;
   const F = M.flange, z0 = F + M.nubA - M.rest;
   // rows: as many as fit the target height, then stretched to fill it exactly
