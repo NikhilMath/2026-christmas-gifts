@@ -170,8 +170,8 @@ inlay in its own color. Press
   72 mm across and 73 mm tall (2.8 × 2.9 inches) with a space about 56 mm wide and 69 mm deep
   inside, and uses about 110 g of PLA. At 265% it is 4.7 × 5 inches and about 340 g. At 100% it is a 49 mm pocket-size box (36 mm wide inside,
   about 40 g). Above 100% the grooves, nubs and writing grow with the box, so the maze stays
-  around 10 × 7 cells instead of getting longer. The 0.35 mm clearances are the same at every
-  size.
+  around 10 × 7 cells instead of getting longer. The clearances (0.35 mm between lid and body, 0.85 mm each side of a
+  nub in its groove) are the same at every size.
 - **Cost.** Set your filament price per kg and the list shows the weight and filament cost of
   each set (body and lid) and the total. The weight is the solid volume, so it is an upper bound.
 - **Solution.** Hover the maze details next to a name in the list: `↺` `↻` turn the lid
